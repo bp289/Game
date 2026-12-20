@@ -1,0 +1,95 @@
+using UnityEngine;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using System.IO;
+
+/// <summary>Generates the editable practice yard on first import.</summary>
+public static class SlipwaySetup
+{
+    const string Path="Assets/Slipway.unity";
+    [InitializeOnLoadMethod]
+    static void Init()
+    {
+        if(!File.Exists(Path)) EditorApplication.delayCall+=Create;
+    }
+
+    static Material Paint(string name, Color color)
+    {
+        string path="Assets/"+name+".mat";
+        var m=AssetDatabase.LoadAssetAtPath<Material>(path);
+        if(m) return m;
+        m=new Material(Shader.Find("Standard"));
+        m.color=color;
+        m.SetFloat("_Glossiness",.08f);
+        AssetDatabase.CreateAsset(m,path);
+        return m;
+    }
+
+    /// <summary>Creates the scene and build entry only if the scene file is missing.</summary>
+    [MenuItem("Slipway/Create missing test scene")]
+    public static void Create()
+    {
+        if(File.Exists(Path)||EditorApplication.isPlayingOrWillChangePlaymode) return;
+        if(!Application.isBatchMode && !EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+        var scene=EditorSceneManager.NewScene(NewSceneSetup.EmptyScene);
+        var floor=Paint("Graphite",new Color(.26f,.31f,.37f));
+        var block=Paint("Chalk",new Color(.76f,.8f,.82f));
+        var orange=Paint("Vermilion",new Color(1,.29f,.06f));
+        var stripe=Paint("Seafoam",new Color(.18f,.94f,.82f));
+        var level=new GameObject("Practice yard").transform;
+        void Box(string name,float x,float y,float z,float w,float h,float d,Material m)
+        {
+            var go=GameObject.CreatePrimitive(PrimitiveType.Cube);
+            go.name=name;
+            go.transform.parent=level;
+            go.transform.position=new Vector3(x,y,z);
+            go.transform.localScale=new Vector3(w,h,d);
+            go.GetComponent<Renderer>().sharedMaterial=m;
+            if(h<.02f) Object.DestroyImmediate(go.GetComponent<Collider>());
+        }
+        Box("Deck",0,-.5f,0,40,1,56,floor);
+        for(int i=-6;i<=6;i++)
+            Box("Distance mark",0,.002f,i*4,1,.004f,.12f,stripe);
+        foreach(int s in new[]{-1,1})
+        {
+            Box("Lane",s*3,.002f,0,.08f,.004f,56,block);
+            Box("Boundary",s*19.75f,1,0,.5f,2,56,block);
+            Box("Dash gate",s*2,2,18,.5f,4,1,orange);
+        }
+        Box("Gate lintel",0,4,18,4.5f,.5f,1,orange);
+        for(int i=0;i<4;i++)
+        {
+            float h=1.4f*(i+1), z=-12+i*8;
+            Box("Jump pad "+(i+1),-10,h/2,z,6,h,5,block);
+            Box("Lip",-10,h,z,6,.01f,5,orange);
+            Box("Slalom",i%2==0?9:14,1.5f,z,5,3,2,block);
+        }
+        Box("Landing",0,-.5f,36,12,1,8,orange);
+        RenderSettings.ambientMode=UnityEngine.Rendering.AmbientMode.Flat;
+        RenderSettings.ambientLight=new Color(.64f,.68f,.75f);
+        var sun=new GameObject("Sun").AddComponent<Light>();
+        sun.type=LightType.Directional;
+        sun.shadows=LightShadows.Soft;
+        sun.transform.rotation=Quaternion.Euler(48,-32,0);
+        var player=new GameObject("Runner");
+        player.transform.position=new Vector3(0,.06f,-23);
+        var body=player.AddComponent<CharacterController>();
+        body.height=1.8f;
+        body.center=Vector3.up*.9f;
+        body.radius=.36f;
+        body.minMoveDistance=0;
+        var cam=new GameObject("View").AddComponent<Camera>();
+        cam.tag="MainCamera";
+        cam.transform.SetParent(player.transform,false);
+        cam.transform.localPosition=Vector3.up*1.62f;
+        cam.fieldOfView=82;
+        cam.nearClipPlane=.04f;
+        cam.clearFlags=CameraClearFlags.SolidColor;
+        cam.backgroundColor=new Color(.58f,.76f,.9f);
+        cam.gameObject.AddComponent<AudioListener>();
+        player.AddComponent<Runner>();
+        EditorSceneManager.SaveScene(scene,Path);
+        EditorBuildSettings.scenes=new[]{new EditorBuildSettingsScene(Path,true)};
+        AssetDatabase.SaveAssets();
+    }
+}

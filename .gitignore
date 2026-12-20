@@ -1,0 +1,56 @@
+# Unity regenerates these folders. Keep Assets (including .meta), Packages
+# and ProjectSettings under version control.
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+/.utmp/
+/.sysinfo
+
+# Local builds, exports and debugging data
+/[Bb]uild/
+/[Bb]uilds/
+/[Bb]uild-*/
+/[Bb]uild_*/
+/[Bb]in/
+/*.apk
+/*.aab
+/*.app/
+/*.unitypackage
+/*.pdb
+/*_BackUpThisFolder_ButDontShipItWithYourGame/
+/*_BurstDebugInformation_DoNotShip/
+
+# Unity-generated solutions and local IDE state
+.vs/
+.vscode/
+.idea/
+/*.csproj
+/*.sln
+/*.slnx
+/*.suo
+/*.user
+/*.userprefs
+/*.DotSettings.user
+/*.pidb
+/*.booproj
+/*.unityproj
+/*.opendb
+/*.VC.db
+.consulo/
+
+# Local diagnostics, crash reports and editor backups
+/*.log
+/*.stacktrace
+/crash-report*
+*.swp
+*.swo
+*~
+
+# OS metadata
+.DS_Store
+Thumbs.db
+[Dd]esktop.ini

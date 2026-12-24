@@ -41,17 +41,57 @@ public class Runner : MonoBehaviour
     /// <summary>Builds the character and HUD when first enabled or after a script reload.</summary>
     void OnEnable()
     {
-        var eye=GetComponentInChildren<Camera>();
-        // Keep the scene's primitive geometry and sky exactly as authored.
-        if(!eye.TryGetComponent<RetroPrint>(out var print)) print=eye.gameObject.AddComponent<RetroPrint>();
-        if(character==null) BuildCharacter(eye);
-        print.Movement=character.Status;
-        layouts=Resources.Load<WeaponLayouts>("WeaponLayouts");
-        if(TryGetComponent(out lab)) layouts=lab.Initialize(layouts);
-        if(!TryGetComponent<PlayerWeapons>(out var combat))
-            combat=gameObject.AddComponent<PlayerWeapons>();
-        combat.Initialize(eye,character.Weapons,()=>CreateWeaponView(eye));
+        var eye = GetComponentInChildren<Camera>();
+        if (character == null) BuildCharacter(eye);
+        ConfigureCamera(eye);
+        layouts = LoadWeaponLayouts();
+        InitializeWeapons(eye);
         Capture(!lab || !lab.Visible);
+    }
+
+    void ConfigureCamera(Camera eye)
+    {
+        if (!eye.TryGetComponent<RetroPrint>(out var print))
+            print = eye.gameObject.AddComponent<RetroPrint>();
+        print.Movement = character.Status;
+    }
+
+    WeaponLayouts LoadWeaponLayouts()
+    {
+        var source = Resources.Load<WeaponLayouts>("WeaponLayouts");
+        return TryGetComponent(out lab) ? lab.Initialize(source) : source;
+    }
+
+    void InitializeWeapons(Camera eye)
+    {
+        if (!TryGetComponent<PlayerWeapons>(out var combat))
+            combat = gameObject.AddComponent<PlayerWeapons>();
+        combat.Initialize(eye, character.Weapons, () => CreateConfiguredWeaponView(eye));
+    }
+
+    IWeaponView CreateConfiguredWeaponView(Camera eye)
+    {
+        var view = CreateWeaponView(eye);
+        if (view != null && GetWeaponFitOverride(lab) is WeaponFit fit)
+        {
+            view.PositionOffset = fit.offset;
+            view.Size = fit.size;
+            view.Yaw = fit.yaw;
+        }
+        return view;
+    }
+
+    static WeaponFit? GetWeaponFitOverride(bool inWeaponLab)
+    {
+        float x = 0.15f, y = -0.05f, z = 0f;
+        if (inWeaponLab) return null;
+        return new WeaponFit
+        {
+
+            offset = new Vector3(x, y, z),
+            size = 1.1f,
+            yaw = -5f
+        };
     }
 
     void BuildCharacter(Camera eye)
@@ -69,11 +109,16 @@ public class Runner : MonoBehaviour
         hud = new PlayerHud(character.Status, settings.speed, settings.dashSpeed);
     }
 
-    void Capture(bool on)
+    static (CursorLockMode mode, bool visible) GetCursorState(bool captured) =>
+        captured ? (CursorLockMode.Locked, false) : (CursorLockMode.None, true);
+
+    static void Capture(bool on)
     {
-        Cursor.lockState=on?CursorLockMode.Locked:CursorLockMode.None;
-        Cursor.visible=!on;
+        var state = GetCursorState(on);
+        Cursor.lockState = state.mode;
+        Cursor.visible = state.visible;
     }
+
     void Update()
     {
         if(lab)

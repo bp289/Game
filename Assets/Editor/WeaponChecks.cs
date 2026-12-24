@@ -9,7 +9,7 @@ public static class WeaponChecks
     static void CheckInEditor()
     {
         Run();
-        Debug.Log("Revolver and movement checks passed.");
+        Debug.Log("Revolver, shotgun and movement checks passed.");
     }
 #endif
 
@@ -56,6 +56,7 @@ public static class WeaponChecks
         a.Weapons.Tick(.5f,false);
         Check(!a.Weapons.Reloading && a.Weapons.Rounds==1,"Exact reload deadline");
         CheckRevolver();
+        CheckShotgun();
         CheckMovement();
         foreach(int fps in new[]{30,60,120})
         {
@@ -103,6 +104,36 @@ public static class WeaponChecks
         Check(rack.Rounds==6 && rack.Reserve==5,"Partial manual reload");
         for(int i=0;i<3;i++) rack.Collect();
         Check(rack.Reserve==18 && !rack.Collect(),"Leave pickups when reserve is full");
+    }
+
+    static void CheckShotgun()
+    {
+        var rack=new WeaponFactory().Create();
+        rack.Tick(0,true);
+        rack.Select(WeaponSlot.Shotgun,1);
+        Check(rack.Capacity==2 && rack.Rounds==2 && rack.Reserve==2,"Double barrel ammunition");
+        rack.Tick(1,true);
+        Check(rack.Rounds==2,"Wait for the support hand on deploy");
+        rack.Tick(2,true);
+        rack.Tick(2.15f,true);
+        Check(rack.Rounds==1,"One shell per shot and independent shotgun cooldown");
+        rack.Tick(2.6f,true);
+        Check(rack.Rounds==0 && !rack.Reloading,"Finish the last recoil before opening");
+        rack.Tick(3.2f,false);
+        Check(rack.Reloading,"Reload the empty shotgun");
+        rack.Select(WeaponSlot.Revolver,3.3f);
+        Check(!rack.Reloading && rack.Rounds==5 && rack.Reserve==6,"Retain revolver ammo");
+        rack.Select(WeaponSlot.Shotgun,4);
+        rack.Tick(4.5f,false);
+        Check(rack.Reloading && rack.Rounds==0 && rack.Reserve==2,"Resume without losing shells");
+        rack.Tick(6.4f,false);
+        Check(!rack.Reloading && rack.Rounds==2 && rack.Reserve==0,"Load both chambers");
+        rack.Collect();
+        rack.Tick(7,true);
+        rack.Reload(7.05f);
+        rack.Tick(7.6f,false);
+        rack.Tick(9.5f,false);
+        Check(rack.Rounds==2 && rack.Reserve==1,"Top up only the missing shell");
     }
 
     static float CheckStride(float speed,int fps)

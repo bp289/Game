@@ -1,4 +1,4 @@
-"""Export the Blender pistol as a skinned first-person FBX. Run only in background mode.
+"""Export the Blender pistol or double barrel as a skinned first-person FBX. Run only in background mode.
 
 Blender's armature uses Preserve Volume skinning. Each cuff ring and each finger
 cross section has shared weights, so fit one rigid bone per group to the evaluated
@@ -19,9 +19,23 @@ PARTS = {
 # Clip endpoints include return keys after the manual Blender playback ranges.
 CLIPS = [('Ready', 2), ('Deploy', 54), ('Fire', 22), ('Reload', 135)]
 scene = bpy.context.scene
+shotgun = 'Shoot' in bpy.data.actions and '01   Shoot' in bpy.data.scenes
+if shotgun:
+    scene = bpy.data.scenes['01   Shoot']
+    bpy.context.window.scene = scene
+    scene.frame_set(1)
+    PARTS = {
+        'Arms': ['Arm.R', 'Arm.L'],
+        'Shotgun': ['Double Barrel Shotgun', 'Twin Barrels', 'Fore-end', 'Trigger Guard',
+                    'Front Trigger', 'Rear Trigger'],
+        'Chambers': ['Twin chamber rims'],
+        'Spent': ['Spent | Left', 'Spent | Right'],
+        'Fresh': ['Fresh | Left', 'Fresh | Right'],
+    }
+    CLIPS = [('Ready', 2), ('Deploy', 40), ('Fire', 42), ('Reload', 112)]
 # Identify the animated rig even if its display name changes.
 rig, = (obj for obj in scene.objects if obj.type == 'ARMATURE'
-        and 'Revolver' in obj.pose.bones and 'Muzzle' in obj.pose.bones)
+        and ('Shotgun' if shotgun else 'Revolver') in obj.pose.bones and 'Muzzle' in obj.pose.bones)
 action_data = rig.animation_data
 assert bpy.app.background and scene.render.fps == 60
 # At the origin the exported camera points down -Y with +Z up.
@@ -36,6 +50,10 @@ tracks = defaultdict(list)
 max_error = 0.
 
 def show(name, frame):
+    if shotgun and name in ('Ready', 'Fire'):
+        if name == 'Ready':
+            frame = 1
+        name = 'Shoot'
     a = bpy.data.actions[name]
     if action_data.action != a:
         action_data.action = a
@@ -54,7 +72,10 @@ def hinge_matrix(obj):
     return Matrix.LocRotScale(m.translation, m.to_quaternion(), None)
 
 def collect(part, objects):
-    dep = show('Ready', 1) if part == 'Pistol' else show('Reload', 46)
+    if part in ('Loader', 'Cartridges', 'Fresh'):
+        dep = show('Reload', 46)
+    else:
+        dep = show('Ready', 1)
     vertices, faces, colors, uvs = [], [], [], []
     weights = {}
     for name in objects:
@@ -68,11 +89,16 @@ def collect(part, objects):
         data.calc_loop_triangles()
         # Copy evaluated loop UVs to keep seams and the boolean chamber walls.
         layer = data.uv_layers.active
-        if layer is None:
+        if layer is None and part != 'Chambers':
             raise ValueError(f"{name} needs a UV map for Player-Pistol-PSX.png")
         for tri in data.loop_triangles:
             faces.append(tuple(base+i for i in tri.vertices))
-            uvs.extend(tuple(layer.data[i].uv) for i in tri.loops)
+            if part == 'Chambers':
+                # Palette bands used by HunterMetal for the steel rings and dark wells.
+                band = (1, 3, 0)[tri.material_index]
+                uvs.extend([((band + .5) / 16, .5)] * 3)
+            else:
+                uvs.extend(tuple(layer.data[i].uv) for i in tri.loops)
             colors.append(tuple(data.materials[tri.material_index].diffuse_color))
         if name.startswith('Arm.'):
             # Store a separate track for each unique weight combination.
@@ -89,7 +115,7 @@ def collect(part, objects):
                 weights[bone] = [base+j for j in indices]
                 reference[bone] = rig.pose.bones[source].matrix.to_quaternion().inverted()
         else:
-            bone = 'Part_'+name.replace(' ','_')
+            bone = 'Part_'+name.replace(' | ', '_').replace(' ','_')
             pivots[name] = bone
             rest[bone] = hinge_matrix(obj)
             weights[bone] = list(range(base, base+len(xyz)))
@@ -107,7 +133,13 @@ def sample(action, frame):
             obj = bpy.data.objects[name].evaluated_get(dep)
             if name in pivots:
                 bone = pivots[name]
-                tracks[bone].append(hinge_matrix(obj) if not obj.hide_render else rest[bone])
+                # The shotgun hides shell pairs with zero scale. Keep the last valid
+                # rotation while the renderer is disabled in the game.
+                if obj.hide_render or obj.matrix_world.to_scale().length < .001:
+                    mat = tracks[bone][-1] if tracks[bone] else rest[bone]
+                else:
+                    mat = hinge_matrix(obj)
+                tracks[bone].append(mat)
                 continue
             if obj.hide_render:
                 for bone, *_ in sections[name]:
@@ -144,20 +176,24 @@ def export(path):
     for action, count in CLIPS:
         for frame in range(1,count+1):
             sample(action,frame)
-            if action == 'Reload':
+            if action == 'Reload' and not shotgun:
                 for n in ['Arm.L','Speedloader','Round 01']:
                     if not bpy.data.objects[n].hide_render:
                         visibility.setdefault(n,[]).append(frame)
     print('Visibility', [(n,min(fs),max(fs)) for n,fs in visibility.items()])
     print('Largest fitted vertex error in metres:', max_error)
+    if shotgun:
+        for source, suffix in [('T_DoubleBarrelShotgun.png', '-PSX.png'), ('T_Shells.png', '-Shells.png')]:
+            path.with_name(path.stem + suffix).write_bytes(bpy.data.images[source].packed_file.data)
     # Build a clean export in memory. Nothing is saved to the source .blend.
     bpy.ops.wm.read_factory_settings(use_empty=True)
     ctx = bpy.context
     ctx.scene.render.fps = 60
     ctx.scene.frame_start = 0
     ctx.scene.frame_end = sum(n for _,n in CLIPS)-1
-    data = bpy.data.armatures.new('Pistol rig')
-    arm = bpy.data.objects.new('PistolRig',data)
+    label = 'Shotgun' if shotgun else 'Pistol'
+    data = bpy.data.armatures.new(label + ' rig')
+    arm = bpy.data.objects.new(label + 'Rig',data)
     ctx.collection.objects.link(arm)
     ctx.view_layer.objects.active = arm
     arm.select_set(True)

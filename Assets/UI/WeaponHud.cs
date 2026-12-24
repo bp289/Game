@@ -19,7 +19,7 @@ public static class WeaponHud
 
         Frame(x,y,123*s,39*s,s);
         Text(rack.Rounds.ToString("00"),x+6*s,y+5*s,2*s,accent);
-        Text("REVOLVER",x+34*s,y+5*s,s,Paper);
+        Text(rack.Current==WeaponSlot.Shotgun ? "SHOTGUN" : "REVOLVER",x+34*s,y+5*s,s,Paper);
         Text("RESERVE "+rack.Reserve.ToString("00"),x+34*s,y+15*s,s,accent);
         Rect(x+6*s,y+22*s,22*s,2*s,Track);
         Rect(x+6*s,y+22*s,22*s*fill,2*s,accent);

@@ -8,7 +8,15 @@ The original 256 × 256 texture sheet `Assets/Resources/Player-Pistol-PSX.png` w
 
 The ammunition chest at `Assets/Resources/Nightgrid/Placeholders/Ammo.obj` was made for Slipway and uses HunterMetal.shader.
 
+## Double barrel
+
+[PSX Double Barrel Shotgun](https://sketchfab.com/3d-models/psx-double-barrel-shotgun-7d90bd28bb564b4f806d3f34f5974ef1) by Charckes (@charlesmoch), Sketchfab Free Standard. The player's downloaded model and its original packed 256 × 256 sheet were adapted in `Shotgun.blend` with a break hinge, chamber rims and animated triggers. The Unity model `Player-Shotgun.fbx` includes the player's textured arms and the new deploy, recoil and reload animations.
+
+The shells and their texture come from [PSX Shotgun](https://sketchfab.com/3d-models/psx-shotgun-227daf7aaa3c418481dc294723026381) by [Tomitos](https://sketchfab.com/Tomitos_), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The shell was scaled, duplicated, and animated for ejection and loading. The earlier pump shotgun stays archived.
+
 ## Audio in the game
+
+- Shotgun.wav and ShotgunCock.wav are unchanged copies of the player's REAPER renders `Shotgun1.wav` and `Shotgun Cock 1.wav`. The session media includes [Shotgun 02 by clueless79](https://freesound.org/people/clueless79/sounds/544676/) and [Various Shotgun Pumps by jeseid77](https://freesound.org/people/jeseid77/sounds/86246/) ([Sampling+](https://creativecommons.org/licenses/sampling+/1.0/)). Confirm the final layers and the first sample's license before distribution.
 
 - Pickup.wav uses [Chik-Chak 1 (Gun Slide)](https://freesound.org/people/magnuswaker/sounds/530225/) by magnuswaker. Resampled at 1.5× speed, converted to mono, trimmed and faded. Verify the source license before publishing.
 - Revolver.wav is the player's REAPER render. Confirm the final layer list and licenses before distribution. The following are candidate sources from the editing session, not a confirmed final mix.
@@ -35,7 +43,7 @@ The earlier revolver model is retained for reference. `Assets/Art/Swordmanck` pr
 
 [PSX Shotgun](https://sketchfab.com/3d-models/psx-shotgun-227daf7aaa3c418481dc294723026381) by [Tomitos](https://sketchfab.com/Tomitos_), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-The practice yard and Weapon Lab previously used this shotgun. `Assets/Art/Tomitos` contains the original Shotgun.fbx, T_Shotgun512.png and T_Shells.png from psx-shotgun.zip. The first-person meshes in `Assets/Resources/Nightgrid/Tomitos` use a new grip origin, orientation and uniform scale. Shotgun.obj contains the fixed parts and ShotgunPump.obj contains the original moving fore-end. Both use the original texture, copied as Shotgun.png. The ammo box and shells remain in the source FBX only.
+The practice yard and Weapon Lab previously used this shotgun. `Assets/Art/Tomitos` contains the original Shotgun.fbx, T_Shotgun512.png and T_Shells.png from psx-shotgun.zip. The first-person meshes in `Assets/Resources/Nightgrid/Tomitos` use a new grip origin, orientation and uniform scale. Shotgun.obj contains the fixed parts and ShotgunPump.obj contains the original moving fore-end. Both use the original texture, copied as Shotgun.png. The double barrel reuses the shells from that source.
 
 [12 sci-fi/cyberpunk guns asset-pack](https://ab8b.itch.io/cyberpunk-guns-asset-pack) © 2024 Abigail 8bits, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
@@ -46,7 +54,6 @@ The earlier shotgun with its separate fore-end, sliding rails and extracted text
 ### Archived audio
 
 - The former Gatling used `Assets/Resources/Sound/Mini.wav`, an unchanged copy of the player's `Machine gun sound 1.wav` render. The session media includes `212606__pgi__machine-gun-002-triple-shot.ogg` by pgi. The final layers and their licenses are unconfirmed.
-- Shotgun.wav and ShotgunCock.wav are unchanged copies of the player's REAPER renders `Shotgun1.wav` and `Shotgun Cock 1.wav`. The session media includes [Shotgun 02 by clueless79](https://freesound.org/people/clueless79/sounds/544676/) and [Various Shotgun Pumps by jeseid77](https://freesound.org/people/jeseid77/sounds/86246/) ([Sampling+](https://creativecommons.org/licenses/sampling+/1.0/)). Confirm the final layers and the first sample's license before distribution.
 
 ## Earlier assets
 

@@ -1,6 +1,7 @@
 using UnityEngine;
+using UnityEngine.Serialization;
 
-/// <summary>Camera-space fit shared by the revolver and its animated hands.</summary>
+/// <summary>Camera-space fit shared by the equipped weapon and its animated hands.</summary>
 [System.Serializable]
 public struct WeaponFit
 {
@@ -12,5 +13,15 @@ public struct WeaponFit
 
 public sealed class WeaponLayouts : ScriptableObject
 {
-    public WeaponFit revolver=WeaponFit.Native;
+    [FormerlySerializedAs("revolver")]
+    public WeaponFit weaponFit=WeaponFit.Native;
+    public WeaponFit shotgunFit=WeaponFit.Native;
+
+    public WeaponFit GetFit(WeaponSlot slot) => slot==WeaponSlot.Shotgun ? shotgunFit : weaponFit;
+
+    public void SetFit(WeaponSlot slot,WeaponFit fit)
+    {
+        if(slot==WeaponSlot.Shotgun) shotgunFit=fit;
+        else weaponFit=fit;
+    }
 }

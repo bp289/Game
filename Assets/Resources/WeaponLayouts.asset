@@ -12,7 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 30d5b4969b62102219b6128915a09924, type: 3}
   m_Name: WeaponLayouts
   m_EditorClassIdentifier:
-  revolver:
+  weaponFit:
     size: 1
     offset: {x: -0.005, y: -0.036, z: 0}
+    yaw: 0
+  shotgunFit:
+    size: 1
+    offset: {x: 0, y: 0, z: 0}
     yaw: 0

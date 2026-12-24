@@ -1,11 +1,14 @@
 using System;
 
-/// <summary>Creates a fresh revolver and ammunition supply for each player.</summary>
+public enum WeaponSlot { Revolver, Shotgun }
+
+/// <summary>Creates a fresh loadout for each player.</summary>
 public class WeaponFactory
 {
-    public WeaponRack Create() => new WeaponRack(CreateWeapon());
+    public WeaponRack Create() => new WeaponRack(CreateWeapon(), CreateShotgun());
 
     protected virtual Weapon CreateWeapon() => new Weapon(6, .23f, 1.15f);
+    protected virtual Weapon CreateShotgun() => new Weapon(2, .55f, 111f / 60f);
 }
 
 /// <summary>A single weapon's magazine, reserve, cooldown and reload timing.</summary>

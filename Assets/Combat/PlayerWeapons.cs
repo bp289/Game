@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-/// <summary>Translates revolver shots into yard impacts and temporary effects.</summary>
+/// <summary>Translates weapon shots into yard impacts and temporary effects.</summary>
 public sealed class PlayerWeapons : MonoBehaviour
 {
     class Target
@@ -15,7 +15,9 @@ public sealed class PlayerWeapons : MonoBehaviour
     RaycastHit[] hits=new RaycastHit[16];
     Camera eye;
     AudioSource sound;
-    AudioClip shot, pickup;
+    AudioClip shot, pickup, blast, close;
+    readonly List<Pellet> pellets=new List<Pellet>(PelletCount*2);
+    bool closing;
     WeaponRack rack;
     IWeaponView view;
     System.Func<IWeaponView> createView;
@@ -26,6 +28,10 @@ public sealed class PlayerWeapons : MonoBehaviour
     float hitUntil;
     int kills;
     bool focused;
+
+    /// <summary>Active first-person view. Null before initialization or while disabled.</summary>
+    public IWeaponView View => view;
+    public WeaponSlot Current => rack.Current;
 
     // AddComponent invokes OnEnable before Runner can supply dependencies.
     public void Initialize(Camera camera,WeaponRack weapons,System.Func<IWeaponView> create)
@@ -57,6 +63,9 @@ public sealed class PlayerWeapons : MonoBehaviour
         yard=new GameObject("Practice targets and effects").transform;
         sound=yard.gameObject.AddComponent<AudioSource>();
         shot=Resources.Load<AudioClip>("Sound/Revolver");
+        blast=Resources.Load<AudioClip>("Sound/Shotgun");
+        close=Resources.Load<AudioClip>("Sound/ShotgunCock");
+        view.Select(rack.Current);
         rack.Fired+=Fire;
         pickup=Resources.Load<AudioClip>("Sound/Pickup");
         rim=new Material(Resources.Load<Shader>("Signal")) {color=new Color(.25f,.04f,.058f)};
@@ -98,19 +107,48 @@ public sealed class PlayerWeapons : MonoBehaviour
         if(view==null) return;
         float dt=Time.deltaTime;
         UpdateTargets();
+        MovePellets(dt);
         bool locked=Cursor.lockState==CursorLockMode.Locked && Application.isFocused;
         if(!locked || Input.GetKeyDown(KeyCode.Backspace))
         {
             rack.CancelAction();
+            closing=false;
             view.Tick(rack,0);
             focused=false;
             return;
         }
+        ReadWeaponSelection();
         CollectAmmo();
         if(Input.GetKeyDown(KeyCode.R)) rack.Reload(Time.time);
         if(focused) rack.Tick(Time.time,Input.GetMouseButtonDown(0));
+        UpdateReloadSound();
         view.Tick(rack,dt);
         focused=true;
+    }
+
+    public void SelectWeapon(WeaponSlot slot)
+    {
+        if(view==null || slot==rack.Current) return;
+        closing=false;
+        rack.Select(slot,Time.time);
+        view.Select(slot);
+    }
+
+    void ReadWeaponSelection()
+    {
+        if(Input.GetKeyDown(KeyCode.Alpha1)) SelectWeapon(WeaponSlot.Revolver);
+        else if(Input.GetKeyDown(KeyCode.Alpha2)) SelectWeapon(WeaponSlot.Shotgun);
+        else if(Input.mouseScrollDelta.y!=0)
+            SelectWeapon(Current==WeaponSlot.Revolver ? WeaponSlot.Shotgun : WeaponSlot.Revolver);
+    }
+
+    void UpdateReloadSound()
+    {
+        // The second click in this recording lines up with the hinge closing on frame 90.
+        bool atLatch=Current==WeaponSlot.Shotgun && rack.Reloading &&
+            rack.ReloadProgress(Time.time)>=74f/111f;
+        if(atLatch && !closing) sound.PlayOneShot(close,.5f);
+        closing=atLatch;
     }
 
     void CollectAmmo()
@@ -206,6 +244,11 @@ public sealed class PlayerWeapons : MonoBehaviour
         Vector3 origin=eye.transform.position, direction=eye.transform.forward;
         Material paint=view.Accent;
         view.Recoil();
+        if(Current==WeaponSlot.Shotgun)
+        {
+            FireShotgun(origin,direction);
+            return;
+        }
         sound.PlayOneShot(shot,.46f);
         const float damage=50, width=.022f;
         Vector3 end=origin+direction*160;
@@ -216,6 +259,72 @@ public sealed class PlayerWeapons : MonoBehaviour
             Flash(end,width*5+.12f,paint,.075f);
         }
         Beam(view.Muzzle,end,width,paint,.035f);
+    }
+
+    const float PelletSpeed=105f, PelletRange=85f, TracerLength=2.5f;
+    const int PelletCount=12;
+
+    struct Pellet
+    {
+        public Vector3 origin, muzzle, direction;
+        public float travel;
+        public Transform tracer;
+    }
+
+    void FireShotgun(Vector3 origin,Vector3 forward)
+    {
+        sound.PlayOneShot(blast,.54f);
+        float phase=Random.Range(0f,2*Mathf.PI);
+        var muzzle=view.Muzzle;
+        for(int i=0;i<PelletCount;i++)
+        {
+            // Keep one pellet on the crosshair and spread the rest over a disc.
+            float radius=.09f*Mathf.Sqrt(i/(PelletCount-1f));
+            float angle=phase+i*2.399963f;
+            Vector3 radial=eye.transform.right*Mathf.Cos(angle)+eye.transform.up*Mathf.Sin(angle);
+            pellets.Add(new Pellet
+            {
+                origin=origin, muzzle=muzzle, direction=(forward+radial*radius).normalized,
+                tracer=WeaponView.Shape(yard,view.Accent,muzzle,Vector3.zero)
+            });
+        }
+    }
+
+    static Vector3 TracerPoint(Pellet pellet,float distance)
+    {
+        var path=pellet.origin+pellet.direction*distance;
+        return Vector3.Lerp(pellet.muzzle,path,Mathf.Clamp01(distance/3f));
+    }
+
+    void MovePellets(float dt)
+    {
+        for(int i=pellets.Count-1;i>=0;i--)
+        {
+            var pellet=pellets[i];
+            var start=pellet.origin+pellet.direction*pellet.travel;
+            float step=Mathf.Min(PelletSpeed*dt,PelletRange-pellet.travel);
+            bool impact=Trace(start,pellet.direction,step,out var hit);
+            pellet.travel+=impact ? hit.distance : step;
+            var tip=impact ? hit.point : TracerPoint(pellet,pellet.travel);
+            var tail=TracerPoint(pellet,Mathf.Max(0,pellet.travel-TracerLength));
+            var delta=tip-tail;
+            pellet.tracer.position=(tip+tail)*.5f;
+            if(delta.sqrMagnitude>.000001f) pellet.tracer.rotation=Quaternion.LookRotation(delta);
+            pellet.tracer.localScale=new Vector3(.026f,.026f,delta.magnitude);
+            if(!impact && pellet.travel<PelletRange)
+            {
+                pellets[i]=pellet;
+                continue;
+            }
+
+            if(impact)
+            {
+                if(targets.TryGetValue(hit.collider,out var plate)) Damage(plate,22f,pellet.direction);
+                Flash(tip,.13f,view.Accent,.055f);
+            }
+            Destroy(pellet.tracer.gameObject,.03f);
+            pellets.RemoveAt(i);
+        }
     }
 
     void OnGUI()
@@ -233,6 +342,8 @@ public sealed class PlayerWeapons : MonoBehaviour
         focused=false;
         StopAllCoroutines();
         packs.Clear();
+        pellets.Clear();
+        closing=false;
         if(caseFinish) Destroy(caseFinish);
         targets.Clear();
         if(yard) Destroy(yard.gameObject);

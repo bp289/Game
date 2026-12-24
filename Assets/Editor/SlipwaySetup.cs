@@ -7,6 +7,16 @@ using System.IO;
 public static class SlipwaySetup
 {
     const string Path="Assets/Slipway.unity";
+
+    [MenuItem("Slipway/Open Weapon Lab")]
+    static void OpenLab()
+    {
+        if(EditorApplication.isPlayingOrWillChangePlaymode ||
+           !EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+        EditorSceneManager.OpenScene("Assets/WeaponLab.unity");
+        Selection.activeGameObject=Object.FindAnyObjectByType<WeaponLab>().gameObject;
+    }
+
     [InitializeOnLoadMethod]
     static void Init()
     {
@@ -32,10 +42,10 @@ public static class SlipwaySetup
         if(File.Exists(Path)||EditorApplication.isPlayingOrWillChangePlaymode) return;
         if(!Application.isBatchMode && !EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
         var scene=EditorSceneManager.NewScene(NewSceneSetup.EmptyScene);
-        var floor=Paint("Graphite",new Color(.26f,.31f,.37f));
-        var block=Paint("Chalk",new Color(.76f,.8f,.82f));
-        var orange=Paint("Vermilion",new Color(1,.29f,.06f));
-        var stripe=Paint("Seafoam",new Color(.18f,.94f,.82f));
+        var floor=Paint("Graphite",new Color(.34f,.34f,.37f));
+        var block=Paint("Chalk",new Color(.68f,.66f,.64f));
+        var red=Paint("Vermilion",new Color(.68f,.18f,.17f));
+        var stripe=Paint("Seafoam",new Color(.84f,.75f,.58f));
         var level=new GameObject("Practice yard").transform;
         void Box(string name,float x,float y,float z,float w,float h,float d,Material m)
         {
@@ -54,21 +64,24 @@ public static class SlipwaySetup
         {
             Box("Lane",s*3,.002f,0,.08f,.004f,56,block);
             Box("Boundary",s*19.75f,1,0,.5f,2,56,block);
-            Box("Dash gate",s*2,2,18,.5f,4,1,orange);
+            Box("Dash gate",s*2,2,18,.5f,4,1,red);
         }
-        Box("Gate lintel",0,4,18,4.5f,.5f,1,orange);
+        Box("Gate lintel",0,4,18,4.5f,.5f,1,red);
         for(int i=0;i<4;i++)
         {
             float h=1.4f*(i+1), z=-12+i*8;
             Box("Jump pad "+(i+1),-10,h/2,z,6,h,5,block);
-            Box("Lip",-10,h,z,6,.01f,5,orange);
+            Box("Lip",-10,h,z,6,.01f,5,red);
             Box("Slalom",i%2==0?9:14,1.5f,z,5,3,2,block);
         }
-        Box("Landing",0,-.5f,36,12,1,8,orange);
+        Box("Landing",0,-.5f,36,12,1,8,red);
         RenderSettings.ambientMode=UnityEngine.Rendering.AmbientMode.Flat;
-        RenderSettings.ambientLight=new Color(.64f,.68f,.75f);
+        RenderSettings.skybox=AssetDatabase.LoadAssetAtPath<Material>("Assets/Moonlight.mat");
+        RenderSettings.ambientLight=new Color(.32f,.33f,.44f);
         var sun=new GameObject("Sun").AddComponent<Light>();
         sun.type=LightType.Directional;
+        sun.color=new Color(.76f,.81f,1);
+        sun.intensity=.85f;
         sun.shadows=LightShadows.Soft;
         sun.transform.rotation=Quaternion.Euler(48,-32,0);
         var player=new GameObject("Runner");
@@ -84,8 +97,8 @@ public static class SlipwaySetup
         cam.transform.localPosition=Vector3.up*1.62f;
         cam.fieldOfView=82;
         cam.nearClipPlane=.04f;
-        cam.clearFlags=CameraClearFlags.SolidColor;
-        cam.backgroundColor=new Color(.58f,.76f,.9f);
+        cam.clearFlags=CameraClearFlags.Skybox;
+        cam.backgroundColor=new Color(.05f,.045f,.09f);
         cam.gameObject.AddComponent<AudioListener>();
         player.AddComponent<Runner>();
         EditorSceneManager.SaveScene(scene,Path);

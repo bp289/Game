@@ -1,6 +1,5 @@
 using System;
 using UnityEngine;
-using Gun = WeaponRack.Gun;
 
 /// <summary>Scene-independent regression checks. Runs in the editor without touching Play mode.</summary>
 public static class WeaponChecks
@@ -10,21 +9,13 @@ public static class WeaponChecks
     static void CheckInEditor()
     {
         Run();
-        Debug.Log("Weapon checks passed for all five slots.");
+        Debug.Log("Revolver and movement checks passed.");
     }
 #endif
 
-    sealed class TestShot : IShotAnimation
-    {
-        public ShotPose Sample(float seconds,float power,float side) =>
-            new ShotPose { Slip=power*.01f };
-    }
-
     sealed class TestFactory : WeaponFactory
     {
-        protected override IShotAnimation CreateShotAnimation(Gun gun) => new TestShot();
-        protected override Weapon CreateWeapon(Gun gun) =>
-            gun==Gun.Revolver ? new Weapon(1,.1f,.5f,CreateShotAnimation(gun)) : base.CreateWeapon(gun);
+        protected override Weapon CreateWeapon() => new Weapon(1,.2f,.5f);
     }
 
     sealed class TestCharacters : CharacterFactory
@@ -58,18 +49,13 @@ public static class WeaponChecks
         var characters=new TestCharacters(new TestFactory());
         var a=characters.Create(null,null,default(MovementSettings));
         var b=characters.Create(null,null,default(MovementSettings));
-        a.Weapons.Tick(0,.01f,true,true,false);
+        a.Weapons.Tick(0,true);
         Check(a.Weapons.Reloading && b.Weapons.Rounds==1 && !b.Weapons.Reloading,"Independent injected weapons");
-        a.Weapons.Tick(.499f,.01f,false,false,false);
+        a.Weapons.Tick(.499f,false);
         Check(a.Weapons.Reloading,"Factory duration respected");
-        a.Weapons.Tick(.5f,.01f,false,false,false);
+        a.Weapons.Tick(.5f,false);
         Check(!a.Weapons.Reloading && a.Weapons.Rounds==1,"Exact reload deadline");
-        foreach(Gun gun in Enum.GetValues(typeof(Gun)))
-        {
-            b.Weapons.Select((int)gun);
-            Check(b.Weapons.ShotAnimation.Sample(.1f,1,1).Slip==.01f,gun+" injected animation");
-            CheckGun(gun);
-        }
+        CheckRevolver();
         CheckMovement();
         foreach(int fps in new[]{30,60,120})
         {
@@ -77,6 +63,46 @@ public static class WeaponChecks
             float boost=CheckStride(36,fps);
             Check(run>.058f && boost>run,"Wide swing at "+fps+" fps");
         }
+    }
+
+    static void CheckRevolver()
+    {
+        var rack=new WeaponFactory().Create();
+        Check(rack.Rounds==6 && rack.Reserve==6 && rack.Capacity==6,"Revolver ammunition");
+        Check(rack.Equipped.Interval==.23f && rack.Equipped.ReloadTime==1.15f,"Revolver timing");
+        int shots=0, starts=0, ends=0;
+        rack.Fired+=()=>shots++;
+        rack.ReloadStarted+=()=>starts++;
+        rack.ReloadCompleted+=()=>ends++;
+        rack.Tick(0,true);
+        rack.Tick(.22f,true);
+        rack.Tick(.23f,false);
+        Check(shots==1 && rack.Rounds==5,"Cooldown and one shot per press");
+        rack.Tick(.23f,true);
+        Check(shots==2,"Fire at the cooldown deadline");
+        for(int i=1;i<=4;i++) rack.Tick(i,true);
+        Check(rack.Rounds==0 && rack.Reloading && starts==1 && shots==6,"Automatic reload");
+        rack.Tick(5,true);
+        Check(shots==6 && rack.Reserve==6 && starts==1,"Reload lock");
+        rack.CancelAction();
+        Check(!rack.Reloading && rack.Reserve==6,"Cancel without consuming ammunition");
+        rack.Tick(6,false);
+        Check(rack.Reloading && starts==2,"Resume empty reload");
+        rack.Tick(8,false);
+        Check(rack.Rounds==6 && rack.Reserve==0 && ends==1,"Refill exactly once");
+        for(int i=9;i<=15;i++) rack.Tick(i,true);
+        Check(!rack.Reloading && rack.Rounds==0 && shots==12,"No free ammunition");
+        rack.Collect();
+        rack.Tick(16,false);
+        Check(rack.Reloading,"Reload after pickup");
+        rack.Tick(18,false);
+        rack.Collect();
+        rack.Tick(19,true);
+        rack.Reload(19);
+        rack.Tick(21,false);
+        Check(rack.Rounds==6 && rack.Reserve==5,"Partial manual reload");
+        for(int i=0;i<3;i++) rack.Collect();
+        Check(rack.Reserve==18 && !rack.Collect(),"Leave pickups when reserve is full");
     }
 
     static float CheckStride(float speed,int fps)
@@ -109,15 +135,9 @@ public static class WeaponChecks
         var source=new Stationary();
         int[] cues=new int[5];
         IWeaponMotion motion=new WeaponMotion(source,(cue,gain)=>cues[(int)cue]++);
-        var rack=new WeaponFactory().Create();
         source.Motion=new Locomotion { Grounded=true, Sliding=true, LocalVelocity=Vector3.forward*23 };
         for(int i=0;i<20;i++) motion.Advance(1f/60);
-        foreach(Gun gun in Enum.GetValues(typeof(Gun)))
-        {
-            rack.Select((int)gun);
-            motion.Advance(1f/60);
-            Check(motion.Angles.z>15 && motion.Offset.x<-.03f,gun+" slide carry");
-        }
+        Check(motion.Angles.z>15 && motion.Offset.x<-.03f,"Slide carry");
         source.Motion=new Locomotion { Dashing=true, LocalVelocity=Vector3.forward*42 };
         for(int i=0;i<8;i++) motion.Advance(1f/60);
         Check(motion.Offset.z<-.035f,"Dash tuck");
@@ -130,58 +150,5 @@ public static class WeaponChecks
             cues[(int)MovementCue.Step]==0,"No extra boot hits during slide, dash or flight");
         for(int i=0;i<90;i++) motion.Advance(1f/60);
         Check(motion.Angles.sqrMagnitude<.0001f && motion.Offset.sqrMagnitude<.0001f,"Return to rest");
-    }
-
-    static void CheckGun(Gun gun)
-    {
-        var rack=new WeaponFactory().Create();
-        rack.Select((int)gun);
-        var animation=rack.ShotAnimation;
-        Check(animation.Sample(.025f,1,1).Offset.z<0,gun+" pullback");
-        Check(animation.Sample(2,1,1).Angles.sqrMagnitude==0,gun+" settles");
-        var playback=new ShotPlayback();
-        playback.Fire(animation,0,1);
-        var before=playback.Sample(.055f);
-        playback.Fire(animation,.055f,1);
-        var after=playback.Sample(.055f);
-        Check((before.Angles-after.Angles).sqrMagnitude<.00001f &&
-              (before.Offset-after.Offset).sqrMagnitude<.00001f,gun+" continuous repeat fire");
-        Check(after.FlashScale.z>0,gun+" instant muzzle flash");
-        playback.Reset();
-        Check(playback.Sample(.06f).Angles.sqrMagnitude==0,gun+" clear on switch");
-        int shots=0, starts=0, ends=0;
-        rack.Fired+=(g,p)=>shots++;
-        rack.ReloadStarted+=()=>starts++;
-        rack.ReloadCompleted+=()=>ends++;
-        int size=rack.Capacity;
-        float time=0;
-        Action shoot=()=>{
-            time+=2;
-            rack.Tick(time,.25f,true,true,false);
-            if(gun==Gun.Pulse) rack.Tick(time+=.5f,.01f,false,false,true);
-        };
-        for(int i=0;i<size;i++) shoot();
-        Check(rack.Rounds==0 && rack.Reloading && starts==1 && shots==size,gun+" auto reload");
-        rack.Tick(time+.2f,.01f,true,true,false);
-        Check(shots==size && rack.Reserve==size && starts==1,gun+" reload lock");
-        rack.Select((int)gun+1);
-        rack.Select((int)gun);
-        Check(!rack.Reloading && rack.Reserve==size,gun+" cancel on swap");
-        rack.Tick(time+=.5f,.01f,false,false,false);
-        Check(rack.Reloading && starts==2,gun+" resume empty slot");
-        rack.Tick(time+=3,.01f,false,false,false);
-        Check(rack.Rounds==size && rack.Reserve==0 && ends==1,gun+" refill exactly once");
-        for(int i=0;i<size;i++) shoot();
-        shoot();
-        Check(!rack.Reloading && rack.Rounds==0 && shots==2*size,gun+" no free ammo");
-        rack.Collect();
-        rack.Tick(time+=.1f,.01f,false,false,false);
-        Check(rack.Reloading,gun+" reload after pickup");
-        rack.Tick(time+=3,.01f,false,false,false);
-        rack.Collect();
-        shoot();
-        rack.Reload(time);
-        rack.Tick(time+=3,.01f,false,false,false);
-        Check(rack.Rounds==size && rack.Reserve==size-1,gun+" partial manual reload");
     }
 }

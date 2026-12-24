@@ -5,6 +5,8 @@ using UnityEngine;
 public sealed class RetroPrint : MonoBehaviour
 {
     [Range(180,1080)] public int lines=400;
+    public IMovementStatus Movement { get; set; }
+    float bloodRush;
     Material effect;
 
     void OnEnable() => effect=new Material(Resources.Load<Shader>("Print"));
@@ -12,6 +14,9 @@ public sealed class RetroPrint : MonoBehaviour
     void OnRenderImage(RenderTexture source, RenderTexture destination)
     {
         effect.SetFloat("_Lines",lines);
+        // The screen edges redden briefly during a dash.
+        bloodRush=Movement!=null && Movement.Motion.Dashing ? 1 : Mathf.MoveTowards(bloodRush,0,Time.deltaTime*5);
+        effect.SetFloat("_BloodRush",bloodRush);
         int w=Mathf.Max(1,source.width/4), h=Mathf.Max(1,source.height/4);
         var a=RenderTexture.GetTemporary(w,h,0);
         var b=RenderTexture.GetTemporary(w,h,0);

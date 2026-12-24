@@ -1,8 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
-using Gun = WeaponRack.Gun;
 
-/// <summary>Translates weapon shots into yard impacts, projectiles and temporary effects.</summary>
+/// <summary>Translates revolver shots into yard impacts and temporary effects.</summary>
 public sealed class PlayerWeapons : MonoBehaviour
 {
     class Target
@@ -12,21 +11,11 @@ public sealed class PlayerWeapons : MonoBehaviour
         public float health = 100, returnAt, flash;
     }
 
-    class Rocket
-    {
-        public Transform model;
-        public Vector3 direction;
-        public float expires;
-    }
-
     readonly Dictionary<Collider, Target> targets = new Dictionary<Collider, Target>();
-    readonly List<Rocket> rockets = new List<Rocket>();
+    RaycastHit[] hits=new RaycastHit[16];
     Camera eye;
     AudioSource sound;
-    readonly AudioClip[] shots=new AudioClip[5];
-    AudioClip latch,seat,pickup,blast;
-    readonly AudioClip[] miniBurst=new AudioClip[3];
-    int burstIndex;
+    AudioClip shot, pickup;
     WeaponRack rack;
     IWeaponView view;
     System.Func<IWeaponView> createView;
@@ -58,7 +47,6 @@ public sealed class PlayerWeapons : MonoBehaviour
         try
         {
             view=createView();
-            view.Select(rack.Current);
         }
         catch
         {
@@ -68,34 +56,23 @@ public sealed class PlayerWeapons : MonoBehaviour
         }
         yard=new GameObject("Practice targets and effects").transform;
         sound=yard.gameObject.AddComponent<AudioSource>();
-        for(int i=0;i<shots.Length;i++)
-            shots[i]=Resources.Load<AudioClip>("Sound/"+(Gun)i);
-        miniBurst[0]=shots[(int)Gun.Mini];
-        miniBurst[1]=Resources.Load<AudioClip>("Sound/MiniB");
-        miniBurst[2]=Resources.Load<AudioClip>("Sound/MiniC");
-        latch=Resources.Load<AudioClip>("Sound/Latch");
-        seat=Resources.Load<AudioClip>("Sound/Seat");
+        shot=Resources.Load<AudioClip>("Sound/Revolver");
         rack.Fired+=Fire;
-        rack.ReloadStarted+=PlayLatch;
-        rack.ReloadCompleted+=PlayCatch;
         pickup=Resources.Load<AudioClip>("Sound/Pickup");
-        blast=Resources.Load<AudioClip>("Sound/Blast");
-        rim=new Material(Resources.Load<Shader>("Signal")) {color=new Color(.09f,.14f,.21f)};
+        rim=new Material(Resources.Load<Shader>("Signal")) {color=new Color(.25f,.04f,.058f)};
         PlaceTarget(-4.3f,1.65f,-9);
         PlaceTarget(4.3f,1.65f,-5);
         PlaceTarget(-4.3f,1.65f,4);
         PlaceTarget(5,2.7f,12);
         PlaceTarget(7.3f,2.7f,12);
         PlaceTarget(0,1.65f,24);
-        caseFinish=new Material(Resources.Load<Shader>("Nightgrid/Phosphor"));
+        caseFinish=new Material(Resources.Load<Shader>("HunterMetal"));
         foreach(var position in new[]{new Vector3(0,.48f,-14),new Vector3(-6,.48f,-1),
             new Vector3(6,.48f,7),new Vector3(-10,6.08f,12),new Vector3(0,.48f,23),
             new Vector3(0,.48f,36)})
-            packs.Add(NightgridModel.Mount("AmmoCase",yard,caseFinish,position,.552f));
+            packs.Add(NightgridModel.Mount("Placeholders/Ammo",yard,caseFinish,position,.552f));
     }
 
-    void PlayCatch() => sound.PlayOneShot(seat,.32f);
-    void PlayLatch() => sound.PlayOneShot(latch,.29f);
 
     // Triggers can be hit from either side without blocking a movement route.
     void PlaceTarget(float x,float y,float z)
@@ -110,7 +87,7 @@ public sealed class PlayerWeapons : MonoBehaviour
         for(int i=0;i<4;i++)
         {
             float width=1.5f-i*.39f;
-            var ring=WeaponView.Shape(root,i%2==0?rim:view.Paint(Gun.Rocket),Vector3.zero,
+            var ring=WeaponView.Shape(root,i%2==0?rim:view.Accent,Vector3.zero,
                 new Vector3(width,.05f+i*.015f,width),PrimitiveType.Cylinder);
             ring.localRotation=Quaternion.Euler(90,0,0);
         }
@@ -121,7 +98,6 @@ public sealed class PlayerWeapons : MonoBehaviour
         if(view==null) return;
         float dt=Time.deltaTime;
         UpdateTargets();
-        MoveRockets(dt);
         bool locked=Cursor.lockState==CursorLockMode.Locked && Application.isFocused;
         if(!locked || Input.GetKeyDown(KeyCode.Backspace))
         {
@@ -130,14 +106,9 @@ public sealed class PlayerWeapons : MonoBehaviour
             focused=false;
             return;
         }
-        for(int i=0;i<rack.Count;i++)
-            if(Input.GetKeyDown((KeyCode)((int)KeyCode.Alpha1+i))) rack.Select(i);
-        float wheel=Input.mouseScrollDelta.y;
-        if(wheel!=0) rack.Select((int)rack.Current+(wheel>0?1:-1));
         CollectAmmo();
-        view.Select(rack.Current);
         if(Input.GetKeyDown(KeyCode.R)) rack.Reload(Time.time);
-        if(focused) rack.Tick(Time.time,dt,Input.GetMouseButtonDown(0),Input.GetMouseButton(0),Input.GetMouseButtonUp(0));
+        if(focused) rack.Tick(Time.time,Input.GetMouseButtonDown(0));
         view.Tick(rack,dt);
         focused=true;
     }
@@ -180,10 +151,12 @@ public sealed class PlayerWeapons : MonoBehaviour
         }
     }
 
-    void Damage(Target target,float amount)
+    void Damage(Target target,float amount,Vector3 direction=default)
     {
         if(target.health<=0) return;
         hitUntil=target.flash=Time.time+.105f;
+        // Give the suspended plate a short kick.
+        target.velocity=Vector3.ClampMagnitude(target.velocity+direction*(amount*.082f),18f);
         target.health-=amount;
         if(target.health>0) return;
         kills++;
@@ -211,8 +184,14 @@ public sealed class PlayerWeapons : MonoBehaviour
     {
         hit=default;
         bool found=false;
-        foreach(var candidate in Physics.RaycastAll(origin,direction,range,Physics.DefaultRaycastLayers,QueryTriggerInteraction.Collide))
+        // A full buffer may omit the closest collider. Grow and retry on crowded paths.
+        int count;
+        while((count=Physics.RaycastNonAlloc(origin,direction,hits,range,Physics.DefaultRaycastLayers,
+            QueryTriggerInteraction.Collide))==hits.Length)
+            System.Array.Resize(ref hits,hits.Length*2);
+        for(int i=0;i<count;i++)
         {
+            var candidate=hits[i];
             if(candidate.transform.IsChildOf(transform) || candidate.distance>range) continue;
             if(candidate.collider.isTrigger && !targets.ContainsKey(candidate.collider)) continue;
             hit=candidate;
@@ -222,92 +201,21 @@ public sealed class PlayerWeapons : MonoBehaviour
         return found;
     }
 
-    void Fire(Gun gun,float power)
+    void Fire()
     {
         Vector3 origin=eye.transform.position, direction=eye.transform.forward;
         Material paint=view.Accent;
-        view.Recoil(rack.ShotAnimation,power);
-        if(gun==Gun.Mini)
-        {
-            sound.PlayOneShot(miniBurst[burstIndex],.23f);
-            burstIndex=(burstIndex+1)%miniBurst.Length;
-        }
-        else sound.PlayOneShot(shots[(int)gun],.46f);
-        if(gun==Gun.Rocket)
-        {
-            var model=WeaponView.Shape(yard,paint,origin,new Vector3(.15f,.15f,.48f),PrimitiveType.Sphere);
-            // Hide the projectile until it clears the camera near plane.
-            model.GetComponent<Renderer>().enabled=false;
-            model.rotation=Quaternion.LookRotation(direction);
-            rockets.Add(new Rocket{model=model,direction=direction,expires=Time.time+4});
-            return;
-        }
-        float damage=gun==Gun.Rail?150:gun==Gun.Mini?11:gun==Gun.Pulse?22+128*power:50;
-        float width=gun==Gun.Rail?.085f:gun==Gun.Pulse?.03f+.16f*power:.016f;
+        view.Recoil();
+        sound.PlayOneShot(shot,.46f);
+        const float damage=50, width=.022f;
         Vector3 end=origin+direction*160;
         if(Trace(origin,direction,160,out var hit))
         {
             end=hit.point;
-            if(targets.TryGetValue(hit.collider,out var target)) Damage(target,damage);
-            Flash(end,width*3+.1f,paint,.08f);
+            if(targets.TryGetValue(hit.collider,out var target)) Damage(target,damage,direction);
+            Flash(end,width*5+.12f,paint,.075f);
         }
-        Beam(view.Muzzle,end,width,paint,gun==Gun.Rail?.16f:.055f);
-    }
-
-    /// <summary>Sweep the entire distance travelled this frame to prevent tunnelling through thin plates.</summary>
-    void MoveRockets(float dt)
-    {
-        for(int i=rockets.Count-1;i>=0;i--)
-        {
-            var rocket=rockets[i];
-            Vector3 start=rocket.model.position;
-            float step=32*dt;
-            if(Trace(start,rocket.direction,step,out var hit))
-            {
-                Explode(hit.point);
-            }
-            else if(Time.time<rocket.expires)
-            {
-                rocket.model.position+=rocket.direction*step;
-                if(Vector3.Distance(rocket.model.position,eye.transform.position)>.65f)
-                {
-                    rocket.model.GetComponent<Renderer>().enabled=true;
-                    if(Vector3.Distance(start,eye.transform.position)>.65f)
-                        Beam(start,rocket.model.position,.045f,view.Paint(Gun.Rocket),.085f);
-                }
-                continue;
-            }
-            Destroy(rocket.model.gameObject);
-            rockets.RemoveAt(i);
-        }
-    }
-
-    const float BlastRadius=7f;
-
-    void Explode(Vector3 point)
-    {
-        float distance=Vector3.Distance(eye.transform.position,point);
-        sound.PlayOneShot(blast,.6f/(1+.075f*distance));
-        Flash(point,3.2f,view.Paint(Gun.Rocket),.16f);
-        var pushed=new HashSet<Rigidbody>();
-        foreach(var collider in Physics.OverlapSphere(point,BlastRadius,Physics.AllLayers,QueryTriggerInteraction.Collide))
-        {
-            var body=collider.attachedRigidbody;
-            if(body && !body.isKinematic && pushed.Add(body))
-                body.AddExplosionForce(24f,point,BlastRadius,.6f,ForceMode.Impulse);
-
-            Vector3 offset=collider.bounds.center-point;
-            float strength=Mathf.Clamp01(1-offset.magnitude/BlastRadius);
-            if(strength<=0) continue;
-            Vector3 impulse=(offset+Vector3.up*.6f).normalized*(20f*strength);
-            if(collider is CharacterController && collider.TryGetComponent<Runner>(out var runner))
-                runner.AddImpulse(impulse);
-            if(targets.TryGetValue(collider,out var target))
-            {
-                target.velocity+=impulse;
-                Damage(target,Mathf.Min(125f,180f*strength));
-            }
-        }
+        Beam(view.Muzzle,end,width,paint,.035f);
     }
 
     void OnGUI()
@@ -320,8 +228,6 @@ public sealed class PlayerWeapons : MonoBehaviour
         if(rack!=null)
         {
             rack.Fired-=Fire;
-            rack.ReloadStarted-=PlayLatch;
-            rack.ReloadCompleted-=PlayCatch;
             rack.CancelAction();
         }
         focused=false;
@@ -329,7 +235,6 @@ public sealed class PlayerWeapons : MonoBehaviour
         packs.Clear();
         if(caseFinish) Destroy(caseFinish);
         targets.Clear();
-        rockets.Clear();
         if(yard) Destroy(yard.gameObject);
         if(rim) Destroy(rim);
         view?.Dispose();

@@ -7,7 +7,7 @@ public class Runner : MonoBehaviour
     /// <summary>Movement and camera tuning copied into <see cref="MovementSettings"/> during initialization.</summary>
     public float speed=18, jumpSpeed=13, gravity=35, dashSpeed=42, sensitivity=2;
     /// <summary>Number of stamina segments available at full charge.</summary>
-    [Min(1)] public int capaKrotos Weaponisercity=3;
+    [Min(1)] public int capacity=3;
     /// <summary>Seconds required to regenerate one point after the recharge delay.</summary>
     [Min(.1f)] public float secondsPerPoint=1.25f;
     /// <summary>Air braking acceleration and horizontal wall jump speed.</summary>
@@ -15,6 +15,8 @@ public class Runner : MonoBehaviour
     [Header("First person")]
     [Tooltip("Horizontal weapon position in camera space. Increase to move right.")]
     [Range(-.06f,.38f)] public float viewmodelX=.275f;
+    WeaponLab lab;
+    WeaponLayouts layouts;
     [Header("Strafing")]
     [Min(0)] public float airAcceleration = 24f;
     [Min(0)] public float groundAcceleration = 162f;
@@ -34,20 +36,22 @@ public class Runner : MonoBehaviour
         return new WeaponMotion(status,sounds.Play);
     }
     protected virtual IWeaponView CreateWeaponView(Camera eye) =>
-        new WeaponView(eye, () => viewmodelX, CreateWeaponMotion(character.Status));
+        new WeaponView(eye, () => viewmodelX, CreateWeaponMotion(character.Status), layouts);
 
     /// <summary>Builds the character and HUD when first enabled or after a script reload.</summary>
     void OnEnable()
     {
-        var yard = GameObject.Find("Practice yard");
-        if (yard && !yard.TryGetComponent<Bellworks>(out _))
-            yard.AddComponent<Bellworks>();
         var eye=GetComponentInChildren<Camera>();
+        // Keep the scene's primitive geometry and sky exactly as authored.
+        if(!eye.TryGetComponent<RetroPrint>(out var print)) print=eye.gameObject.AddComponent<RetroPrint>();
         if(character==null) BuildCharacter(eye);
+        print.Movement=character.Status;
+        layouts=Resources.Load<WeaponLayouts>("WeaponLayouts");
+        if(TryGetComponent(out lab)) layouts=lab.Initialize(layouts);
         if(!TryGetComponent<PlayerWeapons>(out var combat))
             combat=gameObject.AddComponent<PlayerWeapons>();
         combat.Initialize(eye,character.Weapons,()=>CreateWeaponView(eye));
-        Capture(true);
+        Capture(!lab || !lab.Visible);
     }
 
     void BuildCharacter(Camera eye)
@@ -72,6 +76,11 @@ public class Runner : MonoBehaviour
     }
     void Update()
     {
+        if(lab)
+        {
+            if(Input.GetKeyDown(KeyCode.F1)) { lab.Toggle(); return; }
+            if(lab.Visible) return;
+        }
         if(Input.GetKeyDown(KeyCode.Escape)) Capture(false);
         if(Input.GetMouseButtonDown(0)) Capture(true);
         if(Cursor.lockState!=CursorLockMode.Locked) return;

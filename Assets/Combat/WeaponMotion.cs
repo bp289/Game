@@ -69,7 +69,7 @@ public sealed class WeaponMotion : IWeaponMotion
         initialized=true;
         StepSpring(dt);
 
-        // Keep the same phase across weapon changes and suspend footfalls in the air.
+        // Suspend footfalls in the air and resume the stride on landing.
         bool stepping=state.Grounded && !state.Sliding && !state.Dashing && speed>.1f;
         float follow=1-Mathf.Exp(-17*dt);
         float pace=Mathf.Clamp01(speed/18f);

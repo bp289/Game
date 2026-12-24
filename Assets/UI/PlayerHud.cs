@@ -20,9 +20,8 @@ public sealed class PlayerHud
         float s=Scale, cx=Mathf.Floor(Screen.width*.5f), cy=Mathf.Floor(Screen.height*.5f);
         if(Cursor.lockState!=CursorLockMode.Locked)
         {
-            Rect(cx-62*s,cy-17*s,124*s,34*s,Ink);
-            Text("NIGHTGRID / 07",cx-41*s,cy-10*s,s,Heat);
-            Text("CLICK TO RESUME",cx-44*s,cy+3*s,s,Paper);
+            Frame(cx-58*s,cy-13*s,116*s,26*s,s);
+            Text("click to resume",cx-Mathf.Floor(44.5f*s),cy-Mathf.Floor(3.5f*s),s,Paper);
             return;
         }
         Rect(cx-s-1,cy-s-1,2*s+2,2*s+2,Ink);
@@ -34,8 +33,7 @@ public sealed class PlayerHud
         }
 
         float x=9*s,y=Screen.height-48*s;
-        Rect(x,y,123*s,39*s,Ink);
-        Rect(x,y,2*s,39*s,Mint);
+        Frame(x,y,123*s,39*s,s);
         Text("STAMINA",x+7*s,y+6*s,s,Paper);
         Text("DASH",x+7*s,y+17*s,s,Paper);
         Text("SPEED",x+7*s,y+28*s,s,Paper);
@@ -44,12 +42,12 @@ public sealed class PlayerHud
         {
             float start=x+52*s+i*slot, w=slot-2*s;
             Rect(start,y+6*s,w,7*s,Track);
-            Rect(start,y+6*s,w*Mathf.Clamp01(status.Stamina-i),7*s,status.Stamina>=i+1?Mint:Heat);
+            Rect(start,y+6*s,w*Mathf.Clamp01(status.Stamina-i),7*s,status.Stamina>=i+1?Heat:Brass);
         }
         Rect(x+52*s,y+18*s,64*s,4*s,Track);
-        Rect(x+52*s,y+18*s,64*s*status.DashReadyFraction,4*s,Mint);
+        Rect(x+52*s,y+18*s,64*s*status.DashReadyFraction,4*s,Silver);
         float speed=status.Speed;
-        Color tint=speed>runSpeed+.1f ? Heat : Mint;
+        Color tint=speed>runSpeed+.1f ? Heat : Silver;
         Rect(x+52*s,y+29*s,17*s,4*s,Track);
         Rect(x+52*s,y+29*s,17*s*Mathf.Clamp01(speed/maxSpeed),4*s,tint);
         Text(speed.ToString("00.0",System.Globalization.CultureInfo.InvariantCulture)+" M/S",x+73*s,y+28*s,s,tint);

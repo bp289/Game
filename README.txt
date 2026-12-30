@@ -1,10 +1,10 @@
-SLIPWAY
+Project guide
 
 Both scenes use the same player, revolver and double barrel in a moonlit practice yard.
 
 Open this folder with Unity Hub using 6000.4.2f1. Wait for import.
 The editor creates and opens Assets/Slipway.unity once. If needed use
-Slipway > Create missing test scene. On later visits open Slipway and press Play.
+Slipway > Create missing test scene. On later visits open the scene and press Play.
 
 WASD move, mouse look, Space jump, Left Shift dash, hold Left Ctrl slide.
 Press 1 for the revolver or 2 for the shotgun. Scroll to switch weapons.
@@ -14,6 +14,8 @@ Slide then jump to carry momentum. Try the left ledges, weave right,
 or run straight through the gate and jump across to the red platform.
 The silver meter refills when dash is ready.
 
+Runner > First person > Field Of View sets the vertical world FOV, default 105 degrees.
+Dashing briefly adds 14 degrees.
 Select Runner in the Hierarchy and find First person > Viewmodel X in the Inspector.
 Increase it to shift the weapon and arms right. Default 0.275, previous position 0.21.
 Preview in Play mode, then set the preferred value outside Play mode and save the scene.
@@ -23,11 +25,23 @@ Press Space again in the air to double jump once per landing. Near a wall, Space
 
 Code layout
 Runner is the Unity entry point. It reads movement settings in OnEnable and forwards input and collisions.
-Runner passes a WeaponFactory to CharacterFactory. CharacterFactory injects IMovement
-and a fresh WeaponRack into each Character. Override CreateMovement or CreateWeapon
-in a derived factory and supply the factory through Runner.CreateCharacterFactory.
-Runner also passes the camera, the character's rack and an IWeaponView factory into
-PlayerWeapons.Initialize. Override Runner.CreateWeaponView to change presentation.
+CharacterFactory injects IMovement and a fresh WeaponInventory into each Character.
+WeaponFactory.Create() chooses the initial weapons. Each Weapon has its own manager,
+ammo, timers and fire behaviour. Weapon code and data classes live together in
+Assets/Combat/Weapons. Its Presentation folder includes the models, HUD, audio
+and Weapon Lab. Its Editor folder contains the weapon checks. The shared settings
+live in Assets/Resources/Weapons.
+PlayerCombat connects PlayerWeapons, ProjectileSimulation and WeaponPresentation.
+PlayerWeapons reads input and sends commands to the inventory and its EquippedWeapon.
+Each weapon chooses a firing behaviour. The revolver uses a ray and the shotgun
+launches independent projectiles. A collider with IShotTarget can receive damage.
+WeaponEffects draws tracers and impacts. WeaponHud times confirmed hit markers.
+WeaponPresentation connects the HUD, audio and model to the current weapon's
+read-only status and synchronous events.
+The HUD refreshes both ammo counts before the command returns. It draws those values
+and the current reload progress on the next IMGUI repaint.
+See Docs/Weapons/WeaponArchitecture.md for the component tree and
+Docs/Weapons/WeaponEvents.md for the publisher and subscriber methods.
 ParkourMovement publishes grounded movement, strafing, look, slide and dash data.
 Runner injects one IWeaponMotion into WeaponView per player. That instance keeps
 its stride, sway and landing response while either weapon animates. WeaponMotion
@@ -35,10 +49,23 @@ sets the running cadence at 2.4 steps per second and the lateral amplitude at
 3.5 cm before smoothing. Extra speed widens the swing without speeding it up. The camera banks
 slightly on strafes. Weapon recoil never changes the direction of a shot.
 Override Runner.CreateWeaponMotion to replace the common movement layer.
-Use rack.Equipped.SetFireDelay(seconds) to adjust the minimum time between shots.
-Run Slipway > Check weapons to test factory injection, ammo and reloads.
+Use character.Weapons.EquippedWeapon?.SetFireDelay(seconds) to tune future shots.
+Run Slipway > Check weapons for inventory, event ordering, ammo, reload and movement tests.
 Movement/ParkourMovement owns physics, camera motion, jumping, dashing and stamina.
 UI/PlayerHud draws the crosshair and meters using only IMovementStatus.
+
+Adding a weapon
+Create a Revolver or Shotgun asset under Create > Slipway > Weapons for a variant.
+For a new weapon type, derive from WeaponData. Choose its IFireBehaviour and
+AnimatedWeapon in CreateFireBehaviour and CreateView. Override CreateManager if
+the default firing or reload rules need to change. Add the asset to the starting
+loadout in WeaponFactory.Create() or call inventory.AddWeapon(factory.Create(data), now).
+Weapon Lab lists inventory entries and saves the fit against the asset.
+The first weapon added is equipped automatically. Removing the equipped weapon
+selects its successor, wrapping to the first entry. An empty inventory hides the HUD.
+On a switch, any active reload is cancelled without spending reserve. Callbacks
+run synchronously on the Unity thread. A nested inventory change during a weapon
+command or selection returns false. Issue a new command after the first returns.
 
 Counter-strafing
 Release D and tap A briefly to brake. Hold A to reverse. Releasing both keys
@@ -61,10 +88,14 @@ Each click fires a shell with 12 moving pellets. You start with two loaded and t
 Crates supply two shells while the shotgun is equipped, up to six in reserve.
 The default delay is 0.55 seconds between shots. Reload waits for the kick to finish.
 Switching cancels a reload without spending spare shells.
-The animation uses the original 40-degree Blender camera. Choose Shotgun in the Weapon
-Lab to adjust this fit separately. The revolver keeps its existing Runner overrides.
+The separate weapon camera uses 40 degrees for the shotgun and 60 for the revolver.
+Adjust each weapon in the Weapon Lab. The range uses the same saved settings
+from Assets/Resources/WeaponLayouts.asset.
 
 Night range
+The PracticeRange component on Practice yard owns targets, ammo crates and the
+plate counter. Disable or remove the component to play without the range. Weapons
+work in other levels without any range setup.
 The floor, walls and jump platforms are editable cubes. Moonlight.mat supplies
 the sky. The old Bellworks scenery is disabled. RetroPrint on View controls
 pixel grid height and the brief red tint at the edges of the screen during dashes.

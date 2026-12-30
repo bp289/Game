@@ -3,8 +3,10 @@ using UnityEngine;
 public sealed class PistolView : AnimatedWeapon
 {
     public const string ModelName = "Player-Pistol";
-    public const string TextureName = ModelName + "-PSX";
-    public const float FieldOfView = 47f;
+    public const string TextureName = "Player-Pistol-PSX";
+    public override float FieldOfView => 60f;
+    public override Vector3 GripPivot => new Vector3(.14f,-.09f,.42f);
+    public override float FlashScale => .5f;
     readonly SkinnedMeshRenderer loader, cartridges;
 
     public PistolView(Transform mount) : base(mount, ModelName, new Vector3(-2, -12, 0))

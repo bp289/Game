@@ -12,11 +12,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 30d5b4969b62102219b6128915a09924, type: 3}
   m_Name: WeaponLayouts
   m_EditorClassIdentifier:
-  weaponFit:
-    size: 1
-    offset: {x: -0.005, y: -0.036, z: 0}
-    yaw: 0
-  shotgunFit:
-    size: 1
-    offset: {x: 0, y: 0, z: 0}
-    yaw: 0
+  layouts:
+  - weapon: {fileID: 11400000, guid: 23d0d3498a754f64bbd0e9e7f1589c9c, type: 2}
+    fit:
+      size: 1.12
+      offset: {x: 0.028, y: -0.102, z: -0.08}
+      yaw: 4
+  - weapon: {fileID: 11400000, guid: 481f04f3036444daa3bca7752d9fea71, type: 2}
+    fit:
+      size: 1
+      offset: {x: 0, y: 0, z: 0}
+      yaw: 0

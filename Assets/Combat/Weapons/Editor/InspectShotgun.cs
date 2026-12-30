@@ -10,11 +10,11 @@ public static class InspectShotgun
     {
         var prefab=Resources.Load<GameObject>(ShotgunView.ModelName);
         if(!prefab) throw new InvalidOperationException("Missing double barrel FBX.");
-        foreach(string suffix in new[]{"-PSX","-Shells"})
+        foreach(string textureName in new[]{ShotgunView.TextureName,ShotgunView.ShellTextureName})
         {
-            var texture=Resources.Load<Texture2D>(ShotgunView.ModelName+suffix);
+            var texture=Resources.Load<Texture2D>(textureName);
             if(!texture || texture.filterMode!=FilterMode.Point || texture.mipmapCount!=1)
-                throw new InvalidOperationException("Missing or filtered shotgun texture "+suffix);
+                throw new InvalidOperationException("Missing or filtered shotgun texture "+textureName);
         }
         foreach(string sample in new[]{"Shotgun","ShotgunCock"})
             if(!Resources.Load<AudioClip>("Sound/"+sample))

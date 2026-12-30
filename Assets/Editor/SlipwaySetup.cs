@@ -95,12 +95,13 @@ public static class SlipwaySetup
         cam.tag="MainCamera";
         cam.transform.SetParent(player.transform,false);
         cam.transform.localPosition=Vector3.up*1.62f;
-        cam.fieldOfView=82;
         cam.nearClipPlane=.04f;
         cam.clearFlags=CameraClearFlags.Skybox;
         cam.backgroundColor=new Color(.05f,.045f,.09f);
         cam.gameObject.AddComponent<AudioListener>();
-        player.AddComponent<Runner>();
+        var runner=player.AddComponent<Runner>();
+        cam.fieldOfView=runner.fieldOfView;
+        level.gameObject.AddComponent<PracticeRange>().player=runner;
         EditorSceneManager.SaveScene(scene,Path);
         EditorBuildSettings.scenes=new[]{new EditorBuildSettingsScene(Path,true)};
         AssetDatabase.SaveAssets();

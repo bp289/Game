@@ -5,6 +5,7 @@ public sealed class ParkourMovement : IMovement
 {
     readonly CharacterController body;
     readonly Camera eye;
+    readonly float restingFov;
     readonly Transform transform;
     readonly MovementSettings settings;
     const float DashCooldown = .7f;
@@ -35,6 +36,7 @@ public sealed class ParkourMovement : IMovement
     {
         this.body = body;
         this.eye = eye;
+        restingFov = eye.fieldOfView;
         this.settings = settings;
         transform = body.transform;
         spawn = transform.position;
@@ -174,7 +176,8 @@ public sealed class ParkourMovement : IMovement
         eye.transform.localRotation=Quaternion.Euler(pitch,0,bank);
         float height=Motion.Sliding ? .83f : 1.62f;
         eye.transform.localPosition=Vector3.Lerp(eye.transform.localPosition,Vector3.up*height,1-Mathf.Exp(-18*dt));
-        eye.fieldOfView=Mathf.Lerp(eye.fieldOfView,dash>0?96:82,1-Mathf.Exp(-14*dt));
+        float targetFov = dash > 0 ? restingFov + 14f : restingFov;
+        eye.fieldOfView=Mathf.Lerp(eye.fieldOfView,targetFov,1-Mathf.Exp(-14*dt));
     }
     /// <inheritdoc/>
     /// <remarks>Removes motion into a wall while retaining velocity along it.</remarks>

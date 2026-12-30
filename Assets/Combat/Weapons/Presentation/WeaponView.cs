@@ -1,4 +1,6 @@
 using UnityEngine;
+using System.Collections.Generic;
+using static CombatShapes;
 
 public interface IWeaponView : System.IDisposable
 {
@@ -7,11 +9,10 @@ public interface IWeaponView : System.IDisposable
     float Yaw { get; set; }
     IWeaponMotion Motion { get; set; }
     void ResetFit();
-    void Select(WeaponSlot slot);
+    void Observe(IWeaponObservable weapon);
     Vector3 Muzzle { get; }
     Material Accent { get; }
-    void Recoil();
-    void Tick(WeaponRack rack,float dt);
+    void Tick(float dt);
 }
 
 /// <summary>Renders the player's animated weapon and arms on a separate camera.</summary>
@@ -21,52 +22,55 @@ public sealed class WeaponView : IWeaponView
     readonly int originalMask;
     readonly Transform root, flash;
     readonly WeaponLayouts layouts;
-    readonly PistolView pistol;
-    readonly ShotgunView shotgun;
+    readonly Dictionary<WeaponData,AnimatedWeapon> models=new Dictionary<WeaponData,AnimatedWeapon>();
     AnimatedWeapon weaponModel;
-    WeaponSlot slot;
+    IWeaponObservable weapon;
     readonly System.Func<float> horizontalOffset;
     IWeaponMotion motion;
     const float ViewScale=.5f, FlashDuration=.08f;
     float firedAt, flashSide=1;
 
     // Map the muzzle to its screen position on the world camera.
-    public Vector3 Muzzle => world.ViewportToWorldPoint(overlay.WorldToViewportPoint(weaponModel.Muzzle.position));
+    public Vector3 Muzzle => weaponModel==null ? world.transform.position :
+        world.ViewportToWorldPoint(overlay.WorldToViewportPoint(weaponModel.Muzzle.position));
     public Material Accent { get; }
 
     WeaponFit DefaultFit
     {
         get
         {
-            var fit=layouts ? layouts.GetFit(slot) : WeaponFit.Native;
+            var fit=layouts && weapon!=null ? layouts.GetFit(weapon.Data) : WeaponFit.Native;
             return fit.size>0 ? fit : WeaponFit.Native;
         }
     }
 
+    AnimatedWeapon ActiveModel => weaponModel ??
+        throw new System.InvalidOperationException("Equip a weapon before overriding its fit.");
+
     /// <summary>Camera-space offset before Runner's horizontal adjustment and movement sway.</summary>
     public Vector3 PositionOffset
     {
-        get => weaponModel.PositionOverride ?? DefaultFit.offset;
-        set => weaponModel.PositionOverride=value;
+        get => weaponModel?.PositionOverride ?? DefaultFit.offset;
+        set => ActiveModel.PositionOverride=value;
     }
 
     /// <summary>Uniform scale around the grip. A value of 1 uses the original size.</summary>
     public float Size
     {
-        get => weaponModel.SizeOverride ?? DefaultFit.size;
+        get => weaponModel?.SizeOverride ?? DefaultFit.size;
         set
         {
             if(!(value>0) || float.IsInfinity(value))
                 throw new System.ArgumentOutOfRangeException(nameof(value), "Size must be positive and finite.");
-            weaponModel.SizeOverride=value;
+            ActiveModel.SizeOverride=value;
         }
     }
 
     /// <summary>Horizontal rotation around the grip in degrees.</summary>
     public float Yaw
     {
-        get => weaponModel.YawOverride ?? DefaultFit.yaw;
-        set => weaponModel.YawOverride=value;
+        get => weaponModel?.YawOverride ?? DefaultFit.yaw;
+        set => ActiveModel.YawOverride=value;
     }
 
     public IWeaponMotion Motion
@@ -78,23 +82,9 @@ public sealed class WeaponView : IWeaponView
     /// <summary>Return position, size and yaw to the live layout on the next tick.</summary>
     public void ResetFit()
     {
+        if(weaponModel==null) return;
         weaponModel.PositionOverride=null;
         weaponModel.SizeOverride=weaponModel.YawOverride=null;
-    }
-
-    public static Transform Shape(Transform parent, Material paint, Vector3 pos, Vector3 size,
-        PrimitiveType type = PrimitiveType.Cube)
-    {
-        var part = GameObject.CreatePrimitive(type);
-        var collider = part.GetComponent<Collider>();
-        collider.enabled = false;
-        Object.Destroy(collider);
-        part.layer=parent.gameObject.layer;
-        part.transform.SetParent(parent,false);
-        part.transform.localPosition = pos;
-        part.transform.localScale = size;
-        part.GetComponent<Renderer>().sharedMaterial = paint;
-        return part.transform;
     }
 
     static Transform Node(string name, Transform parent)
@@ -117,28 +107,32 @@ public sealed class WeaponView : IWeaponView
         overlay=CreateWeaponCamera();
         root=Node("Loadout",overlay.transform);
         Accent=new Material(Resources.Load<Shader>("Signal")) { color=new Color(.92f,.86f,.72f) };
-        pistol=new PistolView(Node("Revolver",root));
-        shotgun=new ShotgunView(Node("Shotgun",root));
-        shotgun.Mount.gameObject.SetActive(false);
-        weaponModel=pistol;
-        flash=CreateMuzzleFlash(weaponModel.Muzzle,Accent);
-
-        ApplyWeaponFit();
-        weaponModel.Equip(Time.time);
+        flash=CreateMuzzleFlash(root,Accent);
     }
 
-    public void Select(WeaponSlot next)
+    public void Observe(IWeaponObservable next)
     {
-        if(slot==next) return;
+        if(weapon==next) return;
+        if(weapon!=null) weapon.Fired-=Recoil;
         flash.gameObject.SetActive(false);
-        weaponModel.Mount.gameObject.SetActive(false);
-        slot=next;
-        weaponModel=slot==WeaponSlot.Shotgun ? shotgun : pistol;
-        overlay.fieldOfView=slot==WeaponSlot.Shotgun ? ShotgunView.FieldOfView : PistolView.FieldOfView;
+        if(weaponModel!=null) weaponModel.Mount.gameObject.SetActive(false);
+        weaponModel=null;
+        weapon=next;
+        if(weapon==null) return;
+
+        var data=weapon.Data;
+        if(!models.TryGetValue(data,out weaponModel))
+        {
+            weaponModel=data.CreateView(Node(data.DisplayName,root));
+            models.Add(data,weaponModel);
+        }
+        overlay.fieldOfView=weaponModel.FieldOfView;
         weaponModel.Mount.gameObject.SetActive(true);
         flash.SetParent(weaponModel.Muzzle,false);
         ApplyWeaponFit();
         weaponModel.Equip(Time.time);
+        if(weapon.Reloading) weaponModel.Tick(Time.time,true,weapon.ReloadProgress(Time.time));
+        weapon.Fired+=Recoil;
     }
 
     static int ResolveViewmodelLayer()
@@ -167,7 +161,6 @@ public sealed class WeaponView : IWeaponView
         camera.farClipPlane=3;
         camera.useOcclusionCulling=false;
         camera.gameObject.layer=layer;
-        camera.fieldOfView=PistolView.FieldOfView;
         return camera;
     }
 
@@ -186,7 +179,7 @@ public sealed class WeaponView : IWeaponView
         return flash;
     }
 
-    public void Recoil()
+    void Recoil()
     {
         // Sample the authored kick before the tracer reads the muzzle position.
         firedAt=Time.time;
@@ -202,7 +195,7 @@ public sealed class WeaponView : IWeaponView
         if(life>=1) { flash.gameObject.SetActive(false); return; }
         float pulse=life/.20f;
         float width=(1.05f+.68f*pulse*Mathf.Exp(1-pulse))*(1-life);
-        float scale=slot==WeaponSlot.Shotgun ? .76f : ViewScale;
+        float scale=weaponModel.FlashScale;
         flash.localScale=new Vector3(width,width,1.28f*(1-life))*scale;
         flash.localRotation=Quaternion.Euler(0,0,flashSide*(14+45*life));
     }
@@ -212,34 +205,34 @@ public sealed class WeaponView : IWeaponView
         float size=Size;
         root.localScale=Vector3.one*size;
         // Scale around the grip instead of the eye so the size slider changes framing.
-        Vector3 pivot=slot==WeaponSlot.Shotgun
-            ? new Vector3(.091f,-.152f,.263f) : new Vector3(.14f,-.09f,.42f);
+        Vector3 pivot=weaponModel.GripPivot;
         var rotation=Quaternion.Euler(0,Yaw,0);
         root.localPosition=PositionOffset+Vector3.right*(horizontalOffset()-.275f)
             +pivot-rotation*(pivot*size);
         root.localRotation=rotation;
     }
 
-    public void Tick(WeaponRack rack,float dt)
+    public void Tick(float dt)
     {
-        ApplyWeaponFit();
-        weaponModel.Tick(Time.time,rack.Reloading,rack.ReloadProgress(Time.time));
-        UpdateFlash();
         Motion.Advance(dt);
+        if(weaponModel==null) return;
+        ApplyWeaponFit();
+        weaponModel.Tick(Time.time,weapon.Reloading,weapon.ReloadProgress(Time.time));
+        UpdateFlash();
         root.localPosition+=Motion.Offset*ViewScale;
         root.localRotation*=Quaternion.Euler(Motion.Angles*ViewScale);
     }
 
     public void Dispose()
     {
+        if(weapon!=null) weapon.Fired-=Recoil;
         if(world) world.cullingMask=originalMask;
         if(overlay)
         {
             overlay.enabled=false;
             Object.Destroy(overlay.gameObject);
         }
-        pistol.Dispose();
-        shotgun.Dispose();
+        foreach(var model in models.Values) model.Dispose();
         Object.Destroy(Accent);
     }
 }

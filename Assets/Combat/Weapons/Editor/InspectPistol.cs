@@ -50,7 +50,7 @@ public static class InspectPistol
                 Vector3.Distance(aim,Pose("Reload",44))<.09f)
                 throw new InvalidOperationException("Pistol animation has lost its movement.");
             var shot=rig.GetClip("Fire");
-            shot.SampleAnimation(model,new WeaponFactory().Create().Equipped.Interval);
+            shot.SampleAnimation(model,Resources.Load<WeaponData>("Weapons/Revolver").FireDelay);
             var catchPoint=model.transform.InverseTransformPoint(socket.position);
             if (Vector3.Distance(aim,catchPoint)>.03f)
                 throw new InvalidOperationException("Revolver is still raised at the next shot.");

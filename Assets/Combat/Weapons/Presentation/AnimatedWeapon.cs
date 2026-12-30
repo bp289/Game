@@ -9,6 +9,9 @@ public abstract class AnimatedWeapon : System.IDisposable
 {
     readonly System.Collections.Generic.List<Material> materials = new System.Collections.Generic.List<Material>();
     readonly SkinnedMeshRenderer[] skins;
+    public abstract float FieldOfView { get; }
+    public abstract Vector3 GripPivot { get; }
+    public abstract float FlashScale { get; }
     public Transform Mount { get; }
     public Vector3? PositionOverride { get; set; }
     public float? SizeOverride { get; set; }
@@ -94,7 +97,7 @@ public abstract class AnimatedWeapon : System.IDisposable
         firedAt = now;
         equippedAt = NoShot;
         wasReloading = false;
-        // PlayerWeapons queries the tracer origin immediately after firing.
+        // WeaponEffects samples the tracer origin immediately after firing.
         Tick(now, false, 0);
     }
 

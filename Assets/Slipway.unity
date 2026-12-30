@@ -977,7 +977,7 @@ Transform:
   m_GameObject: {fileID: 375138895}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.5, z: 0}
+  m_LocalPosition: {x: 0.03, y: -1.1, z: 0}
   m_LocalScale: {x: 40, y: 1, z: 56}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1272,6 +1272,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 568137326}
+  - component: {fileID: 568137327}
   m_Layer: 0
   m_Name: Practice yard
   m_TagString: Untagged
@@ -1279,6 +1280,19 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &568137327
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 568137325}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f2642d0481fc80e49aeccf4dda394d63, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::PracticeRange
+  player: {fileID: 1273723671}
 --- !u!4 &568137326
 Transform:
   m_ObjectHideFlags: 0
@@ -2407,7 +2421,7 @@ Transform:
   m_GameObject: {fileID: 1160412719}
   serializedVersion: 2
   m_LocalRotation: {x: 0.39098036, y: -0.25180724, z: 0.112111814, w: 0.87815624}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: -0.01, y: -0.02, z: 0.01}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2808,11 +2822,16 @@ MonoBehaviour:
   gravity: 35
   dashSpeed: 42
   sensitivity: 2
-  groundAcceleration: 162
+  capacity: 3
+  secondsPerPoint: 1.25
   counterAcceleration: 150
-  airAcceleration: 24
-  airWishSpeed: 18
+  wallPush: 14
   viewmodelX: 0.275
+  airAcceleration: 24
+  groundAcceleration: 162
+  friction: 5.5
+  stopSpeed: 4
+  airWishSpeed: 18
 --- !u!143 &1273723672
 CharacterController:
   m_ObjectHideFlags: 0
@@ -3826,7 +3845,7 @@ Camera:
     height: 1
   near clip plane: 0.04
   far clip plane: 1000
-  field of view: 82
+  field of view: 105
   orthographic: 0
   orthographic size: 5
   m_Depth: 0

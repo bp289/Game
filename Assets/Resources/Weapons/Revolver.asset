@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb627ffc57c34f00b4bd5171c17ee061, type: 3}
+  m_Name: Revolver
+  m_EditorClassIdentifier:
+  displayName: Revolver
+  capacity: 6
+  reserveLimit: 18
+  fireDelay: 0.23
+  reloadTime: 1.15
+  drawTime: 0
+  damage: 50
+  range: 160
+  tracerWidth: 0.022
+  impactSize: 0.23
+  impactDuration: 0.075
+  shotSound: {fileID: 8300000, guid: 33f9df81870e8c94586b64aea3dc0f5e, type: 3}
+  reloadSound: {fileID: 0}
+  shotVolume: 0.46
+  reloadCue: 0

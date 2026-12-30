@@ -13,6 +13,8 @@ public class Runner : MonoBehaviour
     /// <summary>Air braking acceleration and horizontal wall jump speed.</summary>
     public float counterAcceleration=150, wallPush=14;
     [Header("First person")]
+    [Tooltip("Vertical world field of view before the dash boost. Weapons use their own camera.")]
+    [Range(45,160)] public float fieldOfView=105f;
     [Tooltip("Horizontal weapon position in camera space. Increase to move right.")]
     [Range(-.06f,.38f)] public float viewmodelX=.275f;
     WeaponLab lab;
@@ -42,6 +44,7 @@ public class Runner : MonoBehaviour
     void OnEnable()
     {
         var eye = GetComponentInChildren<Camera>();
+        eye.fieldOfView = fieldOfView;
         if (character == null) BuildCharacter(eye);
         ConfigureCamera(eye);
         layouts = LoadWeaponLayouts();
@@ -64,34 +67,9 @@ public class Runner : MonoBehaviour
 
     void InitializeWeapons(Camera eye)
     {
-        if (!TryGetComponent<PlayerWeapons>(out var combat))
-            combat = gameObject.AddComponent<PlayerWeapons>();
-        combat.Initialize(eye, character.Weapons, () => CreateConfiguredWeaponView(eye));
-    }
-
-    IWeaponView CreateConfiguredWeaponView(Camera eye)
-    {
-        var view = CreateWeaponView(eye);
-        if (view != null && GetWeaponFitOverride(lab) is WeaponFit fit)
-        {
-            view.PositionOffset = fit.offset;
-            view.Size = fit.size;
-            view.Yaw = fit.yaw;
-        }
-        return view;
-    }
-
-    static WeaponFit? GetWeaponFitOverride(bool inWeaponLab)
-    {
-        float x = 0.15f, y = -0.05f, z = 0f;
-        if (inWeaponLab) return null;
-        return new WeaponFit
-        {
-
-            offset = new Vector3(x, y, z),
-            size = 1.1f,
-            yaw = -5f
-        };
+        if (!TryGetComponent<PlayerCombat>(out var combat))
+            combat = gameObject.AddComponent<PlayerCombat>();
+        combat.Initialize(eye, character.Weapons, () => CreateWeaponView(eye));
     }
 
     void BuildCharacter(Camera eye)

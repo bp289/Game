@@ -4,13 +4,13 @@ using UnityEngine;
 public sealed class Character
 {
     readonly IMovement movement;
-    public WeaponRack Weapons { get; }
+    public WeaponInventory Weapons { get; }
     /// <summary>Exposes the same movement instance through its read-only status interface.</summary>
     public IMovementStatus Status => movement;
 
     /// <summary>Creates a character with the supplied movement behaviour.</summary>
     /// <exception cref="System.ArgumentNullException">The movement dependency is null.</exception>
-    public Character(IMovement movement, WeaponRack weapons)
+    public Character(IMovement movement, WeaponInventory weapons)
     {
         Weapons = weapons ?? throw new System.ArgumentNullException(nameof(weapons));
         this.movement = movement ?? throw new System.ArgumentNullException(nameof(movement));

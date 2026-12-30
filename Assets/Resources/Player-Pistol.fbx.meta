@@ -93,7 +93,7 @@ ModelImporter:
       takeName: Scene
       internalID: 723096430288179899
       firstFrame: 56
-      lastFrame: 77
+      lastFrame: 102
       wrapMode: 8
       orientationOffsetY: 0
       level: 0
@@ -121,8 +121,8 @@ ModelImporter:
       name: Reload
       takeName: Scene
       internalID: 1963079803359675471
-      firstFrame: 78
-      lastFrame: 212
+      firstFrame: 103
+      lastFrame: 237
       wrapMode: 8
       orientationOffsetY: 0
       level: 0

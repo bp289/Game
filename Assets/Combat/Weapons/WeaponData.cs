@@ -6,7 +6,8 @@ public abstract class WeaponData : ScriptableObject
     [SerializeField] string displayName;
     [SerializeField, Min(1)] int capacity=6;
     [SerializeField, Min(0)] int reserveLimit=18;
-    [SerializeField, Min(0)] float fireDelay=.23f;
+    [Tooltip("Seconds between shots. The complete Fire animation plays over this interval.")]
+    [SerializeField, Min(0)] float fireDelay=46f/60f;
     [SerializeField, Min(.001f)] float reloadTime=1.15f;
     [SerializeField, Min(0)] float drawTime;
     [SerializeField, Min(0)] float damage=50f;

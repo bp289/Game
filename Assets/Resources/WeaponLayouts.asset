@@ -15,9 +15,9 @@ MonoBehaviour:
   layouts:
   - weapon: {fileID: 11400000, guid: 23d0d3498a754f64bbd0e9e7f1589c9c, type: 2}
     fit:
-      size: 1.12
-      offset: {x: 0.028, y: -0.102, z: -0.08}
-      yaw: 4
+      size: 1.4327602
+      offset: {x: 0.0063161617, y: -0.0971468, z: -0.12}
+      yaw: 8.880133
   - weapon: {fileID: 11400000, guid: 481f04f3036444daa3bca7752d9fea71, type: 2}
     fit:
       size: 1

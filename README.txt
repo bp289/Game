@@ -9,10 +9,16 @@ Slipway > Create missing test scene. On later visits open the scene and press Pl
 WASD move, mouse look, Space jump, Left Shift dash, hold Left Ctrl slide.
 Press 1 for the revolver or 2 for the shotgun. Scroll to switch weapons.
 Click to fire. R reloads the equipped weapon. Empty weapons reload automatically when you have ammo.
-Backspace returns to spawn. Escape releases the cursor. Click to resume.
+Backspace returns to spawn. Escape opens the pause menu in the top right.
+Choose Player Settings to adjust running, jumping, gravity, dash speed, wall jumps,
+stamina, recharge time and mouse sensitivity. Resume to try the changes.
+Save stores overrides locally on this machine. Defaults restores the Runner values
+for this session. Choose Defaults and then Save to clear the saved overrides.
+Choose Weapon Size to adjust the viewmodel. Escape returns from either page.
+Click Play or press Escape from the pause menu to resume.
 Slide then jump to carry momentum. Try the left ledges, weave right,
 or run straight through the gate and jump across to the red platform.
-The silver meter refills when dash is ready.
+The dash meter refills when dash is ready.
 
 Runner > First person > Field Of View sets the vertical world FOV, default 105 degrees.
 Dashing briefly adds 14 degrees.
@@ -49,10 +55,15 @@ sets the running cadence at 2.4 steps per second and the lateral amplitude at
 3.5 cm before smoothing. Extra speed widens the swing without speeding it up. The camera banks
 slightly on strafes. Weapon recoil never changes the direction of a shot.
 Override Runner.CreateWeaponMotion to replace the common movement layer.
-Use character.Weapons.EquippedWeapon?.SetFireDelay(seconds) to tune future shots.
+Fire Delay in each weapon asset sets both the time between shots and the duration
+of the complete Fire animation. Set it to 2 for a two-second firing cycle.
+Use character.Weapons.EquippedWeapon?.SetFireDelay(seconds) for a runtime override.
+Timing changes take effect on the next shot. Reloads wait for recoil to settle.
 Run Slipway > Check weapons for inventory, event ordering, ammo, reload and movement tests.
 Movement/ParkourMovement owns physics, camera motion, jumping, dashing and stamina.
-UI/PlayerHud draws the crosshair and meters using only IMovementStatus.
+UI/PlayerHud draws the crosshair and meters using IMovementStatus and the current dash speed.
+Run Unity in batch mode with -executeMethod PauseMenuChecks.Run to check the player
+and weapon controls. It writes menu captures to Logs and uses isolated preference keys.
 
 Adding a weapon
 Create a Revolver or Shotgun asset under Create > Slipway > Weapons for a variant.
@@ -76,8 +87,9 @@ Hold Space to chain hops. Tap Space again in flight for a double jump. Alternate
 
 Revolver
 Each click fires one round. The player starts with six rounds loaded and six in reserve.
-The fire delay is 0.23 seconds. The muzzle rises by frame 5, rolls through frame 7
-and returns close to aim by frame 14. The small follow-through ends at frame 22.
+The default fire delay matches the imported clip at about 0.767 seconds.
+The muzzle rises by frame 4, holds through frame 11, dips below aim at frame 34
+and settles at frame 47. The next click can fire once the pistol settles.
 The first shot can interrupt the draw. Recoil does not move the aiming camera.
 The HUD shows rounds, reserve and the number of plates destroyed.
 Each plate takes two hits and respawns after 2.25 seconds.
@@ -116,8 +128,10 @@ The shotgun FBX contains Ready, Deploy, Fire (Blender Shoot) and Reload at 60 fp
 Keep the existing FBX metadata to preserve clip ranges. The shared arm texture is
 Player-Pistol-PSX.png. The barrel and shell sheets are packed in the Blender source.
 Run Slipway > Check pistol clips and Check shotgun clips after updating the FBX files.
-Use Slipway > Open Weapon Lab to adjust the rig in Play mode. F1 switches
-between the sliders and the range. Save to game writes WeaponLayouts.asset.
+In either scene, press Escape and choose Weapon Size to adjust the rig.
+The cyan line projects the barrel's direction from the muzzle. Line it up with
+the center crosshair using the sliders. Shots still aim from the camera.
+Save to game writes WeaponLayouts.asset in the Unity Editor.
 See ASSET_CREDITS.md for current and archived art and audio.
 
 Zombie

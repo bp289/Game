@@ -7,7 +7,7 @@ public sealed class ParkourMovement : IMovement
     readonly Camera eye;
     readonly float restingFov;
     readonly Transform transform;
-    readonly MovementSettings settings;
+    MovementSettings settings;
     const float DashCooldown = .7f;
     /// <inheritdoc/>
     public Locomotion Motion { get; private set; }
@@ -20,6 +20,16 @@ public sealed class ParkourMovement : IMovement
     public float Stamina => stamina;
     /// <inheritdoc/>
     public int Capacity => settings.capacity;
+    public MovementSettings Settings
+    {
+        get => settings;
+        set
+        {
+            settings = value;
+            // Keep partial recharge and never grant extra stamina by toggling capacity.
+            stamina = Mathf.Min(stamina, Capacity);
+        }
+    }
 
     Vector3 spawn, velocity, pendingImpulse;
 

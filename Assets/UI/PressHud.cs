@@ -4,11 +4,10 @@ using UnityEngine;
 public static class PressHud
 {
     public static readonly Color Paper=new Color32(243,229,203,255);
-    public static readonly Color Silver=new Color32(207,211,223,255);
-    public static readonly Color Heat=new Color32(243,86,79,255);
-    public static readonly Color Ink=new Color32(18,12,19,231);
-    public static readonly Color Track=new Color32(73,47,53,255);
-    public static readonly Color Brass=new Color32(191,151,95,255);
+    public static readonly Color Background=new Color32(73,47,53,255);
+    public static readonly Color Ink=new Color32(45,29,33,255);
+    static readonly Color Hover=new Color32(104,73,76,255);
+    static GUIStyle thumb;
     const string Alphabet="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789./% -+abcdefghijklmnopqrstuvwxyz";
     static Texture2D type;
 
@@ -43,35 +42,63 @@ public static class PressHud
 
     public static float Scale => Mathf.Clamp(Mathf.Floor(Mathf.Min(Screen.width/540f,Screen.height/320f)),1,4);
 
-    /// <summary>Dark inset with brass corners and a small red lozenge.</summary>
-    public static void Frame(float x,float y,float width,float height,float s)
+    // Pause pages use the same logical pixels as the typeface, with room for the reticle.
+    public const float PanelWidth=234;
+    public static float MenuScale
     {
-        Rect(x,y,width,height,Ink);
-        for(int i=0;i<2;i++)
+        get
         {
-            float top=y+i*(height-s);
-            Rect(x+3*s,top,width-6*s,s,Track);
-            for(int j=0;j<2;j++)
-            {
-                Rect(x+j*(width-12*s),top,12*s,s,Brass);
-                Rect(x+j*(width-s),y+i*(height-6*s),s,6*s,Brass);
-            }
-            Rect(x+width*.5f-2*s,top,4*s,s,Heat);
-            Rect(x+width*.5f-s,top-s,2*s,3*s,Heat);
+            float fit=Mathf.Min(Screen.width/508f,Screen.height/258f);
+            // Snap to native pixels in small game views so thin glyphs remain even.
+            return Mathf.Min(fit,fit<1.4f ? 1 : Mathf.Max(2,Scale));
         }
+    }
+
+    public static bool Button(Rect area,string label,bool selected=false)
+    {
+        bool clicked=GUI.Button(area,GUIContent.none,GUIStyle.none);
+        if(Event.current.type!=EventType.Repaint) return clicked;
+        bool hover=area.Contains(Event.current.mousePosition);
+        bool light=selected || (hover && Input.GetMouseButton(0));
+        Rect(area.x,area.y,area.width,area.height,light ? Paper : hover ? Hover : Ink);
+        Text(label,area.center.x-label.Length*3,area.center.y-3.5f,1,light ? Ink : Paper);
+        return clicked;
+    }
+
+    public static float Slider(float y,string label,float value,float min,float max,
+        float step=.1f,string format="0.0")
+    {
+        const float left=102, width=72, handle=5;
+        var track=new Rect(left,y,width,17);
+        thumb ??= new GUIStyle { fixedWidth=handle, fixedHeight=track.height };
+        float next=GUI.HorizontalSlider(track,value,min,max,GUIStyle.none,thumb);
+        if(next!=value) value=Mathf.Clamp(Mathf.Round(next/step)*step,min,max);
+        if(Event.current.type!=EventType.Repaint) return value;
+
+        float x=left+Mathf.Round((width-handle)*Mathf.InverseLerp(min,max,value));
+        Rect(left,y+7,width,3,Ink);
+        Rect(left,y+7,x-left,3,Paper);
+        Rect(x,y+3,handle,11,track.Contains(Event.current.mousePosition) ? Color.white : Paper);
+        Text(label,10,y+5,1,Paper);
+        string number=value.ToString(format,System.Globalization.CultureInfo.InvariantCulture);
+        Text(number,PanelWidth-10-number.Length*6,y+5,1,Paper);
+        return value;
     }
 
     public static void Rect(float x,float y,float w,float h,Color color)
     {
-        if(w<=0) return;
+        if(w<=0 || Event.current.type!=EventType.Repaint) return;
+        Color old=GUI.color;
         GUI.color=color;
         GUI.DrawTexture(new Rect(x,y,w,h),Texture2D.whiteTexture);
-        GUI.color=Color.white;
+        GUI.color=old;
     }
 
     public static void Text(string value,float x,float y,float scale,Color color)
     {
+        if(Event.current.type!=EventType.Repaint) return;
         if(!type) type=Typeface();
+        Color old=GUI.color;
         GUI.color=color;
         float step=1f/Alphabet.Length;
         foreach(char c in value)
@@ -81,6 +108,6 @@ public static class PressHud
                 GUI.DrawTextureWithTexCoords(new Rect(x,y,5*scale,7*scale),type,new Rect(i*step,0,step,1));
             x+=6*scale;
         }
-        GUI.color=Color.white;
+        GUI.color=old;
     }
 }

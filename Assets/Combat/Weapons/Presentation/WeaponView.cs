@@ -11,6 +11,7 @@ public interface IWeaponView : System.IDisposable
     void ResetFit();
     void Observe(IWeaponObservable weapon);
     Vector3 Muzzle { get; }
+    bool TryGetBarrelGuide(out Vector2 origin, out Vector2 vanishingPoint);
     Material Accent { get; }
     void Tick(float dt);
 }
@@ -26,6 +27,7 @@ public sealed class WeaponView : IWeaponView
     AnimatedWeapon weaponModel;
     IWeaponObservable weapon;
     readonly System.Func<float> horizontalOffset;
+    readonly System.Func<bool> editingWeapon;
     IWeaponMotion motion;
     const float ViewScale=.5f, FlashDuration=.08f;
     float firedAt, flashSide=1;
@@ -34,6 +36,22 @@ public sealed class WeaponView : IWeaponView
     public Vector3 Muzzle => weaponModel==null ? world.transform.position :
         world.ViewportToWorldPoint(overlay.WorldToViewportPoint(weaponModel.Muzzle.position));
     public Material Accent { get; }
+
+    /// <summary>Projects the barrel ray into the weapon camera's normalized viewport.</summary>
+    public bool TryGetBarrelGuide(out Vector2 origin, out Vector2 vanishingPoint)
+    {
+        origin=vanishingPoint=default;
+        if(weaponModel==null) return false;
+
+        var socket=weaponModel.Muzzle;
+        var start=overlay.WorldToViewportPoint(socket.position);
+        // A parallel ray through the eye projects to the barrel's vanishing point.
+        var end=overlay.WorldToViewportPoint(overlay.transform.position+socket.forward);
+        if(start.z<overlay.nearClipPlane || end.z<=0) return false;
+        origin=start;
+        vanishingPoint=end;
+        return true;
+    }
 
     WeaponFit DefaultFit
     {
@@ -96,10 +114,11 @@ public sealed class WeaponView : IWeaponView
     }
 
     public WeaponView(Camera eye, System.Func<float> horizontalOffset, IWeaponMotion motion,
-        WeaponLayouts layouts=null)
+        WeaponLayouts layouts=null, System.Func<bool> editingWeapon=null)
     {
         Motion=motion;
         this.horizontalOffset=horizontalOffset;
+        this.editingWeapon=editingWeapon;
         this.layouts=layouts;
         world=eye;
         originalMask=world.cullingMask;
@@ -131,7 +150,7 @@ public sealed class WeaponView : IWeaponView
         flash.SetParent(weaponModel.Muzzle,false);
         ApplyWeaponFit();
         weaponModel.Equip(Time.time);
-        if(weapon.Reloading) weaponModel.Tick(Time.time,true,weapon.ReloadProgress(Time.time));
+        if(weapon.Reloading) weaponModel.Tick(Time.time,weapon);
         weapon.Fired+=Recoil;
     }
 
@@ -183,7 +202,7 @@ public sealed class WeaponView : IWeaponView
     {
         // Sample the authored kick before the tracer reads the muzzle position.
         firedAt=Time.time;
-        weaponModel.Fire(firedAt);
+        weaponModel.Fire();
         flashSide=-flashSide;
         flash.gameObject.SetActive(true);
     }
@@ -217,7 +236,14 @@ public sealed class WeaponView : IWeaponView
         Motion.Advance(dt);
         if(weaponModel==null) return;
         ApplyWeaponFit();
-        weaponModel.Tick(Time.time,weapon.Reloading,weapon.ReloadProgress(Time.time));
+        // The game clock is stopped here, including a newly selected weapon's draw clip.
+        if(editingWeapon?.Invoke()==true)
+        {
+            weaponModel.ShowReady();
+            flash.gameObject.SetActive(false);
+            return;
+        }
+        weaponModel.Tick(Time.time,weapon);
         UpdateFlash();
         root.localPosition+=Motion.Offset*ViewScale;
         root.localRotation*=Quaternion.Euler(Motion.Angles*ViewScale);

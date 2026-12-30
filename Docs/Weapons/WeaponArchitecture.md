@@ -35,7 +35,9 @@ Character
 | [Revolver](../../Assets/Resources/Weapons/Revolver.asset) | `DefaultWeaponManager` | `HitscanFireBehaviour` | `PistolView` | 60° |
 | [Shotgun](../../Assets/Resources/Weapons/Shotgun.asset) | `ShotgunWeaponManager` | `ProjectileFireBehaviour` | `ShotgunView` | 40° |
 
-The shotgun manager waits for the draw or recoil to finish before starting a reload. Both weapons use the same world camera, which rests at 105°.
+Both weapons wait for recoil to finish before reloading. The shotgun also waits for the draw to finish. Both weapons use the same world camera, which rests at 105°.
+
+The manager records the start time and deadline of each shot using the current Fire Delay. The view samples the full Fire clip using `IWeaponStatus.FireProgress(now)`. A new delay applies to the next shot, so a timing change cannot cut the current animation short.
 
 ## Input, gameplay and presentation
 

@@ -1,43 +1,38 @@
 using UnityEngine;
+using static PressHud;
 
 /// <summary>Play mode workbench. Edits live on a private copy until the weapon fit is saved.</summary>
 [RequireComponent(typeof(Runner))]
 public sealed class WeaponLab : MonoBehaviour
 {
     WeaponLayouts original, preview;
+#if UNITY_EDITOR
     float savedUntil;
-    public bool Visible {get; private set;}
+#endif
 
     public WeaponLayouts Initialize(WeaponLayouts source)
     {
         original=source;
         if(!preview) preview=Instantiate(source);
-        Visible=true;
         return preview;
     }
 
     void OnDestroy() { if(preview) Destroy(preview); }
 
-    public void Toggle()
-    {
-        Visible=!Visible;
-        Cursor.lockState=Visible ? CursorLockMode.None : CursorLockMode.Locked;
-        Cursor.visible=Visible;
-    }
+    static Vector2 ToGui(Vector2 viewport) =>
+        new Vector2(viewport.x*Screen.width,(1-viewport.y)*Screen.height);
 
-    static void Fill(Rect area,Color color)
+    public void DrawBarrelGuide()
     {
-        Color old=GUI.color;
-        GUI.color=color;
-        GUI.DrawTexture(area,Texture2D.whiteTexture);
-        GUI.color=old;
-    }
-
-    static float Slider(float y,string label,float value,float min,float max)
-    {
-        GUI.Label(new Rect(17,y,100,23),label);
-        GUI.Label(new Rect(249,y,55,23),value.ToString("0.000"));
-        return GUI.HorizontalSlider(new Rect(104,y+6,133,18),value,min,max);
+        var view=GetComponent<PlayerCombat>()?.View;
+        if(view==null || !view.TryGetBarrelGuide(out var origin,out var end)) return;
+        Vector2 start=ToGui(origin), delta=ToGui(end)-start;
+        float length=delta.magnitude, width=Mathf.Max(2,Scale);
+        var matrix=GUI.matrix;
+        GUIUtility.RotateAroundPivot(Mathf.Atan2(delta.y,delta.x)*Mathf.Rad2Deg,start);
+        Rect(start.x,start.y-width,length,2*width,Ink);
+        Rect(start.x,start.y-width*.5f,length,width,new Color32(82,255,225,255));
+        GUI.matrix=matrix;
     }
 
     void DrawSelection(WeaponInventory inventory)
@@ -46,57 +41,45 @@ public sealed class WeaponLab : MonoBehaviour
         var selected=inventory.EquippedWeapon;
         if(weapons.Count>3)
         {
-            if(GUI.Button(new Rect(15,9,38,26),"<")) inventory.Cycle(-1,Time.time);
-            if(GUI.Button(new Rect(258,9,38,26),">")) inventory.Cycle(1,Time.time);
-            GUI.Box(new Rect(59,9,193,26),inventory.EquippedWeapon.Data.DisplayName);
+            if(Button(new Rect(10,26,42,22),"Prev")) inventory.Cycle(-1,Time.time);
+            if(Button(new Rect(182,26,42,22),"Next")) inventory.Cycle(1,Time.time);
+            string name=inventory.EquippedWeapon.Data.DisplayName;
+            Text(name,PanelWidth/2-name.Length*3,33,1,Paper);
         }
         else
         {
-            var tint=GUI.backgroundColor;
-            float width=287f/weapons.Count;
+            float width=(PanelWidth-16)/weapons.Count;
             for(int i=0;i<weapons.Count;i++)
             {
-                GUI.backgroundColor=weapons[i]==selected ? PressHud.Brass : tint;
-                if(GUI.Button(new Rect(15+i*width,9,width-6,26),(i+1)+"   "+weapons[i].Data.DisplayName))
+                var area=new Rect(10+i*width,26,width-4,22);
+                if(Button(area,(i+1)+" "+weapons[i].Data.DisplayName,weapons[i]==selected))
                     inventory.EquipWeapon(i,Time.time);
             }
-            GUI.backgroundColor=tint;
         }
-        if(selected!=inventory.EquippedWeapon) savedUntil=0;
     }
 
-    void OnGUI()
+    /// <summary>Draws the Weapon Size page. Returns true when Back is clicked.</summary>
+    public bool Draw(WeaponInventory inventory)
     {
-        if(!preview) return;
-        if(!Visible)
-        {
-            GUI.Box(new Rect(14,14,146,26),"F1   /   Weapon lab");
-            return;
-        }
-        var inventory=GetComponent<PlayerCombat>()?.Inventory;
-        if(inventory?.EquippedWeapon==null) return;
-        var matrix=GUI.matrix;
-        float scale=Mathf.Min(Screen.width/770f,Screen.height/460f,1.45f);
-        GUI.matrix=Matrix4x4.TRS(new Vector3(14,14,0),Quaternion.identity,Vector3.one*scale);
-        Fill(new Rect(0,0,312,274),PressHud.Ink);
-        Fill(new Rect(0,0,312,3),PressHud.Brass);
+        if(!preview || inventory?.EquippedWeapon==null) return true;
+        Rect(0,0,PanelWidth,212,Background);
+        Text("WEAPON SIZE",10,11,1,Paper);
+        GUI.changed=false;
         DrawSelection(inventory);
         var data=inventory.EquippedWeapon.Data;
         var fit=preview.GetFit(data);
-        GUI.changed=false;
-        fit.size=Slider(43,"Rig size",fit.size,.8f,2.4f);
-        fit.offset.x=Slider(72,"Left / right",fit.offset.x,-.24f,.16f);
-        fit.offset.y=Slider(101,"Height",fit.offset.y,-.2f,.16f);
-        fit.offset.z=Slider(130,"Depth",fit.offset.z,-.12f,.45f);
-        fit.yaw=Slider(159,"Yaw",fit.yaw,-24,4);
-        if(GUI.changed) { preview.SetFit(data,fit); savedUntil=0; }
-        if(GUI.Button(new Rect(15,194,138,29),"Revert"))
-        {
+        fit.size=Slider(55,"Weapon size",fit.size,.8f,2.4f,.001f,"0.000");
+        fit.offset.x=Slider(73,"Left / right",fit.offset.x,-.24f,.16f,.001f,"0.000");
+        fit.offset.y=Slider(91,"Height",fit.offset.y,-.2f,.16f,.001f,"0.000");
+        fit.offset.z=Slider(109,"Depth",fit.offset.z,-.12f,.45f,.001f,"0.000");
+        fit.yaw=Slider(127,"Yaw",fit.yaw,-WeaponFit.YawLimit,WeaponFit.YawLimit,.001f,"0.000");
+        if(GUI.changed) preview.SetFit(data,fit);
+        float revertWidth=Application.isEditor ? 105 : 214;
+        if(Button(new Rect(10,152,revertWidth,22),"Revert"))
             preview.SetFit(data,original.GetFit(data));
-            savedUntil=0;
-        }
 #if UNITY_EDITOR
-        if(GUI.Button(new Rect(159,194,137,29),Time.unscaledTime<savedUntil?"Saved":"Save to game"))
+        if(GUI.changed) savedUntil=0;
+        if(Button(new Rect(119,152,105,22),Time.unscaledTime<savedUntil ? "Saved" : "Save to game"))
         {
             UnityEditor.Undo.RecordObject(original,"Save weapon layout");
             original.SetFit(data,preview.GetFit(data));
@@ -105,7 +88,6 @@ public sealed class WeaponLab : MonoBehaviour
             savedUntil=Time.unscaledTime+2;
         }
 #endif
-        if(GUI.Button(new Rect(15,233,281,30),"Test in range    /    F1")) Toggle();
-        GUI.matrix=matrix;
+        return Button(new Rect(10,179,214,23),"Back to pause menu");
     }
 }

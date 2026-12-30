@@ -43,17 +43,15 @@ public static class InspectPistol
                 return model.transform.InverseTransformPoint(socket.position);
             }
             var aim=Pose("Ready",1);
-            foreach (var clip in new[]{("Deploy",54),("Fire",22),("Reload",135)})
+            foreach (var clip in new[]{("Deploy",54),("Fire",47),("Reload",135)})
                 if (Vector3.Distance(Pose(clip.Item1,clip.Item2),aim)>.002f)
                     throw new InvalidOperationException(clip.Item1+" does not settle back to aim.");
-            if (Pose("Deploy",1).y>=aim.y-.2f || Pose("Fire",5).y<=aim.y+.1f ||
-                Vector3.Distance(aim,Pose("Reload",44))<.09f)
+            if (Pose("Deploy",1).y>=aim.y-.2f || Vector3.Distance(aim,Pose("Reload",44))<.09f)
                 throw new InvalidOperationException("Pistol animation has lost its movement.");
-            var shot=rig.GetClip("Fire");
-            shot.SampleAnimation(model,Resources.Load<WeaponData>("Weapons/Revolver").FireDelay);
-            var catchPoint=model.transform.InverseTransformPoint(socket.position);
-            if (Vector3.Distance(aim,catchPoint)>.03f)
-                throw new InvalidOperationException("Revolver is still raised at the next shot.");
+            // The new kick holds through frame 11 and dips below aim before recovering.
+            if (Pose("Fire",4).y<=aim.y+.1f || Pose("Fire",11).y<=aim.y+.1f ||
+                Pose("Fire",34).y>=aim.y-.02f)
+                throw new InvalidOperationException("Pistol recoil or follow-through is missing.");
             Debug.Log("Pistol clips and muzzle travel passed.");
         }
         finally { UnityEngine.Object.DestroyImmediate(model); }

@@ -8,6 +8,8 @@ public interface IWeaponStatus
     int Rounds { get; }
     int Reserve { get; }
     float Interval { get; }
+    /// <summary>Normalized time through the last shot. One when settled or before firing.</summary>
+    float FireProgress(float now);
     bool Reloading { get; }
     float ReloadProgress(float now);
     float Remaining(float now);
@@ -41,14 +43,17 @@ public interface IWeaponManager : IWeaponObservable
 public class DefaultWeaponManager : IWeaponManager
 {
     readonly WeaponAmmo ammo;
-    float readyAt, drawEnd, reloadEnd;
+    float firedAt, readyAt, drawEnd, reloadEnd;
+    float? fireDelayOverride;
     bool reloadQueued;
 
     public WeaponData Data { get; }
     public int Capacity => ammo.Capacity;
     public int Rounds => ammo.Rounds;
     public int Reserve => ammo.Reserve;
-    public float Interval { get; private set; }
+    public float Interval => fireDelayOverride ?? Data.FireDelay;
+    public float FireProgress(float now) =>
+        readyAt > firedAt ? Mathf.InverseLerp(firedAt,readyAt,now) : 1f;
     public bool Reloading => reloadEnd>0;
     public float ReloadProgress(float now) => Reloading ? Mathf.Clamp01(1-(reloadEnd-now)/Data.ReloadTime) : 0;
     public float Remaining(float now) => Mathf.Max(0,Mathf.Max(readyAt,drawEnd)-now);
@@ -65,7 +70,6 @@ public class DefaultWeaponManager : IWeaponManager
     {
         Data=data ? data : throw new ArgumentNullException(nameof(data));
         this.ammo=ammo ?? throw new ArgumentNullException(nameof(ammo));
-        SetFireDelay(data.FireDelay);
     }
 
     public void Equip(float now) => drawEnd=now+Data.DrawTime;
@@ -75,7 +79,7 @@ public class DefaultWeaponManager : IWeaponManager
     {
         if(float.IsNaN(seconds) || float.IsInfinity(seconds) || seconds<0)
             throw new ArgumentOutOfRangeException(nameof(seconds));
-        Interval=seconds;
+        fireDelayOverride=seconds;
     }
 
     public void CancelAction()
@@ -86,7 +90,7 @@ public class DefaultWeaponManager : IWeaponManager
         ReloadCancelled?.Invoke();
     }
 
-    protected virtual bool WaitToReload(float now) => false;
+    protected virtual bool WaitToReload(float now) => now<readyAt;
     protected virtual bool WantsShot(bool pressed,bool held) => pressed;
 
     public void Reload(float now)
@@ -125,6 +129,8 @@ public class DefaultWeaponManager : IWeaponManager
             if(pressed) DryFired?.Invoke();
             return false;
         }
+        // Both the firing gate and the animation use this shot's fixed start and end.
+        firedAt=now;
         readyAt=now+Interval;
         AmmoChanged?.Invoke();
         Fired?.Invoke();

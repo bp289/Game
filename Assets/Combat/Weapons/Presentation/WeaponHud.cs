@@ -43,7 +43,7 @@ public sealed class WeaponHud
         Text(label+" / "+count.ToString("000"),Screen.width-98*s,Screen.height-20*s,s,Paper);
     }
 
-    public void Draw(Color accent)
+    public void Draw()
     {
         if(weapon==null || Event.current.type!=EventType.Repaint || Cursor.lockState!=CursorLockMode.Locked) return;
         float s=Scale,x=Screen.width-132*s,y=Screen.height-48*s;
@@ -53,20 +53,20 @@ public sealed class WeaponHud
         if(prompt.Length>0)
         {
             float w=(prompt.Length*6+8)*s;
-            Rect(x+123*s-w,y-18*s,w,16*s,Ink);
-            Text(prompt,x+127*s-w,y-14*s,s,weapon.Rounds==0?Heat:Silver);
+            Rect(x+123*s-w,y-18*s,w,16*s,Background);
+            Text(prompt,x+127*s-w,y-14*s,s,Paper);
         }
 
-        Frame(x,y,123*s,39*s,s);
-        Text(rounds,x+6*s,y+5*s,2*s,accent);
+        Rect(x,y,123*s,39*s,Background);
+        Text(rounds,x+6*s,y+5*s,2*s,Paper);
         Text(label,x+34*s,y+5*s,s,Paper);
-        Text(reserve,x+34*s,y+15*s,s,accent);
-        Rect(x+6*s,y+22*s,22*s,2*s,Track);
-        Rect(x+6*s,y+22*s,22*s*fill,2*s,accent);
+        Text(reserve,x+34*s,y+15*s,s,Paper);
+        Rect(x+6*s,y+22*s,22*s,2*s,Ink);
+        Rect(x+6*s,y+22*s,22*s*fill,2*s,Paper);
         Text("AMMO",x+6*s,y+28*s,s,Paper);
         if(Time.time<hitUntil)
             for(int i=-1;i<=1;i+=2)
             for(int j=-1;j<=1;j+=2)
-                Rect(Screen.width*.5f+i*5*s-s,Screen.height*.5f+j*5*s-s,2*s,2*s,Heat);
+                Rect(Screen.width*.5f+i*5*s-s,Screen.height*.5f+j*5*s-s,2*s,2*s,Paper);
     }
 }

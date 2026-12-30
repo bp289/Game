@@ -25,6 +25,8 @@ public interface IMovementStatus
 /// <summary>Defines how <see cref="Character"/> drives movement. The factory supplies an implementation, such as <see cref="ParkourMovement"/>, through the character constructor.</summary>
 public interface IMovement : IMovementStatus
 {
+    /// <summary>Live tuning for this character. Changing it preserves movement in progress.</summary>
+    MovementSettings Settings { get; set; }
     /// <summary>World-space Y position used to detect falls below the level.</summary>
     float Height { get; }
     /// <summary>Advances movement by one frame.</summary>
@@ -39,7 +41,7 @@ public interface IMovement : IMovementStatus
     void OnContact(Vector3 normal);
 }
 
-/// <summary>Snapshot of Inspector values passed to the movement implementation at creation.</summary>
+/// <summary>Per-character movement tuning, initially taken from the scene's Runner.</summary>
 public struct MovementSettings
 {
     /// <summary>Run speed, launch speed, downward acceleration, dash speed and mouse sensitivity.</summary>

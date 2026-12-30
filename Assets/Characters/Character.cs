@@ -7,6 +7,11 @@ public sealed class Character
     public WeaponInventory Weapons { get; }
     /// <summary>Exposes the same movement instance through its read-only status interface.</summary>
     public IMovementStatus Status => movement;
+    public MovementSettings MovementSettings
+    {
+        get => movement.Settings;
+        set => movement.Settings = value;
+    }
 
     /// <summary>Creates a character with the supplied movement behaviour.</summary>
     /// <exception cref="System.ArgumentNullException">The movement dependency is null.</exception>

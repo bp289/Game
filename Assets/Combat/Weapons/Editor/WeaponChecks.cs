@@ -49,6 +49,7 @@ public static class WeaponChecks
 
     sealed class Stationary : IMovement
     {
+        public MovementSettings Settings { get; set; }
         public Locomotion Motion { get; set; }
         public float Height => 0;
         public float Speed => 0;
@@ -70,6 +71,7 @@ public static class WeaponChecks
     {
         CheckFactory();
         CheckInventory();
+        CheckFireTiming();
         CheckRevolver();
         CheckShotgun();
         CheckProjectileLifetime();
@@ -91,6 +93,7 @@ public static class WeaponChecks
         {
             var settings=new UnityEditor.SerializedObject(data);
             settings.FindProperty("capacity").intValue=1;
+            settings.FindProperty("fireDelay").floatValue=.25f;
             settings.FindProperty("reloadTime").floatValue=.5f;
             settings.ApplyModifiedPropertiesWithoutUndo();
             var characters=new TestCharacters(new TestFactory(data));
@@ -98,11 +101,13 @@ public static class WeaponChecks
             var b=characters.Create(null,null,default).Weapons.EquippedWeapon;
             var aim=TestAim();
             Click(a,0,aim);
-            Check(a.Status.Reloading && b.Status.Rounds==1 && !b.Status.Reloading,"Independent injected weapons");
+            Check(!a.Status.Reloading && b.Status.Rounds==1 && !b.Status.Reloading,"Independent injected weapons");
             Check(a.Status.Rounds==0,"A shot needs no feedback listeners");
-            a.Tick(.499f,aim);
+            a.Tick(.25f,aim);
+            Check(a.Status.Reloading,"Last round settles before reload");
+            a.Tick(.749f,aim);
             Check(a.Status.Reloading,"Factory duration respected");
-            a.Tick(.5f,aim);
+            a.Tick(.75f,aim);
             Check(!a.Status.Reloading && a.Status.Rounds==1,"Exact reload deadline");
         }
         finally { UnityEngine.Object.DestroyImmediate(data); }
@@ -163,6 +168,7 @@ public static class WeaponChecks
     {
         var inventory=new WeaponFactory().Create();
         var gun=inventory.EquippedWeapon;
+        gun.SetFireDelay(.5f);
         var status=gun.Status;
         int hitscans=0;
         var feedback=new ShotEvents();
@@ -176,7 +182,7 @@ public static class WeaponChecks
         status.AmmoChanged+=()=>
         {
             changes++;
-            if(changes==1) Check(status.Rounds==5 && status.Remaining(0)==.23f,"Cooldown precedes ammo event");
+            if(changes==1) Check(status.Rounds==5 && status.Remaining(0)==status.Interval,"Cooldown precedes ammo event");
             if(changes==2) Check(!status.Reloading && status.Rounds==6 && status.Reserve==5,"Both counts committed");
         };
         status.AmmoCollected+=()=>{ pickups++; Check(status.Reserve>5,"Reserve committed"); };
@@ -198,6 +204,32 @@ public static class WeaponChecks
         Check(hitscans==2 && changes==6,"Stowed gun cannot fire");
     }
 
+    static void CheckFireTiming()
+    {
+        var gun=new WeaponFactory().Create().EquippedWeapon;
+        var status=gun.Status;
+        var aim=TestAim();
+        float interval=gun.Data.FireDelay;
+        Check(status.Interval==interval && status.FireProgress(0)==1,"Initial fire settings");
+        Click(gun,0,aim);
+        gun.SetFireDelay(2);
+        if(interval>0)
+        {
+            Check(Mathf.Approximately(status.FireProgress(interval*.5f),.5f),"Current shot keeps its speed");
+            Click(gun,interval*.99f,aim);
+            Check(status.Rounds==5,"No shot during recovery");
+        }
+        Check(status.FireProgress(interval)==1 && status.Remaining(interval)==0,"Settled on deadline");
+        Click(gun,interval,aim);
+        Check(status.Rounds==4 && status.FireProgress(interval)==0,"Fire on the first settled frame");
+        Check(Mathf.Approximately(status.FireProgress(interval+1),.5f),"Two-second shot half complete");
+        Click(gun,interval+1.99f,aim);
+        Check(status.Rounds==4 && status.FireProgress(interval+2)==1,"Two-second firing gate");
+        gun.SetFireDelay(0);
+        Click(gun,interval+2,aim);
+        Check(status.Rounds==3 && status.FireProgress(interval+2)==1,"Zero delay settles immediately");
+    }
+
     static void CheckRevolver()
     {
         var inventory=new WeaponFactory().Create();
@@ -205,22 +237,23 @@ public static class WeaponChecks
         var status=gun.Status;
         var aim=TestAim();
         Check(status.Rounds==6 && status.Reserve==6 && status.Capacity==6,"Revolver ammunition");
-        Check(status.Interval==.23f && gun.Data.ReloadTime==1.15f && gun.Data.ShotSound,"Revolver settings");
+        Check(gun.Data.ReloadTime==1.15f && gun.Data.ShotSound,"Revolver settings");
+        gun.SetFireDelay(.5f);
         int shots=0,starts=0,ends=0,dry=0;
         status.Fired+=()=>shots++;
         status.DryFired+=()=>dry++;
         status.ReloadStarted+=()=>starts++;
         status.ReloadCompleted+=()=>ends++;
         Click(gun,0,aim);
-        gun.SetFireDelay(.4f);
         gun.TriggerPressed();
-        gun.Tick(.22f,aim);
-        gun.Tick(.23f,aim);
+        gun.Tick(.49f,aim);
+        gun.Tick(.5f,aim);
         gun.TriggerReleased();
         Check(shots==1 && status.Rounds==5,"Cooldown and one shot per press");
-        Click(gun,.23f,aim);
-        Check(shots==2 && status.Remaining(.5f)>0,"Previous deadline preserved, new interval applied");
+        Click(gun,.5f,aim);
         for(int i=1;i<=4;i++) Click(gun,i,aim);
+        Check(status.Rounds==0 && !status.Reloading && shots==6,"Final recoil before automatic reload");
+        gun.Tick(4.5f,aim);
         Check(status.Rounds==0 && status.Reloading && starts==1 && shots==6,"Automatic reload");
         Click(gun,5,aim);
         Check(shots==6 && status.Reserve==6 && starts==1,"Reload lock");
@@ -239,6 +272,9 @@ public static class WeaponChecks
         inventory.CollectAmmo();
         Click(gun,19,aim);
         gun.Reload(19);
+        Check(!status.Reloading,"Manual reload waits for recoil");
+        gun.Tick(19.5f,aim);
+        Check(status.Reloading,"Queued manual reload starts when settled");
         gun.Tick(21,aim);
         Check(status.Rounds==6 && status.Reserve==5,"Partial manual reload");
         for(int i=0;i<3;i++) inventory.CollectAmmo();

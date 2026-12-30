@@ -45,7 +45,7 @@ public sealed class WeaponPresentation : System.IDisposable
         View.Tick(dt);
     }
 
-    public void Draw() => hud.Draw(View.Accent.color);
+    public void Draw() => hud.Draw();
 
     public void Dispose()
     {

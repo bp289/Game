@@ -5,9 +5,10 @@ using System.Collections.Generic;
 [System.Serializable]
 public struct WeaponFit
 {
+    public const float YawLimit=24f;
     [Range(.8f,2.4f)] public float size;
     public Vector3 offset;
-    [Range(-24,4)] public float yaw;
+    [Range(-YawLimit,YawLimit)] public float yaw;
     public static WeaponFit Native => new WeaponFit { size=1 };
 }
 

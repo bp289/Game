@@ -19,6 +19,8 @@ public class Runner : MonoBehaviour
     [Range(-.06f,.38f)] public float viewmodelX=.275f;
     WeaponLab lab;
     WeaponLayouts layouts;
+    readonly PauseMenu menu = new PauseMenu();
+    MovementPreferences preferences;
     [Header("Strafing")]
     [Min(0)] public float airAcceleration = 24f;
     [Min(0)] public float groundAcceleration = 162f;
@@ -38,7 +40,8 @@ public class Runner : MonoBehaviour
         return new WeaponMotion(status,sounds.Play);
     }
     protected virtual IWeaponView CreateWeaponView(Camera eye) =>
-        new WeaponView(eye, () => viewmodelX, CreateWeaponMotion(character.Status), layouts);
+        new WeaponView(eye, () => viewmodelX, CreateWeaponMotion(character.Status), layouts,
+            () => menu.EditingWeapon);
 
     /// <summary>Builds the character and HUD when first enabled or after a script reload.</summary>
     void OnEnable()
@@ -49,8 +52,10 @@ public class Runner : MonoBehaviour
         ConfigureCamera(eye);
         layouts = LoadWeaponLayouts();
         InitializeWeapons(eye);
-        Capture(!lab || !lab.Visible);
+        menu.Play();
     }
+
+    void OnDisable() => menu.Close();
 
     void ConfigureCamera(Camera eye)
     {
@@ -62,7 +67,10 @@ public class Runner : MonoBehaviour
     WeaponLayouts LoadWeaponLayouts()
     {
         var source = Resources.Load<WeaponLayouts>("WeaponLayouts");
-        return TryGetComponent(out lab) ? lab.Initialize(source) : source;
+        if (!source) return null;
+
+        if (!TryGetComponent(out lab)) lab = gameObject.AddComponent<WeaponLab>();
+        return lab.Initialize(source);
     }
 
     void InitializeWeapons(Camera eye)
@@ -74,7 +82,7 @@ public class Runner : MonoBehaviour
 
     void BuildCharacter(Camera eye)
     {
-        var settings = new MovementSettings
+        var defaults = new MovementSettings
         {
             speed = speed, jumpSpeed = jumpSpeed, gravity = gravity,
             dashSpeed = dashSpeed, sensitivity = sensitivity, capacity = capacity,
@@ -83,35 +91,28 @@ public class Runner : MonoBehaviour
             friction = friction, stopSpeed = stopSpeed, airWishSpeed = airWishSpeed,
             airAcceleration = airAcceleration
         };
-        character = CreateCharacterFactory().Create(GetComponent<CharacterController>(), eye, settings);
-        hud = new PlayerHud(character.Status, settings.speed, settings.dashSpeed);
-    }
-
-    static (CursorLockMode mode, bool visible) GetCursorState(bool captured) =>
-        captured ? (CursorLockMode.Locked, false) : (CursorLockMode.None, true);
-
-    static void Capture(bool on)
-    {
-        var state = GetCursorState(on);
-        Cursor.lockState = state.mode;
-        Cursor.visible = state.visible;
+        preferences = new MovementPreferences(defaults);
+        character = CreateCharacterFactory().Create(GetComponent<CharacterController>(), eye, preferences.Load());
+        hud = new PlayerHud(character.Status);
     }
 
     void Update()
     {
-        if(lab)
+        if(Input.GetKeyDown(KeyCode.Escape))
         {
-            if(Input.GetKeyDown(KeyCode.F1)) { lab.Toggle(); return; }
-            if(lab.Visible) return;
+            menu.Escape();
+            return;
         }
-        if(Input.GetKeyDown(KeyCode.Escape)) Capture(false);
-        if(Input.GetMouseButtonDown(0)) Capture(true);
-        if(Cursor.lockState!=CursorLockMode.Locked) return;
+        if(menu.Paused || Cursor.lockState!=CursorLockMode.Locked) return;
         character.Tick(PlayerInput.Read(), Mathf.Min(.04f, Time.deltaTime));
     }
 
     public void AddImpulse(Vector3 impulse) => character?.AddImpulse(impulse);
 
     void OnControllerColliderHit(ControllerColliderHit hit) => character?.OnContact(hit.normal);
-    void OnGUI() => hud?.Draw();
+    void OnGUI()
+    {
+        if(!menu.Paused) hud?.Draw(character.MovementSettings.dashSpeed);
+        menu.Draw(lab, character, preferences);
+    }
 }

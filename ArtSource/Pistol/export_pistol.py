@@ -17,7 +17,7 @@ PARTS = {
     'Cartridges': ['Round %02d' % i for i in range(1, 7)],
 }
 # Clip endpoints include return keys after the manual Blender playback ranges.
-CLIPS = [('Ready', 2), ('Deploy', 54), ('Fire', 22), ('Reload', 135)]
+CLIPS = [('Ready', 2), ('Deploy', 54), ('Fire', 47), ('Reload', 135)]
 scene = bpy.context.scene
 shotgun = 'Shoot' in bpy.data.actions and '01   Shoot' in bpy.data.scenes
 if shotgun:

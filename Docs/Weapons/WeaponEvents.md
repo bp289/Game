@@ -46,7 +46,8 @@ An impact on a wall produces a flash. Only a successful `IShotTarget.TakeHit()` 
 ## Event order
 
 ```text
-Shot             AmmoChanged → Fired → ReloadStarted if auto-reload starts immediately
+Shot             AmmoChanged → Fired
+Empty magazine   ReloadStarted once recoil finishes, if reserve ammo is available
 Pickup           AmmoChanged → AmmoCollected
 Refill           AmmoChanged → ReloadCompleted
 Weapon switch    ReloadCancelled if reloading → EquippedWeaponChanged

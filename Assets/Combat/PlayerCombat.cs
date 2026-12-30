@@ -51,6 +51,13 @@ public sealed class PlayerCombat : MonoBehaviour
 
     void Update()
     {
+        if(Time.timeScale==0)
+        {
+            // Mouse-up may happen over the menu. Release the trigger without cancelling a reload.
+            if(AcceptsInput) Inventory.EquippedWeapon?.TriggerReleased();
+            AcceptsInput=false;
+            return;
+        }
         AcceptsInput=input!=null && Cursor.lockState==CursorLockMode.Locked &&
             Application.isFocused && !Input.GetKeyDown(KeyCode.Backspace);
         if(AcceptsInput) input.ReadWeaponSelection(Time.time);

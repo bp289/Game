@@ -18,10 +18,9 @@ public abstract class AnimatedWeapon : System.IDisposable
     public float? YawOverride { get; set; }
     public Transform Muzzle { get; }
     readonly Animation rig;
-    readonly AnimationState ready, deploy, shot, previousShot, reload;
-    float equippedAt, firedAt, priorAt;
-    bool wasReloading;
-    const float NoShot = float.NegativeInfinity;
+    readonly AnimationState ready, deploy, shot, reload;
+    AnimationState action;
+    float equippedAt;
 
     protected AnimatedWeapon(Transform mount, string modelName, Vector3 flashDirection)
     {
@@ -41,11 +40,9 @@ public abstract class AnimatedWeapon : System.IDisposable
         rig = model.GetComponent<Animation>();
         rig.playAutomatically = false;
         rig.enabled = false;
-        rig.AddClip(rig.GetClip("Fire"), "Previous shot");
         ready = rig["Ready"];
         deploy = rig["Deploy"];
         shot = rig["Fire"];
-        previousShot = rig["Previous shot"];
         reload = rig["Reload"];
         foreach (AnimationState state in rig)
         {
@@ -86,65 +83,52 @@ public abstract class AnimatedWeapon : System.IDisposable
     public void Equip(float now)
     {
         equippedAt = now;
-        firedAt = priorAt = NoShot;
-        wasReloading = false;
+        action = deploy;
         Sample(deploy, 0);
     }
 
-    public void Fire(float now)
+    public void Fire()
     {
-        priorAt = firedAt;
-        firedAt = now;
-        equippedAt = NoShot;
-        wasReloading = false;
         // WeaponEffects samples the tracer origin immediately after firing.
-        Tick(now, false, 0);
+        action = shot;
+        Sample(shot, 0);
     }
 
-    public void Tick(float now, bool reloading, float progress)
+    public void Tick(float now, IWeaponStatus weapon)
     {
-        float age = now - firedAt;
-        if (reloading)
+        if (weapon.Reloading)
         {
-            equippedAt = NoShot;
-            wasReloading = true;
-            // On an empty magazine the reload starts on the firing frame.
-            // Give the shot its initial kick, then blend into the opening hinge.
-            float weight = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(.10f, .21f, age));
-            Sample(reload, progress * reload.length, shot, age, 1 - weight);
+            action = reload;
+            Sample(reload, weapon.ReloadProgress(now) * reload.length);
             return;
         }
-        if (wasReloading)
+        if (action == shot)
         {
-            wasReloading = false;
-            firedAt = priorAt = NoShot;
+            float progress = weapon.FireProgress(now);
+            if (progress < 1)
+            {
+                Sample(shot, progress * shot.length);
+                return;
+            }
         }
-        if (age < shot.length)
+        if (action == deploy && now - equippedAt < deploy.length)
         {
-            // A quick second click should carry the wrist into the next kick.
-            float carry = firedAt - priorAt < shot.length
-                ? 1 - Mathf.SmoothStep(0, 1, age / .025f) : 0;
-            Sample(shot, age, previousShot, firedAt - priorAt, carry);
+            Sample(deploy, now - equippedAt);
+            return;
         }
-        else if (now - equippedAt < deploy.length) Sample(deploy, now - equippedAt);
-        else Sample(ready, 0);
+        action = ready;
+        ShowReady();
     }
 
-    void Sample(AnimationState clip, float time, AnimationState other = null,
-        float otherTime = 0, float mix = 0)
+    public void ShowReady() => Sample(ready, 0);
+
+    void Sample(AnimationState clip, float time)
     {
         clip.enabled = true;
         clip.time = time;
-        clip.weight = 1 - mix;
-        if (mix > 0)
-        {
-            other.enabled = true;
-            other.time = otherTime;
-            other.weight = mix;
-        }
+        clip.weight = 1;
         rig.Sample();
         clip.enabled = false;
-        if (mix > 0) other.enabled = false;
 
         SetReloadParts(clip == reload ? time * reload.clip.frameRate + 1 : 0);
     }

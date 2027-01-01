@@ -24,6 +24,7 @@ public abstract class WeaponData : ScriptableObject
     public string DisplayName => string.IsNullOrWhiteSpace(displayName) ? name : displayName;
     public int Capacity => capacity;
     public int ReserveLimit => reserveLimit;
+    public virtual bool UsesReload => false;
     public float FireDelay => fireDelay;
     public float ReloadTime => reloadTime;
     public float DrawTime => drawTime;

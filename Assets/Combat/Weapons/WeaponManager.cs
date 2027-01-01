@@ -95,7 +95,7 @@ public class DefaultWeaponManager : IWeaponManager
 
     public void Reload(float now)
     {
-        if(Reloading || Reserve==0 || Rounds==Capacity) return;
+        if(!Data.UsesReload || Reloading || Reserve==0 || Rounds==Capacity) return;
         reloadQueued=WaitToReload(now);
         if(reloadQueued) return;
         reloadEnd=now+Data.ReloadTime;

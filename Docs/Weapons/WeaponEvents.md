@@ -18,14 +18,14 @@ The first addition or removal of the equipped weapon can change selection. In th
 
 ## Per-weapon events
 
-[DefaultWeaponManager](../../Assets/Combat/Weapons/WeaponManager.cs) publishes the following events. `ShotgunWeaponManager` inherits these publishers. Listeners subscribe through the equipped weapon’s `Status` property.
+[DefaultWeaponManager](../../Assets/Combat/Weapons/WeaponManager.cs) publishes the following events. `ShotgunWeaponManager` inherits these publishers. Only the shotgun emits reload events. Listeners subscribe through the equipped weapon’s `Status` property.
 
 | Publisher method | Event | Subscriber methods | When it fires |
 | --- | --- | --- | --- |
 | `Tick()` or `Collect()` | `AmmoChanged` | `WeaponHud.RefreshAmmo()` | A shot, refill or pickup changes the counts. |
 | `Tick()` | `Fired` | `WeaponView.Recoil()`, `WeaponAudio.OnFired()` | The manager spends a round and sets the cooldown. |
 | `Tick()` | `DryFired` | **Editor only** · `WeaponChecks.CheckRevolver()` | The player tries to fire an empty weapon with no reserve. |
-| `Collect()` | `AmmoCollected` | `WeaponHud.OnAmmoCollected()`, `WeaponAudio.OnAmmoCollected()` | A pickup adds ammo to the reserve. |
+| `Collect()` | `AmmoCollected` | `WeaponHud.OnAmmoCollected()`, `WeaponAudio.OnAmmoCollected()` | A pickup adds ready rounds to the revolver or spare shells to the shotgun. |
 | `Reload(now)` | `ReloadStarted` | `WeaponAudio.OnReloadStarted()` | The reload timer starts, including after a queued reload. |
 | `Tick()` | `ReloadCompleted` | `WeaponAudio.ClearCue()` | The manager refills the magazine and clears the timer. |
 | `CancelAction()` | `ReloadCancelled` | `WeaponAudio.ClearCue()` | An active reload stops without spending reserve ammo. |
@@ -47,7 +47,7 @@ An impact on a wall produces a flash. Only a successful `IShotTarget.TakeHit()` 
 
 ```text
 Shot             AmmoChanged → Fired
-Empty magazine   ReloadStarted once recoil finishes, if reserve ammo is available
+Empty shotgun    ReloadStarted once recoil finishes, if reserve ammo is available
 Pickup           AmmoChanged → AmmoCollected
 Refill           AmmoChanged → ReloadCompleted
 Weapon switch    ReloadCancelled if reloading → EquippedWeaponChanged

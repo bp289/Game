@@ -1,5 +1,9 @@
 # maidgame asset credits
 
+## Mansion prototype grid
+
+`Assets/Levels/Materials/GridBox_Default.png` is the original one-metre texture from Unity ProBuilder 4.5.2, © 2020 Unity Technologies ApS, distributed under the Unity Companion License for Unity-dependent projects. The mansion materials tint it in the shader.
+
 ## Player model
 
 The revolver uses the player's own Blender project `Pistol - Fire and Reload.blend`, preserved in `ArtSource/Pistol`. The Unity export `Assets/Resources/Player-Pistol.fbx` contains the hinged pistol, gloves and sleeves, loader, cartridges and four animations. The export bakes the arm deformation and carries the UVs and material colors into Unity. The reference image and animation controls stay in the source file.

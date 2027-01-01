@@ -14,7 +14,7 @@ public class WeaponFactory
     public virtual Weapon Create(WeaponData data)
     {
         if(!data) throw new System.ArgumentNullException(nameof(data));
-        var ammo=new WeaponAmmo(data.Capacity,data.ReserveLimit);
+        var ammo=new WeaponAmmo(data.Capacity,data.ReserveLimit,data.UsesReload);
         return new Weapon(data.CreateManager(ammo),data.CreateFireBehaviour());
     }
 }

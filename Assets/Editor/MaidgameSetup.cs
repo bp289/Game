@@ -57,24 +57,24 @@ public static class MaidgameSetup
             go.GetComponent<Renderer>().sharedMaterial=m;
             if(h<.02f) Object.DestroyImmediate(go.GetComponent<Collider>());
         }
-        Box("Deck",0,-.5f,0,40,1,56,floor);
+        Box("Deck",0,-1,0,40,2,56,floor);
         for(int i=-6;i<=6;i++)
             Box("Distance mark",0,.002f,i*4,1,.004f,.12f,stripe);
         foreach(int s in new[]{-1,1})
         {
             Box("Lane",s*3,.002f,0,.08f,.004f,56,block);
-            Box("Boundary",s*19.75f,1,0,.5f,2,56,block);
-            Box("Dash gate",s*2,2,18,.5f,4,1,red);
+            Box("Boundary",s*20,1,0,1,2,56,block);
+            Box("Dash gate",s*2.25f,2,18,1,4,1,red);
         }
-        Box("Gate lintel",0,4,18,4.5f,.5f,1,red);
+        Box("Gate lintel",0,4.25f,18,5.5f,1,1,red);
         for(int i=0;i<4;i++)
         {
             float h=1.4f*(i+1), z=-12+i*8;
-            Box("Jump pad "+(i+1),-10,h/2,z,6,h,5,block);
+            Box("Jump pad "+(i+1),-10,0,z,6,2*h,5,block);
             Box("Lip",-10,h,z,6,.01f,5,red);
-            Box("Slalom",i%2==0?9:14,1.5f,z,5,3,2,block);
+            Box("Slalom",i%2==0?9:14,0,z,5,6,2,block);
         }
-        Box("Landing",0,-.5f,36,12,1,8,red);
+        Box("Landing",0,-1,36,12,2,8,red);
         RenderSettings.ambientMode=UnityEngine.Rendering.AmbientMode.Flat;
         RenderSettings.skybox=AssetDatabase.LoadAssetAtPath<Material>("Assets/Moonlight.mat");
         RenderSettings.ambientLight=new Color(.32f,.33f,.44f);

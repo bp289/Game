@@ -15,7 +15,7 @@ Character
     └── EquippedWeapon                  Selected Weapon, or null
         ├── WeaponData                  Shared settings and sounds
         ├── IWeaponManager              Firing, cooldowns and reloads
-        │   ├── WeaponAmmo              Magazine and reserve for this weapon
+        │   ├── WeaponAmmo              Ready rounds and optional reserve
         │   └── DefaultWeaponManager
         │       └── ShotgunWeaponManager
         ├── IFireBehaviour
@@ -35,7 +35,7 @@ Character
 | [Revolver](../../Assets/Resources/Weapons/Revolver.asset) | `DefaultWeaponManager` | `HitscanFireBehaviour` | `PistolView` | 60° |
 | [Shotgun](../../Assets/Resources/Weapons/Shotgun.asset) | `ShotgunWeaponManager` | `ProjectileFireBehaviour` | `ShotgunView` | 40° |
 
-Both weapons wait for recoil to finish before reloading. The shotgun also waits for the draw to finish. Both weapons use the same world camera, which rests at 105°.
+Weapons use a single ammo pool by default. The revolver starts with 12 rounds, carries up to 24 and gets six per pickup. Only `ShotgunData` enables `UsesReload`. The shotgun keeps spare shells in reserve and waits for the draw and recoil to finish before reloading. Both weapons use the same world camera, which rests at 105°.
 
 The manager records the start time and deadline of each shot using the current Fire Delay. The view samples the full Fire clip using `IWeaponStatus.FireProgress(now)`. A new delay applies to the next shot, so a timing change cannot cut the current animation short.
 

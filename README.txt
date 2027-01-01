@@ -8,7 +8,8 @@ maidgame > Create missing test scene. On later visits open the scene and press P
 
 WASD move, mouse look, Space jump, Left Shift dash, hold Left Ctrl slide.
 Press 1 for the revolver or 2 for the shotgun. Scroll to switch weapons.
-Click to fire. R reloads the equipped weapon. Empty weapons reload automatically when you have ammo.
+Click to fire. Only the shotgun reloads. Press R to top it up or fire both
+shells to reload automatically when spare shells are available.
 Backspace returns to spawn. Escape opens the pause menu in the top right.
 Choose Player Settings to adjust running, jumping, gravity, dash speed, wall jumps,
 stamina, recharge time, mouse sensitivity and vertical FOV. The FOV slider previews
@@ -45,8 +46,8 @@ launches independent projectiles. A collider with IShotTarget can receive damage
 WeaponEffects draws tracers and impacts. WeaponHud times confirmed hit markers.
 WeaponPresentation connects the HUD, audio and model to the current weapon's
 read-only status and synchronous events.
-The HUD refreshes both ammo counts before the command returns. It draws those values
-and the current reload progress on the next IMGUI repaint.
+The HUD refreshes ammo before the command returns. It draws the new count
+and any shotgun reload progress on the next IMGUI repaint.
 See Docs/Weapons/WeaponArchitecture.md for the component tree and
 Docs/Weapons/WeaponEvents.md for the publisher and subscriber methods.
 ParkourMovement publishes grounded movement, strafing, look, slide and dash data.
@@ -59,7 +60,7 @@ Override Runner.CreateWeaponMotion to replace the common movement layer.
 Fire Delay in each weapon asset sets both the time between shots and the duration
 of the complete Fire animation. Set it to 2 for a two-second firing cycle.
 Use character.Weapons.EquippedWeapon?.SetFireDelay(seconds) for a runtime override.
-Timing changes take effect on the next shot. Reloads wait for recoil to settle.
+Timing changes take effect on the next shot.
 Run maidgame > Check weapons for inventory, event ordering, ammo, reload and movement tests.
 Movement/ParkourMovement owns physics, camera motion, jumping, dashing and stamina.
 UI/PlayerHud draws the crosshair and meters using IMovementStatus and the current dash speed.
@@ -87,14 +88,14 @@ Tune Runner > Strafing before entering Play mode.
 Hold Space to chain hops. Tap Space again in flight for a double jump. Alternate A/D while turning smoothly toward the strafe to gain speed. The speed meter at lower left shows horizontal m/s and turns red above running speed.
 
 Revolver
-Each click fires one round. The player starts with six rounds loaded and six in reserve.
-The default fire delay matches the imported clip at about 0.767 seconds.
+Each click fires one round. All 12 starting rounds are ready to fire without reloading.
+The default fire delay is 0.5 seconds.
 The muzzle rises by frame 4, holds through frame 11, dips below aim at frame 34
 and settles at frame 47. The next click can fire once the pistol settles.
 The first shot can interrupt the draw. Recoil does not move the aiming camera.
-The HUD shows rounds, reserve and the number of plates destroyed.
+The HUD shows rounds remaining, the carry limit and the number of plates destroyed.
 Each plate takes two hits and respawns after 2.25 seconds.
-A rotating chest adds six rounds, up to 18 in reserve. It respawns after 12 seconds.
+A rotating chest adds six rounds, up to 24 total. It respawns after 12 seconds.
 
 Double barrel
 Each click fires a shell with 12 moving pellets. You start with two loaded and two spare.
@@ -120,8 +121,8 @@ Tracers, impact effects and practice plates remain in the world.
 Player model and animation
 Assets/Resources/Player-Pistol.fbx contains the hinged revolver, arms and speedloader.
 The Blender source snapshot and Python exporter are in ArtSource/Pistol.
-PistolView samples Ready, Deploy, Fire and Reload. The loader and cartridges
-appear only during Reload. The Muzzle bone carries the Unity flash.
+PistolView uses Ready, Deploy and Fire in play. The imported Reload clip is unused.
+The Muzzle bone carries the Unity flash.
 The shotgun comes from ArtSource/Shotgun/Shotgun.blend. To re-export
 with Blender in background mode, use ArtSource/Pistol/export_pistol.py with
 Assets/Resources/Player-Shotgun.fbx as the output argument after --.

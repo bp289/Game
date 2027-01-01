@@ -6,7 +6,7 @@ public sealed class WeaponHud
 {
     IWeaponObservable weapon;
     float pickupUntil, hitUntil;
-    string label, rounds, reserve;
+    string label, rounds, ammoDetail;
 
     public void Observe(IWeaponObservable next)
     {
@@ -27,7 +27,8 @@ public sealed class WeaponHud
     void RefreshAmmo()
     {
         rounds=weapon.Rounds.ToString("00");
-        reserve="RESERVE "+weapon.Reserve.ToString("00");
+        ammoDetail=weapon.Data.UsesReload ? "RESERVE "+weapon.Reserve.ToString("00") :
+            "MAX "+weapon.Capacity.ToString("00");
     }
 
     // A hit can arrive after a switch. Leave its timer alone when the ammo display rebinds.
@@ -60,7 +61,7 @@ public sealed class WeaponHud
         Rect(x,y,123*s,39*s,Background);
         Text(rounds,x+6*s,y+5*s,2*s,Paper);
         Text(label,x+34*s,y+5*s,s,Paper);
-        Text(reserve,x+34*s,y+15*s,s,Paper);
+        Text(ammoDetail,x+34*s,y+15*s,s,Paper);
         Rect(x+6*s,y+22*s,22*s,2*s,Ink);
         Rect(x+6*s,y+22*s,22*s*fill,2*s,Paper);
         Text("AMMO",x+6*s,y+28*s,s,Paper);

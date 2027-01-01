@@ -88,11 +88,12 @@ public static class WeaponChecks
 
     static void CheckFactory()
     {
-        var data=UnityEngine.Object.Instantiate(Resources.Load<WeaponData>("Weapons/Revolver"));
+        var data=UnityEngine.Object.Instantiate(Resources.Load<WeaponData>("Weapons/Shotgun"));
         try
         {
             var settings=new UnityEditor.SerializedObject(data);
             settings.FindProperty("capacity").intValue=1;
+            settings.FindProperty("drawTime").floatValue=0;
             settings.FindProperty("fireDelay").floatValue=.25f;
             settings.FindProperty("reloadTime").floatValue=.5f;
             settings.ApplyModifiedPropertiesWithoutUndo();
@@ -137,7 +138,7 @@ public static class WeaponChecks
         Check(inventory.AddWeapon(b,0) && inventory.AddWeapon(c,0) && adds==3,"Third weapon");
         Check(inventory.Cycle(-1,0) && last==c && inventory.Cycle(1,0) && last==a,"Wrap in both directions");
         Check(inventory.EquipWeapon(1,0) && inventory.CollectAmmo() && b.Status.Reserve==4 &&
-            a.Status.Reserve==6 && c.Status.Reserve==6,"Equipped pickup only");
+            a.Status.Rounds==12 && c.Status.Rounds==12,"Equipped pickup only");
         Check(inventory.RemoveWeapon(a,0) && last==b && switches==4,"Remove inactive item");
         Check(inventory.RemoveWeapon(b,0) && last==c,"Select successor");
         Check(inventory.RemoveWeapon(c,0) && last==null && removals==3 && switches==6,"Last removal");
@@ -159,7 +160,7 @@ public static class WeaponChecks
             Click(weapon,1,aim);
         };
         Click(weapon,0,aim);
-        Check(hitscans==1 && weapon.Status.Rounds==5 && !weapon.Status.Reloading,"Shot is atomic");
+        Check(hitscans==1 && weapon.Status.Rounds==11 && !weapon.Status.Reloading,"Shot is atomic");
         inventory.EquippedWeaponChanged+=(old,next)=>Check(!inventory.EquipWeapon(old,1),"Nested selection rejected");
         Check(inventory.EquipWeapon(1,1),"Next command is accepted after dispatch");
     }
@@ -178,30 +179,23 @@ public static class WeaponChecks
             hitscans++;
         };
         var aim=TestAim(feedback);
-        int changes=0,pickups=0,cancels=0;
+        int changes=0,pickups=0;
         status.AmmoChanged+=()=>
         {
             changes++;
-            if(changes==1) Check(status.Rounds==5 && status.Remaining(0)==status.Interval,"Cooldown precedes ammo event");
-            if(changes==2) Check(!status.Reloading && status.Rounds==6 && status.Reserve==5,"Both counts committed");
+            if(changes==1) Check(status.Rounds==11 && status.Remaining(0)==status.Interval,"Cooldown precedes ammo event");
         };
-        status.AmmoCollected+=()=>{ pickups++; Check(status.Reserve>5,"Reserve committed"); };
-        status.ReloadStarted+=()=>Check(status.Reloading,"Reload starts immediately");
-        status.ReloadCompleted+=()=>Check(!status.Reloading && changes==2,"Refill precedes completion");
-        status.ReloadCancelled+=()=>{ cancels++; Check(!status.Reloading,"Reload cancelled immediately"); };
+        status.AmmoCollected+=()=>{ pickups++; Check(changes==pickups+1,"Ammo change precedes pickup"); };
         Click(gun,0,aim);
-        gun.Reload(1);
-        gun.Tick(3,aim);
-        Check(changes==2 && inventory.CollectAmmo() && pickups==1 && status.Reserve==11,"Immediate pickup");
+        Check(inventory.CollectAmmo() && pickups==1 && status.Rounds==17,"Immediate pickup");
         inventory.CollectAmmo();
         inventory.CollectAmmo();
-        Check(!inventory.CollectAmmo() && pickups==3 && changes==5 && status.Reserve==18,"Full reserve gives no feedback");
+        Check(!inventory.CollectAmmo() && pickups==3 && changes==4 && status.Rounds==24,"Full ammo gives no feedback");
         Click(gun,4,aim);
-        gun.Reload(5);
         inventory.EquipWeapon(1,5);
-        Check(cancels==1 && !status.Reloading && !inventory.EquipWeapon(1,5),"Cancel on switch, no duplicate selection");
+        Check(!inventory.EquipWeapon(1,5),"No duplicate selection");
         Click(gun,6,aim);
-        Check(hitscans==2 && changes==6,"Stowed gun cannot fire");
+        Check(hitscans==2 && changes==5,"Stowed gun cannot fire");
     }
 
     static void CheckFireTiming()
@@ -210,6 +204,7 @@ public static class WeaponChecks
         var status=gun.Status;
         var aim=TestAim();
         float interval=gun.Data.FireDelay;
+        int initial=status.Rounds;
         Check(status.Interval==interval && status.FireProgress(0)==1,"Initial fire settings");
         Click(gun,0,aim);
         gun.SetFireDelay(2);
@@ -217,17 +212,17 @@ public static class WeaponChecks
         {
             Check(Mathf.Approximately(status.FireProgress(interval*.5f),.5f),"Current shot keeps its speed");
             Click(gun,interval*.99f,aim);
-            Check(status.Rounds==5,"No shot during recovery");
+            Check(status.Rounds==initial-1,"No shot during recovery");
         }
         Check(status.FireProgress(interval)==1 && status.Remaining(interval)==0,"Settled on deadline");
         Click(gun,interval,aim);
-        Check(status.Rounds==4 && status.FireProgress(interval)==0,"Fire on the first settled frame");
+        Check(status.Rounds==initial-2 && status.FireProgress(interval)==0,"Fire on the first settled frame");
         Check(Mathf.Approximately(status.FireProgress(interval+1),.5f),"Two-second shot half complete");
         Click(gun,interval+1.99f,aim);
-        Check(status.Rounds==4 && status.FireProgress(interval+2)==1,"Two-second firing gate");
+        Check(status.Rounds==initial-2 && status.FireProgress(interval+2)==1,"Two-second firing gate");
         gun.SetFireDelay(0);
         Click(gun,interval+2,aim);
-        Check(status.Rounds==3 && status.FireProgress(interval+2)==1,"Zero delay settles immediately");
+        Check(status.Rounds==initial-3 && status.FireProgress(interval+2)==1,"Zero delay settles immediately");
     }
 
     static void CheckRevolver()
@@ -236,49 +231,31 @@ public static class WeaponChecks
         var gun=inventory.EquippedWeapon;
         var status=gun.Status;
         var aim=TestAim();
-        Check(status.Rounds==6 && status.Reserve==6 && status.Capacity==6,"Revolver ammunition");
-        Check(gun.Data.ReloadTime==1.15f && gun.Data.ShotSound,"Revolver settings");
+        Check(status.Rounds==12 && status.Reserve==0 && status.Capacity==24,"Revolver ammunition");
+        Check(!gun.Data.UsesReload && gun.Data.ShotSound,"Revolver settings");
         gun.SetFireDelay(.5f);
-        int shots=0,starts=0,ends=0,dry=0;
+        int shots=0,reloads=0,dry=0;
         status.Fired+=()=>shots++;
         status.DryFired+=()=>dry++;
-        status.ReloadStarted+=()=>starts++;
-        status.ReloadCompleted+=()=>ends++;
+        status.ReloadStarted+=()=>reloads++;
+        status.ReloadCompleted+=()=>reloads++;
+        status.ReloadCancelled+=()=>reloads++;
         Click(gun,0,aim);
+        gun.Reload(.1f);
         gun.TriggerPressed();
         gun.Tick(.49f,aim);
         gun.Tick(.5f,aim);
         gun.TriggerReleased();
-        Check(shots==1 && status.Rounds==5,"Cooldown and one shot per press");
-        Click(gun,.5f,aim);
-        for(int i=1;i<=4;i++) Click(gun,i,aim);
-        Check(status.Rounds==0 && !status.Reloading && shots==6,"Final recoil before automatic reload");
-        gun.Tick(4.5f,aim);
-        Check(status.Rounds==0 && status.Reloading && starts==1 && shots==6,"Automatic reload");
-        Click(gun,5,aim);
-        Check(shots==6 && status.Reserve==6 && starts==1,"Reload lock");
-        gun.CancelAction();
-        Check(!status.Reloading && status.Reserve==6,"Cancel without consuming ammunition");
-        gun.Tick(6,aim);
-        Check(status.Reloading && starts==2,"Resume empty reload");
-        gun.Tick(8,aim);
-        Check(status.Rounds==6 && status.Reserve==0 && ends==1,"Refill exactly once");
-        for(int i=9;i<=15;i++) Click(gun,i,aim);
-        Check(!status.Reloading && status.Rounds==0 && shots==12 && dry==1,"No free ammunition");
-        inventory.CollectAmmo();
-        gun.Tick(16,aim);
-        Check(status.Reloading,"Reload after pickup");
-        gun.Tick(18,aim);
-        inventory.CollectAmmo();
-        Click(gun,19,aim);
-        gun.Reload(19);
-        Check(!status.Reloading,"Manual reload waits for recoil");
-        gun.Tick(19.5f,aim);
-        Check(status.Reloading,"Queued manual reload starts when settled");
-        gun.Tick(21,aim);
-        Check(status.Rounds==6 && status.Reserve==5,"Partial manual reload");
-        for(int i=0;i<3;i++) inventory.CollectAmmo();
-        Check(status.Reserve==18 && !inventory.CollectAmmo(),"Leave pickups when reserve is full");
+        Check(shots==1 && status.Rounds==11,"Cooldown and one shot per press");
+        gun.Reload(.5f);
+        for(int i=1;i<12;i++) Click(gun,i*.5f,aim);
+        Check(shots==12 && status.Rounds==0,"All rounds available at the normal fire rate");
+        Click(gun,6,aim);
+        Check(shots==12 && dry==1,"No free ammunition");
+        Check(inventory.CollectAmmo() && status.Rounds==6,"Pickup replenishes ready rounds");
+        Click(gun,6,aim);
+        Check(shots==13 && status.Rounds==5 && status.Reserve==0,"Fire immediately after pickup");
+        Check(!status.Reloading && reloads==0,"No manual or automatic revolver reloads");
     }
 
     static void CheckShotgun()
@@ -297,6 +274,10 @@ public static class WeaponChecks
         inventory.EquipWeapon(1,1);
         var gun=inventory.EquippedWeapon;
         var status=gun.Status;
+        int starts=0,ends=0,cancels=0;
+        status.ReloadStarted+=()=>{ starts++; Check(status.Reloading,"Reload starts immediately"); };
+        status.ReloadCompleted+=()=>{ ends++; Check(!status.Reloading && status.Rounds==2,"Refill precedes completion"); };
+        status.ReloadCancelled+=()=>{ cancels++; Check(!status.Reloading,"Reload cancelled immediately"); };
         Check(status.Capacity==2 && status.Rounds==2 && status.Reserve==2,"Double barrel ammunition");
         Check(gun.Data.ShotSound && gun.Data.ReloadSound && status.Interval==.55f,"Shotgun settings");
         Click(gun,1,aim);
@@ -309,7 +290,7 @@ public static class WeaponChecks
         gun.Tick(3.2f,aim);
         Check(status.Reloading,"Reload the empty shotgun");
         inventory.EquipWeapon(revolver,3.3f);
-        Check(!status.Reloading && revolver.Status.Rounds==5 && revolver.Status.Reserve==6,"Retain revolver ammo");
+        Check(!status.Reloading && cancels==1 && revolver.Status.Rounds==11,"Cancel on switch and retain revolver ammo");
         inventory.EquipWeapon(gun,4);
         gun.Tick(4.5f,aim);
         Check(status.Reloading && status.Rounds==0 && status.Reserve==2,"Resume without losing shells");
@@ -318,9 +299,11 @@ public static class WeaponChecks
         inventory.CollectAmmo();
         Click(gun,7,aim);
         gun.Reload(7.05f);
+        Check(!status.Reloading,"Manual reload waits for recoil");
         gun.Tick(7.6f,aim);
+        Check(status.Reloading,"Queued manual reload starts when settled");
         gun.Tick(9.5f,aim);
-        Check(status.Rounds==2 && status.Reserve==1,"Top up only the missing shell");
+        Check(status.Rounds==2 && status.Reserve==1 && starts==3 && ends==2,"Top up only the missing shell");
     }
 
     static void CheckProjectileLifetime()

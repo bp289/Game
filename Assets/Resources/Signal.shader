@@ -1,4 +1,4 @@
-Shader "Slipway/Signal"
+Shader "maidgame/Signal"
 {
     Properties { _Color ("Ink",Color) = (1,1,1,1) }
     SubShader

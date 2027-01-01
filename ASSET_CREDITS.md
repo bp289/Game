@@ -1,4 +1,4 @@
-# Slipway asset credits
+# maidgame asset credits
 
 ## Player model
 
@@ -6,7 +6,7 @@ The revolver uses the player's own Blender project `Pistol - Fire and Reload.ble
 
 The original 256 × 256 texture sheet `Assets/Resources/Player-Pistol-PSX.png` was made for this project with Blender Python. It covers the brown sleeves and gloves, silver and black revolver, speedloader and brass cartridges. The Blender project includes a packed copy. `PistolPaint.shader` uses the UVs and point sampling.
 
-The ammunition chest at `Assets/Resources/Nightgrid/Placeholders/Ammo.obj` was made for Slipway and uses HunterMetal.shader.
+The ammunition chest at `Assets/Resources/Nightgrid/Placeholders/Ammo.obj` was made for maidgame and uses HunterMetal.shader.
 
 ## Double barrel
 
@@ -29,9 +29,9 @@ The shells and their texture come from [PSX Shotgun](https://sketchfab.com/3d-mo
 
 The following assets are no longer in the game. Archived Unity paths below are relative to `gamework/Archive/Retired weapons`.
 
-The temporary bombard, long rifle, and crossbow meshes were created for Slipway. Previous placeholder meshes are archived in `Assets/Art/PreviousRevolver` and `Assets/Art/PreviousGatling`.
+The temporary bombard, long rifle, and crossbow meshes were created for maidgame. Previous placeholder meshes are archived in `Assets/Art/PreviousRevolver` and `Assets/Art/PreviousGatling`.
 
-The leather gauntlets in `Assets/Resources/Nightgrid/Player` are original Blender meshes made for Slipway using the player's illustration as a style reference. `RunnerGlove.obj` is the right trigger hand. `SupportGlove.obj` and `ShotgunSupportGlove.obj` are left-hand grips, with the latter fitted to the Tomitos shotgun pump. All three share the original 64 × 64 texture `HunterLeather.png` and use CyberMetal.shader with point sampling. The editable source is `Player-Gloves.blend`.
+The leather gauntlets in `Assets/Resources/Nightgrid/Player` are original Blender meshes made for maidgame using the player's illustration as a style reference. `RunnerGlove.obj` is the right trigger hand. `SupportGlove.obj` and `ShotgunSupportGlove.obj` are left-hand grips, with the latter fitted to the Tomitos shotgun pump. All three share the original 64 × 64 texture `HunterLeather.png` and use CyberMetal.shader with point sampling. The editable source is `Player-Gloves.blend`.
 
 The former Gatling model is a Blender reconstruction of the Gatling gun from the player's reference photo. The original designer and underlying reference rights are unconfirmed. The 728-triangle model and 512 × 128 texture were created for this project. The editable source is `Gatling-PSX.blend`. The Unity meshes `Housing.obj` and `Barrels.obj` in `Assets/Resources/Nightgrid/Gatling` are grouped by motion, reoriented and scaled from that file. They share `GatlingPSX.png`. The high-detail version stays outside the game.
 
@@ -47,7 +47,7 @@ The practice yard and Weapon Lab previously used this shotgun. `Assets/Art/Tomit
 
 [12 sci-fi/cyberpunk guns asset-pack](https://ab8b.itch.io/cyberpunk-guns-asset-pack) © 2024 Abigail 8bits, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-Assets/Art/Abigail8bits contains the original gun and collectible FBX files, unchanged. Unity assigned unweighted vertices to bone 0 during import. The separate Cyberpunk Arsenal.blend working copy uses nearest texture sampling and a reframed viewport. The rigs and geometry are original. The earlier Rail and Rocket exports used rescaled coordinates, new grip origins and extracted textures. They are archived in `Assets/Art/Abigail8bits/PreviousLongGuns` and no longer appear in the loadout. The rocket impact effect was generated for Slipway.
+Assets/Art/Abigail8bits contains the original gun and collectible FBX files, unchanged. Unity assigned unweighted vertices to bone 0 during import. The separate Cyberpunk Arsenal.blend working copy uses nearest texture sampling and a reframed viewport. The rigs and geometry are original. The earlier Rail and Rocket exports used rescaled coordinates, new grip origins and extracted textures. They are archived in `Assets/Art/Abigail8bits/PreviousLongGuns` and no longer appear in the loadout. The rocket impact effect was generated for maidgame.
 
 The earlier shotgun with its separate fore-end, sliding rails and extracted texture is archived in `Assets/Art/Abigail8bits/PreviousShotgun` outside the runtime Resources folder.
 

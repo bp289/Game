@@ -1,6 +1,6 @@
 using UnityEngine;
 
-[CreateAssetMenu(menuName="Slipway/Weapons/Shotgun")]
+[CreateAssetMenu(menuName="maidgame/Weapons/Shotgun")]
 public sealed class ShotgunData : WeaponData
 {
     [SerializeField, Min(1)] int pelletCount=12;

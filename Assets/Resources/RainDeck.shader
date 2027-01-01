@@ -1,4 +1,4 @@
-Shader "Slipway/RainDeck"
+Shader "maidgame/RainDeck"
 {
     Properties { _MainTex ("Steel", 2D) = "white" {} }
     SubShader

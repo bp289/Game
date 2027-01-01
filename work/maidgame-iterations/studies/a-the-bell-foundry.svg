@@ -1,0 +1,205 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="sw-iron" width="1440" height="1056" viewBox="0 0 720 528" role="img">
+<title>The Bell Foundry</title>
+<style><![CDATA[
+#sw-iron{--foreground:light-dark(rgb(26 28 31), rgb(255 255 255));--background:light-dark(rgb(255 255 255), rgb(24 24 24));--viz-series-1:light-dark(rgb(51 156 255), rgb(131 195 255));--viz-series-2:light-dark(rgb(243 136 59), rgb(245 154 86));--viz-series-3:light-dark(rgb(93 201 119), rgb(116 213 139));--viz-series-4:light-dark(rgb(235 119 177), rgb(240 143 192));--viz-series-5:light-dark(rgb(155 121 236), rgb(170 145 239));--font-size-base:16px;--border:light-dark(rgb(26 28 31 / 8%), rgb(255 255 255 / 8.2%));font-family:-apple-system-body, ui-sans-serif, -apple-system, system-ui, "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol";}
+
+    #sw-iron {
+      --paper: var(--background);
+      --ink: var(--foreground);
+      --quiet: color-mix(in srgb, var(--ink) 70%, var(--paper));
+      --edge: color-mix(in srgb, var(--ink) 74%, var(--paper));
+      --seam: color-mix(in srgb, var(--ink) 33%, var(--paper));
+      --gridline: color-mix(in srgb, var(--ink) 8%, var(--paper));
+      --floor: color-mix(in srgb, var(--ink) 4%, var(--paper));
+      --steel: color-mix(in srgb, var(--ink) 19%, var(--paper));
+      --run: color-mix(in srgb, var(--viz-series-1) 84%, var(--ink));
+      --heat: color-mix(in srgb, var(--viz-series-2) 78%, var(--ink));
+      --high: color-mix(in srgb, var(--viz-series-1) 14%, var(--paper));
+      --side: color-mix(in srgb, var(--viz-series-5) 80%, var(--ink));
+      --loot: color-mix(in srgb, var(--viz-series-3) 72%, var(--ink));
+      
+      font-size:var(--font-size-base,14px);
+      color:var(--ink);
+    }
+    #sw-iron .sw-sheet {display:block;width:100%;height:auto;aspect-ratio:720/528;margin:10px 0}
+    #sw-iron .sw-caption {display:flex;align-items:baseline;justify-content:space-between;gap:4px 16px;flex-wrap:wrap;margin:14px 0 0}
+    #sw-iron .sw-mono {font:500 12px ui-monospace,Consolas,monospace;color:var(--quiet)}
+    #sw-iron .sw-wall {fill:var(--floor);stroke:var(--edge);stroke-width:5;stroke-linejoin:miter}
+    .sw-metal {fill:var(--steel);stroke:var(--edge);stroke-width:2}
+    .sw-rail {fill:none;stroke:var(--seam);stroke-width:1.5}
+    #sw-iron .sw-hair {fill:none;stroke:var(--seam);stroke-width:1}
+    #sw-iron .sw-door {fill:var(--edge)}
+    #sw-iron .sw-tall {fill:var(--high)}
+    #sw-iron .sw-hazard {fill:url(#swi-hatch);stroke:var(--seam);stroke-width:1.5}
+    #sw-iron .sw-route {fill:none;stroke:var(--run);stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round}
+    #sw-iron .sw-sheet text {font-family:inherit;font-size:var(--map-label,16px);fill:var(--ink);font-weight:550}
+    #sw-iron .sw-sheet text.sw-sub {font-family:ui-monospace,Consolas,monospace;font-weight:400;fill:var(--quiet);font-size:var(--map-sub,13px)}
+    #sw-iron .sw-sheet text.sw-hot {fill:var(--heat);font-weight:650}
+    #sw-iron .sw-key {display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap;font-size:13px}
+    #sw-iron .sw-key span {display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+    #sw-iron .sw-key svg {width:22px;height:16px}
+    #sw-iron .sw-tiny {display:none}
+    #sw-iron .sw-index {display:none}
+    #sw-iron .sw-compare {margin:18px 0 4px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 20px}
+    #sw-iron .sw-compare .sw-ct {padding-bottom:8px;border-bottom:1px solid var(--border)}
+    #sw-iron .sw-step {position:relative;padding:10px 3px 10px 28px;min-height:52px;display:flex;align-items:center;line-height:1.3}
+    #sw-iron .sw-step:before {content:"";position:absolute;left:9px;top:0;bottom:0;border-left:2px solid var(--run)}
+    #sw-iron .sw-step.sw-first:before {top:50%}
+    #sw-iron .sw-step.sw-last:before {bottom:50%}
+    #sw-iron .sw-step:after {content:"";position:absolute;left:4px;width:12px;height:12px;box-sizing:border-box;background:var(--paper);border:2px solid var(--run);border-radius:50%}
+    #sw-iron .sw-step.sw-fight:after {background:var(--heat);border:2px solid var(--heat);border-radius:0;transform:rotate(45deg)}
+    #sw-iron .sw-step.sw-last:after {border-radius:0;background:var(--run)}
+    #sw-iron .sw-compare .sw-step:nth-child(4n+3),#sw-iron .sw-compare .sw-step:nth-child(4n+4) {background:var(--floor)}
+    
+  
+#sw-iron .sw-sheet{width:720px;height:528px;margin:0}
+]]></style>
+<rect width="720" height="528" fill="var(--background)"/>
+<svg class="sw-sheet" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="swi-title swi-desc" viewBox="0 0 720 528" style="--map-label: 15px; --map-sub: 13px; --map-key: 22px;" x="0" y="0" width="720" height="528">
+      <title id="swi-title">Proposed overhead floor plan of maidgame's Bell Foundry</title>
+      <desc id="swi-desc">Start at the lower left. Run north to the revolver yard. A hidden entrance in its north wall leads to an optional stash. The main route goes east and wall jumps north to a shotgun six metres up. Turn east through the press room and south to the furnace balcony. Descend on either side, circle the furnace, then take the west exit lift.</desc>
+      <defs>
+        <pattern id="swi-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="var(--gridline)" stroke-width="1.6"/></pattern>
+        <pattern id="swi-hatch" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="var(--steel)"/><path d="M-2 2L2-2M0 8L8 0M6 10L10 6" stroke="var(--seam)" stroke-width="1.3"/></pattern>
+        <pattern id="swi-steps" width="40" height="6" patternUnits="userSpaceOnUse"><rect width="40" height="6" fill="var(--floor)"/><path d="M0 0H40" stroke="var(--seam)" stroke-width="2"/></pattern>
+        <g id="swi-post">
+          <rect x="-12" y="-12" width="24" height="24" class="sw-metal"/>
+          <rect x="-7" y="-7" width="14" height="14" class="sw-rail"/>
+          <path d="M-7-7L7 7M-7 7L7-7" class="sw-rail"/>
+        </g>
+        <g id="swi-enemy" fill="var(--heat)">
+          <path d="M-9 7L0-10L9 7Z"/><path d="M-3 3L0-3L3 3Z" fill="var(--paper)"/>
+        </g>
+        <g id="swi-arrow"><path d="M-7-7L1 0L-7 7" fill="none" stroke="var(--run)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+        <g id="swi-gate" fill="var(--edge)">
+          <path d="M-24-6H-15V6H-24ZM15-6H24V6H15Z"/>
+          <path d="M-15 0H15" stroke="var(--seam)" stroke-width="1.5" stroke-dasharray="3 3"/>
+        </g>
+        <g id="swi-wheel">
+          <circle r="11" fill="var(--steel)" stroke="var(--seam)" stroke-width="1.5"/>
+          <path d="M0-11V11M-11 0H11M-8-8L8 8M8-8L-8 8" class="sw-rail"/>
+          <circle r="4" fill="var(--floor)" stroke="var(--seam)"/>
+        </g>
+        <g id="swi-bolt"><path d="M-4-39V-48H4V-39Z" class="sw-metal"/></g>
+        <g id="swi-foundry">
+          <circle r="44" fill="var(--steel)" stroke="var(--edge)" stroke-width="2"/>
+          <use href="#swi-bolt"/><use href="#swi-bolt" transform="rotate(45)"/><use href="#swi-bolt" transform="rotate(90)"/><use href="#swi-bolt" transform="rotate(135)"/><use href="#swi-bolt" transform="rotate(180)"/><use href="#swi-bolt" transform="rotate(225)"/><use href="#swi-bolt" transform="rotate(270)"/><use href="#swi-bolt" transform="rotate(315)"/>
+          <circle r="36" fill="var(--floor)" stroke="var(--edge)" stroke-width="2"/>
+          <circle r="29" fill="var(--heat)" fill-opacity=".19" stroke="var(--heat)" stroke-width="2"/>
+          <path d="M-22-18V18M-14-25V25M-6-28V28M2-28V28M10-27V27M18-22V22M25-14V14" stroke="var(--heat)" stroke-width="2"/>
+        </g>
+      </defs>
+      <g id="swi-drawing" transform="scale(1)">
+        <rect width="720" height="528" fill="var(--paper)"/>
+        <rect width="720" height="528" fill="url(#swi-grid)"/>
+        <!-- A single continuous perimeter, including the east and west stair approaches. -->
+        <path class="sw-wall" d="M68 440V360H52L28 336V220L52 196H76V108H44V48L56 36H120L132 48V108H100V196H188L212 220V228H240V140H276V124H256V60L272 44H320L336 60V64H392V36H532L552 56V160L532 180H528V248H628L664 284V436L628 472H428L392 436V444H344V464H264V384H344V404H392V284L428 248H488V180H412L392 160V104H336V124H316V140H348V276H240V268H212V336L188 360H108V440H128V496L112 512H64L48 496V440Z"/>
+        <!-- Raised platform, gallery and loading bay. -->
+        <path class="sw-tall" d="M259 121V61L273 47H319L333 61V67H395V39H531L549 57V159L531 177H525V251H620V302H436V251H491V177H413L395 159V101H333V121H313V144H279V121Z"/>
+        <path class="sw-rail" d="M68 434V366M108 434V366M76 438V361M100 438V361M54 464H122M54 486H122M67 503H109M280 119V134M312 119V134M341 72H388M341 96H388M496 187V245M520 187V245M352 412H386M352 436H386"/>
+        <path d="M72 400H104M72 410H104M72 420H104M72 390H104M72 380H104" class="sw-hair"/>
+        <!-- Yard, armoured cover, tucked-away cache. -->
+        <path d="M37 236V224L56 205H69M108 205H184L201 222M37 310V332L56 351H66M114 351H184L203 332V276" class="sw-rail"/>
+        <path d="M32 268H52V294H32M140 199V218H164V199M209 288H192V314H209M128 357V340H152V357" class="sw-metal"/>
+        <use href="#swi-post" x="71" y="249"/><use href="#swi-post" x="144" y="244"/>
+        <use href="#swi-post" x="154" y="314"/>
+        <path d="M53 45H122V99H53Z" fill="none" stroke="var(--side)" stroke-dasharray="4 4"/>
+        <path d="M74 196H102M74 201H102" stroke="var(--side)" stroke-width="3" stroke-dasharray="4 3"/>
+        <rect x="73" y="60" width="30" height="22" rx="2" fill="var(--paper)" stroke="var(--side)" stroke-width="2.5"/>
+        <path d="M76 67H100M88 61V81" stroke="var(--side)" stroke-width="2"/>
+        <!-- The wall jump pit rises from the south landing to the north lip. -->
+        <path d="M284 162H308V229H284Z" class="sw-hazard"/>
+        <path d="M277 144H315V162H277Z" class="sw-tall"/>
+        <path d="M243 143H274L284 153V227H243ZM345 143H318L308 153V227H345Z" class="sw-metal"/>
+        <path d="M251 153H273V216H251ZM319 153H337V216H319Z" class="sw-rail"/>
+        <use href="#swi-wheel" x="262" y="169"/><use href="#swi-wheel" x="262" y="200"/>
+        <path d="M323 159V210M328 159V210M333 159V210" class="sw-rail"/>
+        <path d="M284 155V225M308 155V225" stroke="var(--edge)" stroke-width="3"/>
+        <path d="M316 241H338M316 248H338M316 255H338" class="sw-rail"/>
+        <!-- Shotgun and offset presses. -->
+        <path d="M264 74V64L276 52H316L327 63M326 106L316 116H275L265 106" class="sw-rail"/>
+        <path class="sw-metal" d="M435 39V77L444 86H460L469 77V39ZM468 177V148L477 139H494V177ZM549 92H521L512 101V119H549ZM395 120H414L424 130V156H395Z"/>
+        <use href="#swi-wheel" x="452" y="62"/><use href="#swi-wheel" x="532" y="106"/>
+        <path d="M483 151V170M477 151V170M489 151V170M402 129V150M409 129V150M416 133V150" class="sw-rail"/>
+        <!-- Final arena. Two working descents flank the upper balcony. -->
+        <path d="M432 251H488M528 251H622M430 258V301H424V351H464V301H598V351H638V301H626V258" class="sw-rail"/>
+        <path d="M424 301H464V351H424ZM598 301H638V351H598Z" fill="url(#swi-steps)" stroke="var(--seam)" stroke-width="1.6"/>
+        <path d="M465 295H596M470 290V301M491 290V301M512 290V301M533 290V301M554 290V301M575 290V301M594 290V301" class="sw-rail"/>
+        <path d="M402 293V391M654 293V426L619 461H447M403 434L431 462M414 280L435 259M630 263L647 280" class="sw-rail"/>
+        <use href="#swi-foundry" x="530" y="361"/>
+        <use href="#swi-post" x="419" y="378"/><use href="#swi-post" x="631" y="379"/>
+        <use href="#swi-post" x="600" y="432"/><use href="#swi-post" x="514" y="444"/>
+        <path d="M558 469V448H580V469M661 355H645V328H661M395 324H411V348H395" class="sw-metal"/>
+        <!-- Lift cage and doors. -->
+        <path d="M272 392H336V456H272ZM278 398H330V450H278Z" class="sw-rail"/>
+        <path d="M282 402L326 446M282 446L326 402" class="sw-rail"/>
+        <use href="#swi-gate" x="88" y="440"/><use href="#swi-gate" x="88" y="360"/>
+        <use href="#swi-gate" transform="translate(212 248) rotate(90)"/>
+        <use href="#swi-gate" x="296" y="124"/>
+        <use href="#swi-gate" transform="translate(336 84) rotate(90)"/>
+        <use href="#swi-gate" transform="translate(392 84) rotate(90)"/>
+        <use href="#swi-gate" x="508" y="180"/><use href="#swi-gate" x="508" y="248"/>
+        <use href="#swi-gate" transform="translate(392 424) rotate(90)"/>
+        <use href="#swi-gate" transform="translate(344 424) rotate(90)"/>
+        <!-- Threat markers. -->
+        <use href="#swi-enemy" x="64" y="308"/><use href="#swi-enemy" x="115" y="226"/><use href="#swi-enemy" x="181" y="278"/>
+        <use href="#swi-enemy" x="441" y="143"/><use href="#swi-enemy" x="483" y="64"/><use href="#swi-enemy" x="528" y="147"/>
+        <use href="#swi-enemy" x="563" y="273"/><use href="#swi-enemy" x="597" y="361"/><use href="#swi-enemy" x="474" y="437"/><use href="#swi-enemy" x="553" y="418"/><use href="#swi-enemy" x="636" y="409"/>
+        <!-- Branch and suggested run. -->
+        <path d="M112 292V255L88 231V85" fill="none" stroke="var(--side)" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="6 8"/>
+        <path d="M81 137L88 129L95 137" stroke="var(--side)" stroke-width="3.5" fill="none"/>
+        <path class="sw-route" d="M88 476V316L112 292H136L180 248H282L305 215L287 189L305 165L296 147V84H423L455 116H482L508 142V275H444V347L474 377V401L451 424H304"/>
+        <use href="#swi-arrow" transform="translate(88 394) rotate(-90)"/>
+        <use href="#swi-arrow" transform="translate(148 280) rotate(-45)"/>
+        <use href="#swi-arrow" transform="translate(228 248)"/>
+        <use href="#swi-arrow" transform="translate(280 248)"/>
+        <use href="#swi-arrow" transform="translate(296 110) rotate(-90)"/>
+        <use href="#swi-arrow" transform="translate(365 84)"/>
+        <use href="#swi-arrow" transform="translate(472 116)"/>
+        <use href="#swi-arrow" transform="translate(508 218) rotate(90)"/>
+        <use href="#swi-arrow" transform="translate(444 328) rotate(90)"/>
+        <use href="#swi-arrow" transform="translate(450 424) rotate(180)"/>
+        <use href="#swi-arrow" transform="translate(363 424) rotate(180)"/>
+        <circle cx="88" cy="476" r="12" fill="var(--paper)" stroke="var(--run)" stroke-width="3"/>
+        <path d="M88 468L95 482L88 479L81 482Z" fill="var(--run)"/>
+        <path d="M296 68L312 84L296 100L280 84Z" fill="var(--paper)" stroke="var(--loot)" stroke-width="3"/>
+        <path d="M287 86H293L297 82H305M295 86H304M293 86L295 90" fill="none" stroke="var(--loot)" stroke-width="3" stroke-linejoin="round"/>
+        <rect x="292" y="412" width="24" height="24" fill="var(--paper)" stroke="var(--run)" stroke-width="3"/>
+        <path d="M298 427L304 421L310 427M298 422L304 416L310 422" transform="translate(0 2)" stroke="var(--run)" stroke-width="2.5" fill="none"/>
+        <g class="sw-full">
+          <text x="143" y="480">Spawn</text>
+          <text x="125" y="411" class="sw-sub">Run-up</text>
+          <text x="110" y="181">Revolver yard</text>
+          <text x="145" y="69" style="fill:var(--side)">Secret</text>
+          <text x="145" y="88" class="sw-sub">Ammo</text>
+          <g text-anchor="middle">
+            <text x="296" y="301">Wall jumps</text>
+            <text x="296" y="321" class="sw-sub">0 → +6 m</text>
+            <text x="296" y="29">Shotgun</text>
+            <text x="304" y="489">Exit lift</text>
+            <text x="528" y="497">Furnace arena</text>
+            <text x="528" y="517" class="sw-sub">68 × 56 m</text>
+          </g>
+          <text x="569" y="89">Press room</text>
+          <text x="569" y="111" class="sw-sub">+6 m</text>
+          <text x="544" y="222" class="sw-sub">Balcony +6 m</text>
+          <path d="M579 229V258" class="sw-rail"/>
+          <text x="296" y="510" class="sw-sub" text-anchor="middle">0 m</text>
+          <path d="M597 44H677M597 38V49M637 38V49M677 38V49" stroke="var(--edge)" stroke-width="2"/>
+          <text x="597" y="30" class="sw-sub" text-anchor="middle">0</text>
+          <text x="637" y="30" class="sw-sub" text-anchor="middle">10</text>
+          <text x="677" y="30" class="sw-sub" text-anchor="middle">20 m</text>
+        </g>
+        <g text-anchor="middle">
+          <text class="sw-tiny" x="159" y="486">A</text>
+          <text class="sw-tiny" x="152" y="180">B</text>
+          <text class="sw-tiny" x="296" y="316">C</text>
+          <text class="sw-tiny" x="222" y="94">D</text>
+          <text class="sw-tiny" x="592" y="100">E</text>
+          <text class="sw-tiny" x="530" y="510">F</text>
+          <text class="sw-tiny" x="304" y="506">G</text>
+          <text class="sw-tiny" x="163" y="79" style="fill:var(--side)">S</text>
+        </g>
+      </g>
+    </svg>
+</svg>

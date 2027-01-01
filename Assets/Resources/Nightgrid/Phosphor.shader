@@ -1,4 +1,4 @@
-Shader "Slipway/Phosphor"
+Shader "maidgame/Phosphor"
 {
     Properties { _Accent ("Weapon trim",Color) = (0,1,1,1) }
     SubShader

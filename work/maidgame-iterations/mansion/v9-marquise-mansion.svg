@@ -1,0 +1,526 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1856" height="2232" viewBox="0 0 928 1116" class="hall" role="img" aria-labelledby="plan-title plan-description">
+  <title id="plan-title">maidgame · Marquise Mansion · V9 · Three connected segments</title>
+  <desc id="plan-description">1. Start in the cleaners’ quarters. Climb the spiral stairs and jump from the portrait gallery onto the linen bridge in the main hall. 2. Enter the library at +2 m. Turn left through the stacks and take two flights of stairs, or wall-jump up the book lift. Both paths reach the cellar key at +8 m. 3. Leave by the upper landing and drop through the chute into the main hall. Pass under the bridge, unlock the wash cellar and go through the broken wall to the sewer cistern, storm drain and catacombs.</desc>
+  <style>
+    .hall{font-family:"Segoe UI",Arial,sans-serif;fill:#182f3b;font-size:16px;font-weight:550}
+    .title{font-size:30px;font-weight:700;letter-spacing:-.5px}
+    .meta,.note,.jumpid,.starttag{font:13.5px Consolas,monospace;fill:#465b63}
+    .meta{font-size:15px;font-weight:600;letter-spacing:1px}
+    .stage{font-size:21px;font-weight:680}
+    .brief{font-size:15px;font-weight:450;fill:#3f555e}
+    .first{fill:#186cc3}.second{fill:#007a6f}.third{fill:#bd5418}
+    .number circle{stroke:#fffefa;stroke-width:2.3}
+    .number text{font-size:19px;font-weight:700;text-anchor:middle;fill:#fffefa}
+    .jumpid,.starttag{font-weight:700;font-size:16px}
+    .starttag,.jumpcue,.blue{fill:#1865af}.green{fill:#007266}.purple{fill:#813aa2}
+    .jumpid{fill:#b15219}.jumpid.blue{fill:#1865af}
+    .gridline,.hatch{stroke:#e4e9e6;stroke-width:.8;fill:none}
+    .hatch{stroke:#a7b4b7;stroke-width:1.5}.void{fill:url(#hall-void)}
+    .room,.wall,.toproom,.low{stroke:#506066;stroke-width:3;stroke-linejoin:round;fill:#f2f5f4}
+    .wall{fill:none;stroke-linecap:square}.base{fill:#f2f5f4}
+    .high,.topbase,.toproom{fill:#fef2e3}.low,.lowbase{fill:#eef4f8}.bridge{fill:#e0effa}
+    .secretroom{fill:#f5f5f0;stroke:#9eacae;stroke-width:1.8}
+    .flight,.stairs,.core,.deck,.trim,.stone,.wood,.carpet{fill:#fffefa;stroke:#596a70;stroke-width:1.5}
+    .core,.stone,.rubble{fill:#dce3e2}.wood{fill:#e2dfd5}
+    .pool{fill:#cde4f3;stroke:#91a6a9;stroke-width:1.3}
+    .carpet{fill:#faebeb;stroke:#a5acad;stroke-width:1}
+    .ln,.fine,.rail,.edge,.inkline,.inner,.jumpcue,.keypointer,.breached,.rubble{fill:none;stroke:#9fadaf;stroke-width:1.2}
+    .rail,.edge,.inner,.breached{stroke:#4f6065;stroke-width:2.1}.inkline,.rubble{stroke:#637276}
+    .breached{stroke-width:3.6}.rubble{fill:#dce3e2}.jumpcue{stroke:#186cc3}
+    .run,.orange,.air,.bounce,.under,.secret,.keyline,.hasp{fill:none;stroke:currentColor;stroke-width:4.4;stroke-linecap:round;stroke-linejoin:round}
+    .secret{stroke:#697c83;stroke-width:2.4;stroke-dasharray:2 6}
+    .under{stroke-width:3.3;stroke-dasharray:2 7}.air{stroke-dasharray:5 6;stroke-linecap:butt}
+    .ring,.kickspot,.lockbox{stroke:currentColor;stroke-width:3;fill:#fffefa}
+    .kick{stroke:currentColor;stroke-width:6;stroke-linecap:round}.kickspot{stroke-width:2.3}
+    .chute{fill:currentColor;stroke:#fffefa;stroke-width:2}.onexit{stroke:#fffefa;stroke-width:2.5;fill:none}
+    .keygate,.keyline,.hasp,.lockbox,.keypointer{stroke:#873fa9}.keyline{stroke-width:2.8}
+    .hole{fill:#873fa9}.keygate{stroke-width:4}.keypointer{stroke-width:1.6}
+    #segment-1-main{color:#186cc3}#segment-3-cellar{color:#ca5d19}
+    .footer{font-size:14px;font-weight:500;fill:#405761}
+  </style>
+  <defs>
+    <pattern id="hall-grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M0 30V0H30" class="gridline"/></pattern>
+    <pattern id="hall-void" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 8L8 0" class="hatch"/></pattern>
+    <g id="one" class="number"><circle r="16" class="first"/><text y="6.5">1</text></g>
+    <g id="two" class="number"><circle r="16" class="second"/><text y="6.5">2</text></g>
+    <g id="three" class="number"><circle r="16" class="third"/><text y="6.5">3</text></g>
+  </defs>
+  <rect width="928" height="1116" fill="#fffefa"/>
+  <text x="30" y="43" class="title">Marquise Mansion</text>
+  <text x="898" y="40" text-anchor="end" class="meta">MAIDGAME   /   LEVEL 01   /   V9</text>
+  <path d="M30 62H898M30 154H898" stroke="#c6d2d1" stroke-width="1.4"/>
+  <g id="route-guide">
+    <g transform="translate(47 90)">
+      <use href="#one"/>
+      <text x="26" y="7" class="stage first">Main route</text>
+      <text x="26" y="30" class="brief">Climb to the gallery. Jump onto</text>
+      <text x="26" y="49" class="brief">the bridge across the main hall.</text>
+    </g>
+    <g transform="translate(343 90)">
+      <use href="#two"/>
+      <text x="26" y="7" class="stage second">Library</text>
+      <text x="26" y="30" class="brief">Take the west stairs or wall-jump</text>
+      <text x="26" y="49" class="brief">up the lift shaft to the cellar key.</text>
+    </g>
+    <g transform="translate(639 90)">
+      <use href="#three"/>
+      <text x="26" y="7" class="stage third">Wash cellar</text>
+      <text x="26" y="30" class="brief">Drop into the hall and unlock the</text>
+      <text x="26" y="49" class="brief">cellar. Exit through the breach.</text>
+    </g>
+  </g>
+  <!-- Shared plan coordinates. The library opens directly onto both levels of the hall. -->
+  <g id="floor-plan" transform="translate(184 169)">
+    <rect x="-158" y="0" width="876" height="878" fill="url(#hall-grid)"/>
+    <g id="mansion">
+      <path d="M30 46H173V115L151 137H30Z" class="room"/>
+      <path d="M57 167H188L217 196V228H83L57 206Z" class="room"/>
+      <rect x="106" y="131" width="40" height="43" class="base"/>
+      <path d="M106 131v43 M146 131v43" class="wall"/>
+      <path d="M258 75L290 43H412L446 77V184L414 216H258Z" class="room"/>
+      <rect x="215" y="175" width="46" height="37" class="base"/>
+      <path d="M215 175h46 M215 212h46" class="wall"/>
+      <path d="M192 74H226V133H192Z" class="secretroom"/>
+      <path d="M226 91H258V115H226Z" class="secretroom"/>
+      <path d="M281 193V103H211" class="secret"/>
+      <g transform="translate(709 513) rotate(180)">
+      <path d="M114 264V288.05A94 94 0 1 0 190.17 441H211V399H209.45A94 94 0 0 0 150 293.98V264Z" class="room"/>
+      <rect x="116.2" y="262" width="31.6" height="35" class="high"/>
+      <path d="M114 298V333L126.58 352.52L137.09 320.18L150 309V298Z" class="high"/>
+      <path d="M182.53 429.61 L176.91 435.94 L170.69 441.63 L163.94 446.61 L156.74 450.83 L149.17 454.26 L141.32 456.86 L133.29 458.62 L125.15 459.53 L117 459.57 L108.93 458.77 L101.03 457.13 L93.38 454.69 L86.07 451.47 L79.17 447.53 L72.75 442.91 L66.88 437.67 L61.62 431.87 L57.02 425.58 L53.12 418.88 L49.96 411.85 L47.57 404.56 L45.97 397.1 L45.16 389.55 L45.14 382 L45.92 374.53 L47.46 367.22 L49.75 360.15 L52.75 353.39 L56.42 347.02 L60.72 341.11 L65.58 335.7 L70.96 330.86 L76.78 326.64 L82.98 323.07 L89.48 320.18 L96.21 318.01 L103.09 316.56 L110.05 315.84 L117 315.86 L123.87 316.6 L130.59 318.05 L137.09 320.18L126.58 352.52 L123.52 351.3 L120.32 350.41 L117 349.86 L113.6 349.65 L110.16 349.81 L106.71 350.34 L103.31 351.24 L99.98 352.51 L96.76 354.15 L93.71 356.13 L90.85 358.45 L88.22 361.09 L85.86 364.02 L83.81 367.22 L82.08 370.65 L80.72 374.29 L79.73 378.08 L79.14 382 L78.97 386 L79.22 390.03 L79.91 394.05 L81.02 398.02 L82.57 401.88 L84.52 405.6 L86.88 409.12 L89.63 412.4 L92.73 415.4 L96.17 418.08 L99.9 420.41 L103.89 422.35 L108.1 423.87 L112.49 424.95 L117 425.57 L121.59 425.71 L126.22 425.36 L130.82 424.53 L135.34 423.2 L139.74 421.38 L143.95 419.1 L147.94 416.36 L151.64 413.19 L155.02 409.63Z" class="flight"/>
+      <path d="M176.91 435.94L151.64 413.19" class="fine"/>
+      <path d="M163.94 446.61L143.95 419.1" class="fine"/>
+      <path d="M149.17 454.26L135.34 423.2" class="fine"/>
+      <path d="M133.29 458.62L126.22 425.36" class="fine"/>
+      <path d="M117 459.57L117 425.57" class="fine"/>
+      <path d="M101.03 457.13L108.1 423.87" class="fine"/>
+      <path d="M86.07 451.47L99.9 420.41" class="fine"/>
+      <path d="M72.75 442.91L92.73 415.4" class="fine"/>
+      <path d="M61.62 431.87L86.88 409.12" class="fine"/>
+      <path d="M53.12 418.88L82.57 401.88" class="fine"/>
+      <path d="M47.57 404.56L79.91 394.05" class="fine"/>
+      <path d="M45.16 389.55L78.97 386" class="fine"/>
+      <path d="M45.92 374.53L79.73 378.08" class="fine"/>
+      <path d="M49.75 360.15L82.08 370.65" class="fine"/>
+      <path d="M56.42 347.02L85.86 364.02" class="fine"/>
+      <path d="M65.58 335.7L90.85 358.45" class="fine"/>
+      <path d="M76.78 326.64L96.76 354.15" class="fine"/>
+      <path d="M89.48 320.18L103.31 351.24" class="fine"/>
+      <path d="M103.09 316.56L110.16 349.81" class="fine"/>
+      <path d="M117 315.86L117 349.86" class="fine"/>
+      <path d="M130.59 318.05L123.52 351.3" class="fine"/>
+      <circle cx="117" cy="382" r="23" class="core"/>
+      </g>
+      <rect x="443" y="72" width="62" height="42" class="base"/>
+      <path d="M443 72h62 M443 114h62" class="wall"/>
+      <g transform="translate(-88 98)">
+      <path d="M260 160H460V484H394V536H326V484H260Z" class="room"/>
+      <rect x="282" y="176" width="156" height="282" class="ln"/>
+      <rect x="341" y="213" width="38" height="265" class="carpet"/>
+      <rect x="346" y="218" width="28" height="255" class="ln"/>
+      <path d="M360 267l10 10 -10 10 -10-10Z" class="ln"/>
+      <path d="M360 324l10 10 -10 10 -10-10Z" class="ln"/>
+      <path d="M360 378l10 10 -10 10 -10-10Z" class="ln"/>
+      <path d="M360 450l10 10 -10 10 -10-10Z" class="ln"/>
+      <rect x="279" y="260" width="16" height="16" class="stone"/>
+      <circle cx="287" cy="268" r="5" class="inkline"/>
+      <rect x="427" y="260" width="16" height="16" class="stone"/>
+      <circle cx="435" cy="268" r="5" class="inkline"/>
+      <rect x="279" y="322" width="16" height="16" class="stone"/>
+      <circle cx="287" cy="330" r="5" class="inkline"/>
+      <rect x="427" y="322" width="16" height="16" class="stone"/>
+      <circle cx="435" cy="330" r="5" class="inkline"/>
+      <rect x="279" y="453" width="16" height="16" class="stone"/>
+      <circle cx="287" cy="461" r="5" class="inkline"/>
+      <rect x="427" y="453" width="16" height="16" class="stone"/>
+      <circle cx="435" cy="461" r="5" class="inkline"/>
+      <g transform="translate(262 267) rotate(90)"><path d="M-18-3V3H18V-3" class="trim"/><path d="M-15 0H15" class="inkline"/></g>
+      <g transform="translate(262 322) rotate(90)"><path d="M-18-3V3H18V-3" class="trim"/><path d="M-15 0H15" class="inkline"/></g>
+      <g transform="translate(262 378) rotate(90)"><path d="M-18-3V3H18V-3" class="trim"/><path d="M-15 0H15" class="inkline"/></g>
+      <g transform="translate(458 272) rotate(90)"><path d="M-18-3V3H18V-3" class="trim"/><path d="M-15 0H15" class="inkline"/></g>
+      <g transform="translate(458 466) rotate(90)"><path d="M-18-3V3H18V-3" class="trim"/><path d="M-15 0H15" class="inkline"/></g>
+      <g transform="translate(301 484) rotate(0)"><path d="M-18-3V3H18V-3" class="trim"/><path d="M-15 0H15" class="inkline"/></g>
+      <g transform="translate(418 484) rotate(0)"><path d="M-18-3V3H18V-3" class="trim"/><path d="M-15 0H15" class="inkline"/></g>
+      <path d="M335 535V502A33 33 0 0 1 368 535 M385 535V502A33 33 0 0 0 352 535" class="ln"/>
+      </g>
+    </g>
+    <g id="wash-cellar">
+      <path d="M514 417H654L688 451V559L665 582H514Z" class="low"/>
+      <rect x="368" y="445" width="149" height="42" class="lowbase"/>
+      <path d="M368 445h149 M368 487h149" class="wall"/>
+      <rect x="411" y="448" width="86" height="36" class="stairs"/>
+      <path d="M416.05882352941177 448v36" class="ln"/>
+      <path d="M421.11764705882354 448v36" class="ln"/>
+      <path d="M426.1764705882353 448v36" class="ln"/>
+      <path d="M431.2352941176471 448v36" class="ln"/>
+      <path d="M436.29411764705884 448v36" class="ln"/>
+      <path d="M441.3529411764706 448v36" class="ln"/>
+      <path d="M446.4117647058824 448v36" class="ln"/>
+      <path d="M451.47058823529414 448v36" class="ln"/>
+      <path d="M456.52941176470586 448v36" class="ln"/>
+      <path d="M461.5882352941176 448v36" class="ln"/>
+      <path d="M466.6470588235294 448v36" class="ln"/>
+      <path d="M471.70588235294116 448v36" class="ln"/>
+      <path d="M476.7647058823529 448v36" class="ln"/>
+      <path d="M481.8235294117647 448v36" class="ln"/>
+      <path d="M486.88235294117646 448v36" class="ln"/>
+      <path d="M491.94117647058823 448v36" class="ln"/>
+      <path d="M389 445V487" class="keygate"/>
+      <g id="wash-tubs">
+        <rect x="525" y="494" width="45" height="19" rx="2" class="deck"/>
+        <rect x="529" y="497" width="16" height="13" rx="2" class="pool"/>
+        <rect x="550" y="497" width="16" height="13" rx="2" class="pool"/>
+        <rect x="646" y="463" width="24" height="81" rx="2" class="deck"/>
+        <rect x="650" y="467" width="16" height="20" rx="2" class="pool"/>
+        <rect x="650" y="493" width="16" height="20" rx="2" class="pool"/>
+        <rect x="650" y="519" width="16" height="20" rx="2" class="pool"/>
+        <path d="M635 469V539M631 469V539M627 469V539" class="fine"/>
+      </g>
+    </g>
+    <g id="gallery-and-bridge">
+      <rect x="298" y="271" width="45" height="277" class="bridge"/>
+      <rect x="139" y="506" width="204" height="42" class="bridge"/>
+      <path d="M298 506V271H343V280M343 322V548H139M298 506H139" class="rail"/>
+      <path d="M304 512V277H337M337 328V542H143M304 512H143" class="ln"/>
+      <path d="M153 505v9M153 540v9" class="inkline"/>
+      <path d="M184 505v9M184 540v9" class="inkline"/>
+      <path d="M215 505v9M215 540v9" class="inkline"/>
+      <path d="M246 505v9M246 540v9" class="inkline"/>
+      <path d="M277 505v9M277 540v9" class="inkline"/>
+      <path d="M308 505v9M308 540v9" class="inkline"/>
+      <path d="M296 340h9M336 340h9" class="inkline"/>
+      <path d="M296 374h9M336 374h9" class="inkline"/>
+      <path d="M296 408h9M336 408h9" class="inkline"/>
+      <path d="M296 442h9M336 442h9" class="inkline"/>
+      <path d="M296 476h9M336 476h9" class="inkline"/>
+      <path d="M361 272H451L473 261H612L643 292V322L620 344H477L451 330H361Z" class="toproom"/>
+      <rect x="559" y="218" width="36" height="52" class="topbase"/>
+      <path d="M559 218v52 M595 218v52" class="wall"/>
+      <path d="M565 238V270H478L454 281H371 M589 238V270H608L634 297V319L616 335H480L454 321H371" class="ln"/>
+      <g transform="translate(489 342) rotate(0)"><path d="M-18-3V3H18V-3" class="trim"/><path d="M-15 0H15" class="inkline"/></g>
+      <g transform="translate(537 342) rotate(0)"><path d="M-18-3V3H18V-3" class="trim"/><path d="M-15 0H15" class="inkline"/></g>
+      <g transform="translate(586 342) rotate(0)"><path d="M-18-3V3H18V-3" class="trim"/><path d="M-15 0H15" class="inkline"/></g>
+      <g transform="translate(487 263) rotate(0)"><path d="M-18-3V3H18V-3" class="trim"/><path d="M-15 0H15" class="inkline"/></g>
+      <g transform="translate(531 263) rotate(0)"><path d="M-18-3V3H18V-3" class="trim"/><path d="M-15 0H15" class="inkline"/></g>
+      <rect x="489" y="315" width="16" height="13" class="stone"/>
+      <circle cx="497" cy="321" r="4" class="inkline"/>
+      <rect x="523" y="315" width="16" height="13" class="stone"/>
+      <circle cx="531" cy="321" r="4" class="inkline"/>
+      <rect x="560" y="315" width="16" height="13" class="stone"/>
+      <circle cx="568" cy="321" r="4" class="inkline"/>
+      <g transform="translate(609 283) rotate(0)"><circle r="9" class="wood"/><path d="M0-7V7M-7 0H7M-5-5L5 5M-5 5L5-5" class="ln"/><circle r="3" class="trim"/></g>
+      <g transform="translate(611 319) rotate(0)"><circle r="9" class="wood"/><path d="M0-7V7M-7 0H7M-5-5L5 5M-5 5L5-5" class="ln"/><circle r="3" class="trim"/></g>
+      <rect x="381" y="285" width="163" height="32" class="carpet"/>
+      <path d="M384 289H540V313H384" class="ln"/>
+      <rect x="354" y="276" width="9" height="49" class="topbase"/>
+      <path d="M360 273V282L368 278M360 328V320L352 325M369 274V282M369 320V329" class="inner"/>
+      <path d="M381 271v8" class="inkline"/>
+      <path d="M402 271v8" class="inkline"/>
+      <path d="M423 271v8" class="inkline"/>
+      <path d="M444 271v8" class="inkline"/>
+      <path d="M381 322v8" class="inkline"/>
+      <path d="M402 322v8" class="inkline"/>
+      <path d="M423 322v8" class="inkline"/>
+      <path d="M444 322v8" class="inkline"/>
+      <path d="M172 258H281V338H172Z" class="toproom"/>
+      <rect x="168" y="274" width="8" height="44" class="topbase"/>
+      <path d="M166 274H178 M166 318H178" class="rail"/>
+      <rect x="181" y="265" width="20" height="12" class="wood"/>
+      <path d="M174 332H241M180 337V327M205 337V327M230 337V327M274 337V327" class="inkline"/>
+    </g>
+    <g id="sewers-and-catacombs">
+      <path d="M578 586H634V666H578Z" class="low"/>
+      <rect x="580" y="574" width="52" height="20" class="lowbase"/>
+      <path d="M569 582H579L585 574L593 581L586 586L590 591M639 582H632L626 588L619 582L625 575L617 570" class="breached"/>
+      <g transform="translate(570 568) rotate(29)"><rect x="-4" y="-2" width="8" height="5" class="rubble"/></g>
+      <g transform="translate(591 561) rotate(-24)"><rect x="-4" y="-2" width="8" height="5" class="rubble"/></g>
+      <g transform="translate(624 552) rotate(32)"><rect x="-4" y="-2" width="8" height="5" class="rubble"/></g>
+      <g transform="translate(640 594) rotate(11)"><rect x="-4" y="-2" width="8" height="5" class="rubble"/></g>
+      <g transform="translate(576 598) rotate(18)"><rect x="-4" y="-2" width="8" height="5" class="rubble"/></g>
+      <g transform="translate(631 566) rotate(-27)"><rect x="-4" y="-2" width="8" height="5" class="rubble"/></g>
+      <rect x="581" y="608" width="50" height="44" class="stairs"/>
+      <path d="M581 612.8888888888889h50" class="ln"/>
+      <path d="M581 617.7777777777778h50" class="ln"/>
+      <path d="M581 622.6666666666666h50" class="ln"/>
+      <path d="M581 627.5555555555555h50" class="ln"/>
+      <path d="M581 632.4444444444445h50" class="ln"/>
+      <path d="M581 637.3333333333334h50" class="ln"/>
+      <path d="M581 642.2222222222222h50" class="ln"/>
+      <path d="M581 647.1111111111111h50" class="ln"/>
+      <g transform="translate(0 104)">
+      <path d="M410 615L468 557H647L689 599V686L649 726H458L410 678Z" class="low"/>
+      <rect x="580" y="551" width="52" height="8" class="lowbase"/>
+      <path d="M578 545V557M634 545V557" class="wall"/>
+      <path d="M429 626L478 577H639L670 608V677L641 706H467L429 669Z" class="pool"/>
+      <path d="M585 560V600L547 638H412V678H565L625 618V560" class="deck"/>
+      <path d="M591 572V602L550 644H418 M619 572V616L562 672H418" class="fine"/>
+      <path d="M182 612H249L273 636H363L387 612H411V703H386L361 678H272L247 703H182Z" class="low"/>
+      <rect x="388" y="640" width="30" height="36" class="lowbase"/>
+      <path d="M388 638H420M388 678H420" class="rail"/>
+      <rect x="271" y="638" width="92" height="38" class="void"/>
+      <path d="M271 638V677M363 638V677" class="edge"/>
+      <path d="M33 609L63 579H150L183 612V700L151 732H65L33 700Z" class="low"/>
+      <rect x="173" y="637" width="25" height="42" class="lowbase"/>
+      <path d="M172 637H199M172 679H199" class="rail"/>
+      <rect x="88" y="718" width="42" height="29" class="lowbase"/>
+      <path d="M88 731V750M130 731V750" class="wall"/>
+      </g>
+    </g>
+    <g id="segment-1-main">
+      <path d="M64 93H126V182L152 208H188L203 193H372L406 159V93H540" class="run"/>
+      <g transform="translate(100 93) rotate(0)"><path d="M-6-6L1 0L-6 6" class="run"/></g>
+      <g transform="translate(126 157) rotate(90)"><path d="M-6-6L1 0L-6 6" class="run"/></g>
+      <g transform="translate(245 193) rotate(0)"><path d="M-6-6L1 0L-6 6" class="run"/></g>
+      <g transform="translate(344 193) rotate(0)"><path d="M-6-6L1 0L-6 6" class="run"/></g>
+      <g transform="translate(406 125) rotate(-90)"><path d="M-6-6L1 0L-6 6" class="run"/></g>
+      <g transform="translate(484 93) rotate(0)"><path d="M-6-6L1 0L-6 6" class="run"/></g>
+      <g transform="translate(709 513) rotate(180)">
+      <path d="M168.78 419.62 L164.28 424.57 L159.31 429 L153.95 432.85 L148.24 436.11 L142.26 438.73 L136.07 440.69 L129.75 441.99 L123.37 442.62 L117 442.57 L110.71 441.86 L104.56 440.5 L98.64 438.52 L92.98 435.94 L87.67 432.81 L82.74 429.15 L78.25 425.03 L74.25 420.49 L70.77 415.59 L67.84 410.38 L65.49 404.93 L63.74 399.3 L62.6 393.56 L62.06 387.77 L62.14 382 L62.82 376.31 L64.09 370.75 L65.91 365.4 L68.28 360.31 L71.14 355.52 L74.47 351.1 L78.21 347.08 L82.33 343.5 L86.77 340.39 L91.48 337.79 L96.39 335.71 L101.46 334.18 L106.62 333.19 L111.82 332.75 L117 332.86 L122.1 333.51 L127.06 334.68 L131.83 336.35L132 263" class="run"/>
+      <g transform="translate(117 442.57) rotate(184)"><path d="M-6-6L1 0L-6 6" class="run"/></g>
+      <g transform="translate(62.06 387.77) rotate(271)"><path d="M-6-6L1 0L-6 6" class="run"/></g>
+      <g transform="translate(96.39 335.71) rotate(345)"><path d="M-6-6L1 0L-6 6" class="run"/></g>
+      </g>
+      <path d="M577 250V301H363" class="run"/>
+      <g transform="translate(577 286) rotate(90)"><path d="M-6-6L1 0L-6 6" class="run"/></g>
+      <g transform="translate(503 301) rotate(180)"><path d="M-6-6L1 0L-6 6" class="run"/></g>
+      <g transform="translate(396 301) rotate(180)"><path d="M-6-6L1 0L-6 6" class="run"/></g>
+      <path d="M362 301H320" class="air"/>
+      <g transform="translate(337 301) rotate(180)"><path d="M-6-6L1 0L-6 6" class="run"/></g>
+      <path d="M320 301V527H132" class="run"/>
+      <g transform="translate(320 359) rotate(90)"><path d="M-6-6L1 0L-6 6" class="run"/></g>
+      <g transform="translate(320 440) rotate(90)"><path d="M-6-6L1 0L-6 6" class="run"/></g>
+      <g transform="translate(320 506) rotate(90)"><path d="M-6-6L1 0L-6 6" class="run"/></g>
+      <g transform="translate(250 527) rotate(180)"><path d="M-6-6L1 0L-6 6" class="run"/></g>
+      <g transform="translate(178 527) rotate(180)"><path d="M-6-6L1 0L-6 6" class="run"/></g>
+      <circle cx="320" cy="301" r="6.7" class="ring"/>
+      <use href="#one" x="64" y="93"/>
+    </g>
+    <g id="segment-2-library">
+      <defs>
+        <pattern id="shaft" width="5" height="5" patternUnits="userSpaceOnUse">
+          <path d="M0 5L5 0" fill="none" stroke="#98a7ab" stroke-width=".65"/>
+        </pattern>
+        <g id="bookcase" stroke="#697a7c" stroke-width=".85" fill="#fffefa">
+          <rect x="-14" y="-3" width="28" height="6" rx=".8" fill="#e0ded3"/>
+          <path d="M-13 0H13M-8-3V3M0-3V3M8-3V3" stroke-width=".65"/>
+        </g>
+        <g id="desk" stroke="#85918e" stroke-width=".8">
+          <rect x="-8" y="-38" width="16" height="5.5" rx="1" fill="#e8d9be"/>
+          <path d="M-2-37H2V-34H-2ZM0-37V-34" fill="#fffefa" stroke-width=".55"/>
+          <circle cx="-4.5" cy="-29.4" r="1.7" fill="#fdfbf4"/>
+          <circle cx="4.5" cy="-29.4" r="1.7" fill="#fdfbf4"/>
+        </g>
+        <g id="flight">
+          <rect x="-15" y="-24" width="30" height="48" fill="#fcfcf6" stroke="#586e71" stroke-width="1.2"/>
+          <path d="M-15-21H15M-15-18H15M-15-15H15M-15-12H15M-15-9H15M-15-6H15M-15-3H15M-15 0H15M-15 3H15M-15 6H15M-15 9H15M-15 12H15M-15 15H15M-15 18H15M-15 21H15" fill="none" stroke="#909f9f" stroke-width=".7"/>
+          <path d="M-15-24V24M15-24V24" fill="none" stroke="#546467" stroke-width="1.8"/>
+        </g>
+        <path id="arrow9" d="M-4-4L.5 0L-4 4" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+        <g id="kick9" stroke="#038578">
+          <path d="M0-7V7" stroke-width="4.8" stroke-linecap="round"/>
+          <circle r="3.3" fill="#fffefa" stroke-width="2"/>
+        </g>
+        <path id="outline9" d="M139 506H108V478L93 463V373L108 358V318H172V274H110V265L85 240H50L23 267V279L-1 303H-38L-105 370V405L-99 411V523L-45 577H83L108 552V548H139Z"/>
+        <clipPath id="interior9"><use href="#outline9"/></clipPath>
+      </defs>
+      <!-- Stone perimeter, open thresholds and the three floor levels. -->
+      <g clip-path="url(#interior9)">
+        <use href="#outline9" fill="#e1f2ef"/>
+        <path d="M-110 409V296H0V349L-59 408Z" fill="#f2eddc"/>
+        <path d="M-52 316L-18 350H43L52 373H111V340H176V235H-52Z" fill="#fef2e3"/>
+        <path d="M52 373H84V449H52Z" fill="#faf9f3"/>
+      </g>
+      <g stroke="#4d5e63" fill="none" stroke-linejoin="round" stroke-width="2.35">
+        <path d="M139 506H108V478L93 463V373L108 358V318H172M172 274H110V265L85 240H50L23 267V279L-1 303H-38L-105 370V405L-99 411V523L-45 577H83L108 552V548H139"/>
+        <path d="M-62 457V406L-7 351H40L51 373M93 463H84V449" stroke-width="1.6"/>
+      </g>
+      <g stroke="#92a3a2" stroke-width=".85" fill="none">
+        <path d="M-94 463V521L-43 572H81L103 550M-100 404V372L-36 308H1L28 281V269L52 245H83L105 267V279H140M103 323V356L88 371M88 452V463L103 480V511H139M108 543H139"/>
+        <path d="M-59 456V408L-5 354H38L48 374M113 506V513M113 541V548M113 274V281M113 311V318"/>
+      </g>
+      <!-- The open side of the reading room faces the stacks on the lower floor. -->
+      <g id="reading-room" transform="translate(-6 408)">
+        <circle r="51" fill="#f4f9f5" stroke="#8ca5a3" stroke-width="1.1"/>
+        <circle r="40.5" fill="#fffdf5" stroke="#afbdba" stroke-width=".7"/>
+        <circle r="24.5" fill="#f5ede0" stroke="#c9bba0" stroke-width=".8"/>
+        <circle r="22" fill="none" stroke="#d9cdb7" stroke-width=".55"/>
+        <g fill="none" stroke="#728784">
+          <path d="M-22 40.4A46 46 0 1 1 22 40.4" stroke-width="4.8" stroke-dasharray="19.8 3"/>
+          <path d="M-22 40.4A46 46 0 1 1 22 40.4" stroke="#f0ead7" stroke-width="3.2" stroke-dasharray="19.8 3"/>
+          <path d="M-14 51V43M14 51V43" stroke-width="1.3"/>
+        </g>
+        <use href="#desk"/><use href="#desk" transform="rotate(36)"/><use href="#desk" transform="rotate(72)"/>
+        <use href="#desk" transform="rotate(108)"/><use href="#desk" transform="rotate(144)"/>
+        <use href="#desk" transform="rotate(216)"/><use href="#desk" transform="rotate(252)"/>
+        <use href="#desk" transform="rotate(288)"/><use href="#desk" transform="rotate(324)"/>
+      </g>
+      <!-- Low bookcases leave a sight line from the fork to the reading room. -->
+      <g id="stacks">
+        <use href="#bookcase" transform="translate(-52 480) rotate(90)"/>
+        <use href="#bookcase" transform="translate(-36 480) rotate(90)"/>
+        <use href="#bookcase" transform="translate(-20 480) rotate(90)"/>
+        <use href="#bookcase" transform="translate(10 480) rotate(90)"/>
+        <use href="#bookcase" transform="translate(26 480) rotate(90)"/>
+        <use href="#bookcase" transform="translate(42 480) rotate(90)"/>
+        <use href="#bookcase" transform="translate(-34 526)"/>
+        <use href="#bookcase" transform="translate(-1 526)"/>
+        <use href="#bookcase" transform="translate(43 561)"/>
+        <use href="#bookcase" transform="translate(76 561)"/>
+        <use href="#bookcase" transform="translate(97 493) rotate(90)"/>
+        <use href="#bookcase" transform="translate(-20 565)"/>
+        <use href="#bookcase" transform="translate(13 565)"/>
+        <use href="#bookcase" transform="translate(98 344) rotate(90)"/>
+        <use href="#bookcase" transform="translate(12 304) rotate(-45)"/>
+        <use href="#bookcase" transform="translate(37 268) rotate(-45)"/>
+        <use href="#bookcase" transform="translate(96 265) rotate(45)"/>
+      </g>
+      <g id="west-stair">
+        <use href="#flight" transform="translate(-80 434)"/>
+        <use href="#flight" transform="translate(-48 353) rotate(45)"/>
+        <path d="M-103 379H-97V399H-103M-96 368L-82 354" stroke="#738687" stroke-width="1" fill="#fffefa"/>
+      </g>
+      <g id="book-lift">
+        <rect x="52" y="373" width="32" height="76" fill="url(#shaft)" stroke="#728486" stroke-width="1.1"/>
+        <path d="M52 373V449M84 373V449" fill="none" stroke="#465961" stroke-width="2.8"/>
+      </g>
+      <g id="key-room">
+        <path d="M40 284L57 267H79L96 284V306L79 323H57L40 306Z" fill="#f4e6eb" stroke="#c29bbd" stroke-width=".85"/>
+        <circle cx="68" cy="295" r="24" fill="none" stroke="#c29bbd" stroke-width=".85"/>
+        <path d="M54 241V245H81V241M60 241V245M75 241V245" stroke="#546567" stroke-width=".9" fill="#fffefa"/>
+        <path d="M29 284H39V295M95 322H105" stroke="#697b7d" stroke-width="2" fill="none"/>
+      </g>
+      <!-- The two routes share only the approach, the key and the exit. -->
+      <g id="library-routes" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-width="4.2">
+        <g stroke="#038578">
+          <path id="approach" d="M132 527H68"/>
+          <path id="stairs-route" d="M68 527H32L12 547H-42L-80 509V385L-31 336"/>
+          <path d="M68 527V449"/>
+          <use href="#arrow9" transform="translate(95 527) rotate(180)"/>
+          <use href="#arrow9" transform="translate(-17 547) rotate(180)"/>
+          <use href="#arrow9" transform="translate(-80 478) rotate(-90)"/>
+          <use href="#arrow9" transform="translate(-80 430) rotate(-90)"/>
+          <use href="#arrow9" transform="translate(-46 351) rotate(-45)"/>
+          <use href="#arrow9" transform="translate(68 480) rotate(-90)"/>
+          <circle cx="68" cy="527" r="6.6" fill="#fffefa"/>
+        </g>
+        <g stroke="#038578">
+          <path id="balcony-route" d="M-31 336L-22 327H36L68 295"/>
+          <path id="wall-route" d="M68 449L52 434L84 411L52 388L68 373V295"/>
+          <path id="return" d="M68 295H134"/>
+          <use href="#arrow9" transform="translate(10 327)"/>
+          <use href="#arrow9" transform="translate(68 340) rotate(-90)"/>
+          <use href="#arrow9" transform="translate(107 295)"/>
+          <use href="#kick9" transform="translate(52 434)"/>
+          <use href="#kick9" transform="translate(84 411)"/>
+          <use href="#kick9" transform="translate(52 388)"/>
+          <circle cx="68" cy="449" r="5.4" fill="#fffefa"/>
+          <circle cx="68" cy="373" r="5.4" fill="#fffefa"/>
+        </g>
+      </g>
+      <g id="cellar-key" transform="translate(68 295)" stroke="#873fa9" stroke-width="2.6" fill="#fffefa">
+        <circle r="14.5"/>
+        <circle cx="-4.6" r="4.1"/>
+        <path d="M-.5 0H9M5 0V4M9 0V3" stroke-linecap="round"/>
+      </g>
+    </g>
+    <g id="segment-3-cellar">
+      <path d="M134 295H259V327" class="orange"/>
+      <g transform="translate(171 295) rotate(0)"><path d="M-6-6L1 0L-6 6" class="orange"/></g>
+      <g transform="translate(225 295) rotate(0)"><path d="M-6-6L1 0L-6 6" class="orange"/></g>
+      <rect x="246" y="320" width="26" height="26" rx="3" class="chute"/>
+      <path d="M252 325l7 6 7-6m-14 8l7 6 7-6" class="onexit"/>
+      <path d="M259 348L272 393" class="air"/>
+      <g transform="translate(268 381) rotate(74)"><path d="M-6-6L1 0L-6 6" class="orange"/></g>
+      <circle cx="272" cy="399" r="6.7" class="ring"/>
+      <path d="M272 405V466H297M344 466H552L606 520V712L556 762H363" class="run"/>
+      <g transform="translate(272 445) rotate(90)"><path d="M-6-6L1 0L-6 6" class="run"/></g>
+      <g transform="translate(370 466) rotate(0)"><path d="M-6-6L1 0L-6 6" class="run"/></g>
+      <g transform="translate(480 466) rotate(0)"><path d="M-6-6L1 0L-6 6" class="run"/></g>
+      <g transform="translate(574 488) rotate(45)"><path d="M-6-6L1 0L-6 6" class="run"/></g>
+      <g transform="translate(606 559) rotate(90)"><path d="M-6-6L1 0L-6 6" class="run"/></g>
+      <g transform="translate(606 641) rotate(90)"><path d="M-6-6L1 0L-6 6" class="run"/></g>
+      <g transform="translate(580 738) rotate(135)"><path d="M-6-6L1 0L-6 6" class="run"/></g>
+      <g transform="translate(476 762) rotate(180)"><path d="M-6-6L1 0L-6 6" class="run"/></g>
+      <path d="M298 466H343" class="under"/>
+      <g transform="translate(389 466) rotate(0)"><rect x="-12" y="-10" width="24" height="23" rx="4" class="lockbox"/><path d="M-7-10V-13A7 7 0 0 1 7-13V-10" class="hasp"/><circle r="3" class="hole"/><path d="M0 1V7" class="keyline"/></g>
+      <g transform="translate(0 104)">
+      <path d="M363 658L344 637L317 677L288 637L271 658" class="bounce"/>
+      <g transform="translate(344 637) rotate(0)"><path d="M-10 0H10" class="kick"/><circle r="4" class="kickspot"/></g>
+      <g transform="translate(317 677) rotate(0)"><path d="M-10 0H10" class="kick"/><circle r="4" class="kickspot"/></g>
+      <g transform="translate(288 637) rotate(0)"><path d="M-10 0H10" class="kick"/><circle r="4" class="kickspot"/></g>
+      <path d="M271 658H109V737" class="run"/>
+      <g transform="translate(214 658) rotate(180)"><path d="M-6-6L1 0L-6 6" class="run"/></g>
+      <g transform="translate(109 710) rotate(90)"><path d="M-6-6L1 0L-6 6" class="run"/></g>
+      <circle cx="363" cy="658" r="6.7" class="ring"/>
+      <circle cx="271" cy="658" r="6.7" class="ring"/>
+      <path d="M100 731L109 740L118 731M100 743L109 752L118 743" class="run"/>
+      </g>
+    </g>
+    <use href="#two" x="132" y="527"/>
+    <use href="#three" x="134" y="295"/>
+    <g id="library-labels">
+      <text x="0" y="606" class="stage green" text-anchor="middle">Library</text>
+      <text x="0" y="625" class="note" text-anchor="middle">+2 m</text>
+      <text x="-6" y="406" text-anchor="middle" font-size="11.5">Reading</text>
+      <text x="-6" y="419" text-anchor="middle" font-size="11.5">room</text>
+      <text x="-5" y="512" text-anchor="middle" font-size="15">Stacks</text>
+      <text x="-145" y="287" class="green">West stairs</text>
+      <text x="-145" y="305" class="note">2 × 3 m</text>
+      <path d="M-79 301L-56 324M-112 389H-89" class="ln"/>
+      <text x="-117" y="394" class="note" text-anchor="end">+5 m</text>
+      <text x="-53" y="252" class="purple">Cellar key</text>
+      <path d="M-52 260H16L52 289" class="keypointer"/>
+      <text x="6" y="345" class="note" text-anchor="middle">+8 m</text>
+      <text x="132" y="391" class="green" font-weight="700" text-anchor="middle">W1</text>
+      <text x="132" y="410" text-anchor="middle" font-size="14.5">Book lift</text>
+      <text x="132" y="428" class="note" text-anchor="middle">+6 m</text>
+    </g>
+    <g id="mansion-labels">
+      <text x="104" y="28" text-anchor="middle" class="lab">Cleaners’ quarters</text>
+      <text x="64" y="124" text-anchor="middle" class="starttag">START</text>
+      <text x="93" y="191" text-anchor="middle" class="lab">Prep</text>
+      <text x="93" y="210" text-anchor="middle" class="lab">kitchen</text>
+      <text x="354" y="27" text-anchor="middle" class="lab">Dining hall</text>
+      <text x="209" y="59" text-anchor="middle" class="note">Secret</text>
+      <text x="589" y="24" text-anchor="middle" class="lab">Spiral stair room</text>
+      <text x="565" y="370" text-anchor="middle" class="lab">Portrait gallery</text>
+      <text x="565" y="390" text-anchor="middle" class="note">Main hall balcony</text>
+      <text x="489" y="244" text-anchor="middle" class="note">+8 m</text>
+      <text x="427" y="353" text-anchor="middle" class="jumpid blue">JUMP</text>
+      <text x="427" y="372" text-anchor="middle" class="note">6 m down</text>
+      <path d="M349 313L374 348H396" class="jumpcue"/>
+      <text x="384" y="516" text-anchor="start" class="note">Linen bridge</text>
+      <text x="384" y="533" text-anchor="start" class="note">+2 m</text>
+      <path d="M344 512H373" class="ln"/>
+      <text x="236" y="249" text-anchor="middle" class="lab">Upper landing</text>
+      <text x="211" y="322" text-anchor="middle" class="note">Chute</text>
+      <rect x="186" y="383" width="17" height="20" class="base"/>
+      <text x="216" y="399" text-anchor="middle" class="lab">Main hall</text>
+      <text x="216" y="417" text-anchor="middle" class="note">0 m</text>
+      <text x="272" y="657" text-anchor="middle" class="note">Front doors · sealed</text>
+      <path d="M390 440V422H409" class="keypointer"/>
+      <text x="417" y="426" text-anchor="start" class="lab">Cellar door</text>
+      <text x="606" y="443" text-anchor="middle" class="lab">Wash cellar</text>
+      <text x="549" y="538" text-anchor="middle" class="note">−4 m</text>
+      <path d="M580 585L548 604H523" class="ln"/>
+      <text x="480" y="610" text-anchor="middle" class="lab">Broken wall</text>
+      <text x="524" y="643" text-anchor="middle" class="note">Sewer steps</text>
+      <g transform="translate(0 104)">
+      <text x="523" y="753" text-anchor="middle" class="lab">Sewer cistern</text>
+      <text x="612" y="753" text-anchor="middle" class="note">−7 m</text>
+      <text x="313" y="737" text-anchor="middle" class="lab">Storm drain</text>
+      <text x="317" y="615" text-anchor="middle" class="jumpid">W2</text>
+      <text x="107" y="565" text-anchor="middle" class="lab">Catacombs</text>
+      </g>
+    </g>
+  </g>
+  <path d="M30 1059H898" stroke="#c6d2d1" stroke-width="1.4"/>
+  <g transform="translate(30 1088)" class="footer">
+    <path d="M0 0H32" stroke="#186cc3" stroke-width="4" stroke-dasharray="6 5"/><text x="42" y="5">Jump or drop</text>
+    <path d="M176 6L185-6L194 6L203-6" stroke="#038578" stroke-width="3.3" fill="none"/><text x="214" y="5">Wall jump</text>
+    <path d="M337 0H367" stroke="#ca5d19" stroke-width="3.3" stroke-dasharray="2 7" stroke-linecap="round"/><text x="379" y="5">Under bridge</text>
+    <path d="M527 0H552" stroke="#873fa9" stroke-width="4"/><text x="562" y="5">Key and lock</text>
+    <path d="M741-6V2H801V-6M771 2V-4" stroke="#54676f" stroke-width="1.5" fill="none"/><text x="814" y="5">10 m</text>
+
+  </g>
+</svg>

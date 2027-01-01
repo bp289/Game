@@ -1,4 +1,4 @@
-Shader "Slipway/City"
+Shader "maidgame/City"
 {
     SubShader
     {

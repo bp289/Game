@@ -5,7 +5,7 @@ using UnityEngine;
 
 public static class InspectShotgun
 {
-    [MenuItem("Slipway/Check shotgun clips")]
+    [MenuItem("maidgame/Check shotgun clips")]
     public static void Run()
     {
         var prefab=Resources.Load<GameObject>(ShotgunView.ModelName);

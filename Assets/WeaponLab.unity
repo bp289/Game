@@ -439,7 +439,7 @@ Transform:
   m_GameObject: {fileID: 81181352}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 9, y: 1.5, z: -12}
+  m_LocalPosition: {x: 10.68, y: 1.5, z: -12}
   m_LocalScale: {x: 5, y: 3, z: 2}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1280,19 +1280,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &568137327
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 568137325}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f2642d0481fc80e49aeccf4dda394d63, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::PracticeRange
-  player: {fileID: 1273723671}
 --- !u!4 &568137326
 Transform:
   m_ObjectHideFlags: 0
@@ -1342,6 +1329,19 @@ Transform:
   - {fileID: 830401164}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &568137327
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 568137325}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f2642d0481fc80e49aeccf4dda394d63, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PracticeRange
+  player: {fileID: 1273723671}
 --- !u!1 &617741742
 GameObject:
   m_ObjectHideFlags: 0
@@ -2816,30 +2816,24 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5822906e9e5ded34785ca5f6df3a7859, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Runner
   speed: 18
   jumpSpeed: 13
   gravity: 35
   dashSpeed: 42
   sensitivity: 2
-  groundAcceleration: 162
+  capacity: 3
+  secondsPerPoint: 1.25
   counterAcceleration: 150
-  airAcceleration: 24
-  airWishSpeed: 18
+  wallPush: 14
+  fieldOfView: 105
   viewmodelX: 0.275
---- !u!114 &1273723674
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1273723670}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fc46277c2d51a5e270ca1f0afc7e039d, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
+  airAcceleration: 24
+  groundAcceleration: 162
+  friction: 5.5
+  stopSpeed: 4
+  airWishSpeed: 18
 --- !u!143 &1273723672
 CharacterController:
   m_ObjectHideFlags: 0
@@ -2881,6 +2875,18 @@ Transform:
   - {fileID: 2013821168}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1273723674
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1273723670}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fc46277c2d51a5e270ca1f0afc7e039d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1385641574
 GameObject:
   m_ObjectHideFlags: 0

@@ -4,11 +4,11 @@ using UnityEditor.SceneManagement;
 using System.IO;
 
 /// <summary>Generates the editable practice yard on first import.</summary>
-public static class SlipwaySetup
+public static class MaidgameSetup
 {
-    const string Path="Assets/Slipway.unity";
+    const string Path="Assets/maidgame.unity";
 
-    [MenuItem("Slipway/Open Weapon Lab")]
+    [MenuItem("maidgame/Open Weapon Lab")]
     static void OpenLab()
     {
         if(EditorApplication.isPlayingOrWillChangePlaymode ||
@@ -36,7 +36,7 @@ public static class SlipwaySetup
     }
 
     /// <summary>Creates the scene and build entry only if the scene file is missing.</summary>
-    [MenuItem("Slipway/Create missing test scene")]
+    [MenuItem("maidgame/Create missing test scene")]
     public static void Create()
     {
         if(File.Exists(Path)||EditorApplication.isPlayingOrWillChangePlaymode) return;

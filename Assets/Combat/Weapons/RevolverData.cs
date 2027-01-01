@@ -1,6 +1,6 @@
 using UnityEngine;
 
-[CreateAssetMenu(menuName="Slipway/Weapons/Revolver")]
+[CreateAssetMenu(menuName="maidgame/Weapons/Revolver")]
 public sealed class RevolverData : WeaponData
 {
     public override IFireBehaviour CreateFireBehaviour() => new HitscanFireBehaviour(this);

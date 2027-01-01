@@ -5,7 +5,7 @@ using UnityEngine;
 public static class WeaponChecks
 {
 #if UNITY_EDITOR
-    [UnityEditor.MenuItem("Slipway/Check weapons")]
+    [UnityEditor.MenuItem("maidgame/Check weapons")]
     static void CheckInEditor()
     {
         Run();

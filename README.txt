@@ -3,15 +3,16 @@ Project guide
 Both scenes use the same player, revolver and double barrel in a moonlit practice yard.
 
 Open this folder with Unity Hub using 6000.4.2f1. Wait for import.
-The editor creates and opens Assets/Slipway.unity once. If needed use
-Slipway > Create missing test scene. On later visits open the scene and press Play.
+The editor creates and opens Assets/maidgame.unity once. If needed use
+maidgame > Create missing test scene. On later visits open the scene and press Play.
 
 WASD move, mouse look, Space jump, Left Shift dash, hold Left Ctrl slide.
 Press 1 for the revolver or 2 for the shotgun. Scroll to switch weapons.
 Click to fire. R reloads the equipped weapon. Empty weapons reload automatically when you have ammo.
 Backspace returns to spawn. Escape opens the pause menu in the top right.
 Choose Player Settings to adjust running, jumping, gravity, dash speed, wall jumps,
-stamina, recharge time and mouse sensitivity. Resume to try the changes.
+stamina, recharge time, mouse sensitivity and vertical FOV. The FOV slider previews
+45 to 160 degrees while paused. Weapon framing stays the same.
 Save stores overrides locally on this machine. Defaults restores the Runner values
 for this session. Choose Defaults and then Save to clear the saved overrides.
 Choose Weapon Size to adjust the viewmodel. Escape returns from either page.
@@ -26,7 +27,7 @@ Select Runner in the Hierarchy and find First person > Viewmodel X in the Inspec
 Increase it to shift the weapon and arms right. Default 0.275, previous position 0.21.
 Preview in Play mode, then set the preferred value outside Play mode and save the scene.
 Slide lowers the camera and preserves speed. Collider height stays fixed.
-The editor script leaves an existing Slipway.unity untouched.
+The editor script leaves an existing maidgame.unity untouched.
 Press Space again in the air to double jump once per landing. Near a wall, Space kicks off for free. Double jumps and airborne Shift dashes each spend one of three regenerating points. Hold opposite movement input to brake and reverse in flight.
 
 Code layout
@@ -59,14 +60,14 @@ Fire Delay in each weapon asset sets both the time between shots and the duratio
 of the complete Fire animation. Set it to 2 for a two-second firing cycle.
 Use character.Weapons.EquippedWeapon?.SetFireDelay(seconds) for a runtime override.
 Timing changes take effect on the next shot. Reloads wait for recoil to settle.
-Run Slipway > Check weapons for inventory, event ordering, ammo, reload and movement tests.
+Run maidgame > Check weapons for inventory, event ordering, ammo, reload and movement tests.
 Movement/ParkourMovement owns physics, camera motion, jumping, dashing and stamina.
 UI/PlayerHud draws the crosshair and meters using IMovementStatus and the current dash speed.
 Run Unity in batch mode with -executeMethod PauseMenuChecks.Run to check the player
 and weapon controls. It writes menu captures to Logs and uses isolated preference keys.
 
 Adding a weapon
-Create a Revolver or Shotgun asset under Create > Slipway > Weapons for a variant.
+Create a Revolver or Shotgun asset under Create > maidgame > Weapons for a variant.
 For a new weapon type, derive from WeaponData. Choose its IFireBehaviour and
 AnimatedWeapon in CreateFireBehaviour and CreateView. Override CreateManager if
 the default firing or reload rules need to change. Add the asset to the starting
@@ -127,7 +128,7 @@ Assets/Resources/Player-Shotgun.fbx as the output argument after --.
 The shotgun FBX contains Ready, Deploy, Fire (Blender Shoot) and Reload at 60 fps.
 Keep the existing FBX metadata to preserve clip ranges. The shared arm texture is
 Player-Pistol-PSX.png. The barrel and shell sheets are packed in the Blender source.
-Run Slipway > Check pistol clips and Check shotgun clips after updating the FBX files.
+Run maidgame > Check pistol clips and Check shotgun clips after updating the FBX files.
 In either scene, press Escape and choose Weapon Size to adjust the rig.
 The cyan line projects the barrel's direction from the muzzle. Line it up with
 the center crosshair using the sliders. Shots still aim from the camera.

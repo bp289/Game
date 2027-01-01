@@ -44,6 +44,9 @@ public interface IMovement : IMovementStatus
 /// <summary>Per-character movement tuning, initially taken from the scene's Runner.</summary>
 public struct MovementSettings
 {
+    public const float MinFov=45, MaxFov=160;
+    /// <summary>Vertical field of view in degrees before the dash boost.</summary>
+    public float fieldOfView;
     /// <summary>Run speed, launch speed, downward acceleration, dash speed and mouse sensitivity.</summary>
     public float speed, jumpSpeed, gravity, dashSpeed, sensitivity;
     /// <summary>Seconds to recover one point, air braking acceleration and wall jump push-off speed.</summary>

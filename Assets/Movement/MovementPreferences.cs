@@ -6,7 +6,7 @@ public sealed class MovementPreferences
     readonly string prefix;
     public MovementSettings Defaults { get; }
 
-    public MovementPreferences(MovementSettings defaults,string prefix="Slipway.Movement.")
+    public MovementPreferences(MovementSettings defaults,string prefix="maidgame.Movement.")
     {
         Defaults=defaults;
         this.prefix=prefix;
@@ -23,6 +23,7 @@ public sealed class MovementPreferences
         s.capacity=Mathf.RoundToInt(Read(nameof(s.capacity),s.capacity,1,10));
         s.secondsPerPoint=Read(nameof(s.secondsPerPoint),s.secondsPerPoint,.1f,5);
         s.sensitivity=Read(nameof(s.sensitivity),s.sensitivity,.1f,10);
+        s.fieldOfView=Read(nameof(s.fieldOfView),s.fieldOfView,MovementSettings.MinFov,MovementSettings.MaxFov);
         return s;
     }
 
@@ -48,6 +49,7 @@ public sealed class MovementPreferences
         Write(nameof(s.capacity),s.capacity,Defaults.capacity);
         Write(nameof(s.secondsPerPoint),s.secondsPerPoint,Defaults.secondsPerPoint);
         Write(nameof(s.sensitivity),s.sensitivity,Defaults.sensitivity);
+        Write(nameof(s.fieldOfView),s.fieldOfView,Defaults.fieldOfView);
         PlayerPrefs.Save();
     }
 }

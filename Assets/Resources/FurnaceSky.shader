@@ -1,4 +1,4 @@
-Shader "Slipway/FurnaceSky"
+Shader "maidgame/FurnaceSky"
 {
     SubShader
     {

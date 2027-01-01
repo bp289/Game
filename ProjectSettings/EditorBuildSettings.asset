@@ -6,6 +6,6 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Slipway.unity
+    path: Assets/maidgame.unity
     guid: 02651a4133714ce41a8747f1749c0f74
   m_configObjects: {}

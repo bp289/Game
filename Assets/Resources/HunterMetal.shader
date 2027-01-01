@@ -1,4 +1,4 @@
-Shader "Slipway/HunterMetal"
+Shader "maidgame/HunterMetal"
 {
     SubShader
     {

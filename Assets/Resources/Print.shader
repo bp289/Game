@@ -1,4 +1,4 @@
-Shader "Slipway/Print"
+Shader "maidgame/Print"
 {
     Properties { _MainTex ("Frame", 2D) = "white" {} }
     SubShader

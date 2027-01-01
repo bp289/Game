@@ -6,7 +6,7 @@ using UnityEngine;
 /// <summary>Checks that re-exporting the viewmodel preserved clips, rigs and muzzle travel.</summary>
 public static class InspectPistol
 {
-    [MenuItem("Slipway/Check pistol clips")]
+    [MenuItem("maidgame/Check pistol clips")]
     public static void Run()
     {
         var prefab=Resources.Load<GameObject>(PistolView.ModelName);

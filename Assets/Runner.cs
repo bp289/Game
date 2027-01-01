@@ -14,7 +14,7 @@ public class Runner : MonoBehaviour
     public float counterAcceleration=150, wallPush=14;
     [Header("First person")]
     [Tooltip("Vertical world field of view before the dash boost. Weapons use their own camera.")]
-    [Range(45,160)] public float fieldOfView=105f;
+    [Range(MovementSettings.MinFov,MovementSettings.MaxFov)] public float fieldOfView=105f;
     [Tooltip("Horizontal weapon position in camera space. Increase to move right.")]
     [Range(-.06f,.38f)] public float viewmodelX=.275f;
     WeaponLab lab;
@@ -47,7 +47,6 @@ public class Runner : MonoBehaviour
     void OnEnable()
     {
         var eye = GetComponentInChildren<Camera>();
-        eye.fieldOfView = fieldOfView;
         if (character == null) BuildCharacter(eye);
         ConfigureCamera(eye);
         layouts = LoadWeaponLayouts();
@@ -89,7 +88,7 @@ public class Runner : MonoBehaviour
             secondsPerPoint = secondsPerPoint, counterAcceleration = counterAcceleration,
             wallPush = wallPush, groundAcceleration = groundAcceleration,
             friction = friction, stopSpeed = stopSpeed, airWishSpeed = airWishSpeed,
-            airAcceleration = airAcceleration
+            airAcceleration = airAcceleration, fieldOfView = fieldOfView
         };
         preferences = new MovementPreferences(defaults);
         character = CreateCharacterFactory().Create(GetComponent<CharacterController>(), eye, preferences.Load());

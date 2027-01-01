@@ -1,0 +1,647 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1544" height="2520" viewBox="0 0 772 1260" class="mg" role="img">
+<title>maidgame · Marquise Mansion · Mansion floor plan and section</title>
+<style>.mg{--ink:#16232c;--background:#fffefa;--foreground:#172933;--viz-series-1:#1e89ed;--viz-series-2:#ef8326;--viz-series-4:#d76076;--viz-series-5:#a253c6;--viz-series-6:#00ada1;font-family:Segoe UI,Arial,sans-serif}.mg{--fg:var(--foreground);--bg:var(--background);--e:color-mix(in srgb,var(--fg) 74%,var(--bg));--s:color-mix(in srgb,var(--fg) 33%,var(--bg));--q:color-mix(in srgb,var(--fg) 67%,var(--bg));--a:color-mix(in srgb,var(--viz-series-1) 85%,var(--fg));--b:color-mix(in srgb,var(--viz-series-6) 78%,var(--fg));--c:color-mix(in srgb,var(--viz-series-2) 84%,var(--fg));--v:color-mix(in srgb,var(--viz-series-5) 87%,var(--fg));--stone:color-mix(in srgb,var(--fg) 16%,var(--bg));--base:color-mix(in srgb,var(--viz-series-1) 4%,var(--bg));--u:color-mix(in srgb,var(--viz-series-6) 11%,var(--bg));--t:color-mix(in srgb,var(--viz-series-2) 10%,var(--bg))}
+.mg .grid{fill:url(#gal-grid)}
+.mg .fine{stroke:color-mix(in srgb,var(--fg) 10%,var(--bg));stroke-width:1;fill:none}
+.mg .ln,.mg .inkline,.mg .inner,.mg .wall,.mg .purple,.mg .onexit,.mg .gun{fill:none;stroke:var(--s);stroke-width:1.3}
+.mg .inkline,.mg .inner,.mg .wall{stroke:var(--e)}
+.mg .inner{stroke-width:2.5}
+.mg .wall{stroke-width:4}
+.mg .room,.mg .toproom,.mg .uproom{fill:var(--base);stroke:var(--e);stroke-width:4.3}
+.mg .toproom,.mg .topbase{fill:var(--t)}
+.mg .uproom,.mg .upbase{fill:var(--u)}
+.mg .base{fill:var(--base)}
+.mg .paper{fill:var(--bg);stroke:var(--s);stroke-width:1.25}
+.mg .stone,.mg .wood,.mg .trim,.mg .stairs,.mg .carpet,.mg .window{fill:var(--stone);stroke:var(--e);stroke-width:1.6}
+.mg .trim{fill:var(--bg)}
+.mg .wood{fill:color-mix(in srgb,var(--fg) 11%,var(--bg));stroke-width:1.3}
+.mg .stairs{fill:var(--base)}
+.mg .carpet{fill:color-mix(in srgb,var(--viz-series-4) 11%,var(--bg));stroke:var(--s);stroke-width:1}
+.mg .window{fill:color-mix(in srgb,var(--viz-series-1) 15%,var(--bg))}
+.mg .gold{fill:var(--c)}
+.mg .r0,.mg .r1,.mg .r2,.mg .detour,.mg .below{stroke:var(--a);fill:none;stroke-width:4.4;stroke-linecap:round;stroke-linejoin:round}
+.mg .r1{stroke:var(--b)}
+.mg .r2{stroke:var(--c)}
+.mg .purple,.mg .detour{stroke:var(--v);stroke-width:3.4;stroke-dasharray:5 6}
+.mg .below{stroke-dasharray:2 7;stroke-width:3}
+.mg .start,.mg .exit{fill:var(--a);stroke:var(--bg);stroke-width:2.4}
+.mg .exit{fill:var(--c)}
+.mg .onexit{stroke:var(--bg);stroke-width:2.3}
+.mg .whitefill{fill:var(--bg)}
+.mg .supply{stroke:var(--a);fill:var(--bg);stroke-width:2.8}
+.mg .gun{stroke:var(--a);stroke-width:2.5}
+.mg .midslab,.mg .topslab,.mg .footslab{stroke:var(--e);fill:var(--u);stroke-width:1.8}
+.mg .topslab{fill:var(--t)}
+.mg .footslab{fill:var(--base)}
+.mg text{font-family:'Segoe UI',sans-serif;fill:var(--fg);font-weight:550;font-size:var(--label,16px)}
+.mg .sub,.mg .exittext{font-weight:450;font-size:var(--sub,13px);font-family:Consolas,monospace;fill:var(--q)}
+.mg .exittext{fill:var(--c);font-weight:600}
+.mg .mini{display:none}.mg .head{font-size:24px;font-weight:650}.mg .heading{font-size:18px;font-weight:650}.mg .label{font-size:13px;font-weight:450}.mg .info{font-size:13px;font-family:Consolas,monospace;fill:var(--q)}</style><rect width="772" height="1260" fill="#fffefa"/>
+<text x="36" y="40" class="head">Marquise Mansion</text><text class="info" x="736" y="39" text-anchor="end">MAIDGAME   /   LEVEL 01</text>
+<path d="M36 56H736" class="ln"/>
+<text x="36" y="85" class="heading">Floor plan</text><text x="736" y="84" text-anchor="end" class="info">Combined floors · 5 m grid</text>
+<g transform="translate(26 101)">
+<defs><pattern id="gal-grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M0 30V0H30" class="fine"/></pattern><pattern id="gal-hatch" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 7L7 0" class="ln"/></pattern><g id="gal-seat"><rect x="-5" y="-5" width="10" height="10" class="wood" rx="2"/><path d="M-6 5H6" class="inkline"/></g><g id="gal-bed"><rect x="-11" y="-17" width="22" height="34" class="wood" rx="1"/><rect x="-7" y="-14" width="14" height="7" class="paper" rx="2"/><path d="M-11-4H11M-11 0H11" class="ln"/></g><g id="gal-case"><rect x="-9" y="-31" width="18" height="62" class="wood"/><path d="M-5-31V31M5-31V31M-9-20H9M-9 0H9M-9 20H9" class="ln"/></g><g id="gal-fr"><path d="M-18-3V3H18V-3" class="trim"/><path d="M-15 0H15" class="inkline"/></g><g id="gal-leaf"><circle r="9" class="wood"/><path d="M0-7V7M-7 0H7M-5-5L5 5M-5 5L5-5" class="ln"/><circle r="3" class="trim"/></g></defs>
+<rect x="0" y="0" width="720" height="582" rx="0" class="grid"/>
+<path d="M260 160H460V484H394V536H326V484H260Z" class="room"/>
+<rect x="282" y="176" width="156" height="282" rx="0" class="ln"/>
+<rect x="341" y="213" width="38" height="265" rx="0" class="carpet"/>
+<rect x="346" y="218" width="28" height="255" rx="0" class="ln"/>
+<path d="M360 267l10 10 -10 10 -10-10Z" class="ln"/>
+<path d="M360 324l10 10 -10 10 -10-10Z" class="ln"/>
+<path d="M360 378l10 10 -10 10 -10-10Z" class="ln"/>
+<path d="M360 450l10 10 -10 10 -10-10Z" class="ln"/>
+<rect x="279" y="260" width="16" height="16" rx="0" class="stone"/>
+<circle cx="287" cy="268" r="5" class="inkline"/>
+<rect x="427" y="260" width="16" height="16" rx="0" class="stone"/>
+<circle cx="435" cy="268" r="5" class="inkline"/>
+<rect x="279" y="322" width="16" height="16" rx="0" class="stone"/>
+<circle cx="287" cy="330" r="5" class="inkline"/>
+<rect x="427" y="322" width="16" height="16" rx="0" class="stone"/>
+<circle cx="435" cy="330" r="5" class="inkline"/>
+<rect x="279" y="383" width="16" height="16" rx="0" class="stone"/>
+<circle cx="287" cy="391" r="5" class="inkline"/>
+<rect x="427" y="383" width="16" height="16" rx="0" class="stone"/>
+<circle cx="435" cy="391" r="5" class="inkline"/>
+<rect x="279" y="453" width="16" height="16" rx="0" class="stone"/>
+<circle cx="287" cy="461" r="5" class="inkline"/>
+<rect x="427" y="453" width="16" height="16" rx="0" class="stone"/>
+<circle cx="435" cy="461" r="5" class="inkline"/>
+<g transform="translate(262 267) rotate(90) scale(1)"><path d="M-18-3V3H18V-3" class="trim"/><path d="M-15 0H15" class="inkline"/></g>
+<g transform="translate(262 322) rotate(90) scale(1)"><path d="M-18-3V3H18V-3" class="trim"/><path d="M-15 0H15" class="inkline"/></g>
+<g transform="translate(262 378) rotate(90) scale(1)"><path d="M-18-3V3H18V-3" class="trim"/><path d="M-15 0H15" class="inkline"/></g>
+<g transform="translate(458 272) rotate(90) scale(1)"><path d="M-18-3V3H18V-3" class="trim"/><path d="M-15 0H15" class="inkline"/></g>
+<g transform="translate(458 466) rotate(90) scale(1)"><path d="M-18-3V3H18V-3" class="trim"/><path d="M-15 0H15" class="inkline"/></g>
+<g transform="translate(301 484) rotate(0) scale(1)"><path d="M-18-3V3H18V-3" class="trim"/><path d="M-15 0H15" class="inkline"/></g>
+<g transform="translate(418 484) rotate(0) scale(1)"><path d="M-18-3V3H18V-3" class="trim"/><path d="M-15 0H15" class="inkline"/></g>
+<path d="M335 535V502A33 33 0 0 1 368 535 M385 535V502A33 33 0 0 0 352 535" class="ln"/>
+<path d="M500 249H652L686 281V448L656 478H500Z" class="room"/>
+<rect x="511" y="286" width="162" height="161" rx="0" class="ln"/>
+<rect x="558" y="302" width="80" height="128" rx="7" class="carpet"/>
+<rect x="575" y="307" width="46" height="114" rx="6" class="wood"/>
+<rect x="588" y="311" width="20" height="106" rx="3" class="paper"/>
+<g transform="translate(566 321) rotate(90) scale(1)"><rect x="-5" y="-5" width="10" height="10" class="wood" rx="2"/><path d="M-6 5H6" class="inkline"/></g>
+<g transform="translate(630 321) rotate(-90) scale(1)"><rect x="-5" y="-5" width="10" height="10" class="wood" rx="2"/><path d="M-6 5H6" class="inkline"/></g>
+<circle cx="582" cy="321" r="3" class="ln"/>
+<circle cx="614" cy="321" r="3" class="ln"/>
+<g transform="translate(566 342) rotate(90) scale(1)"><rect x="-5" y="-5" width="10" height="10" class="wood" rx="2"/><path d="M-6 5H6" class="inkline"/></g>
+<g transform="translate(630 342) rotate(-90) scale(1)"><rect x="-5" y="-5" width="10" height="10" class="wood" rx="2"/><path d="M-6 5H6" class="inkline"/></g>
+<circle cx="582" cy="342" r="3" class="ln"/>
+<circle cx="614" cy="342" r="3" class="ln"/>
+<g transform="translate(566 364) rotate(90) scale(1)"><rect x="-5" y="-5" width="10" height="10" class="wood" rx="2"/><path d="M-6 5H6" class="inkline"/></g>
+<g transform="translate(630 364) rotate(-90) scale(1)"><rect x="-5" y="-5" width="10" height="10" class="wood" rx="2"/><path d="M-6 5H6" class="inkline"/></g>
+<circle cx="582" cy="364" r="3" class="ln"/>
+<circle cx="614" cy="364" r="3" class="ln"/>
+<g transform="translate(566 386) rotate(90) scale(1)"><rect x="-5" y="-5" width="10" height="10" class="wood" rx="2"/><path d="M-6 5H6" class="inkline"/></g>
+<g transform="translate(630 386) rotate(-90) scale(1)"><rect x="-5" y="-5" width="10" height="10" class="wood" rx="2"/><path d="M-6 5H6" class="inkline"/></g>
+<circle cx="582" cy="386" r="3" class="ln"/>
+<circle cx="614" cy="386" r="3" class="ln"/>
+<g transform="translate(566 407) rotate(90) scale(1)"><rect x="-5" y="-5" width="10" height="10" class="wood" rx="2"/><path d="M-6 5H6" class="inkline"/></g>
+<g transform="translate(630 407) rotate(-90) scale(1)"><rect x="-5" y="-5" width="10" height="10" class="wood" rx="2"/><path d="M-6 5H6" class="inkline"/></g>
+<circle cx="582" cy="407" r="3" class="ln"/>
+<circle cx="614" cy="407" r="3" class="ln"/>
+<g transform="translate(587 298) rotate(180) scale(1)"><rect x="-5" y="-5" width="10" height="10" class="wood" rx="2"/><path d="M-6 5H6" class="inkline"/></g>
+<g transform="translate(587 431) rotate(0) scale(1)"><rect x="-5" y="-5" width="10" height="10" class="wood" rx="2"/><path d="M-6 5H6" class="inkline"/></g>
+<g transform="translate(609 298) rotate(180) scale(1)"><rect x="-5" y="-5" width="10" height="10" class="wood" rx="2"/><path d="M-6 5H6" class="inkline"/></g>
+<g transform="translate(609 431) rotate(0) scale(1)"><rect x="-5" y="-5" width="10" height="10" class="wood" rx="2"/><path d="M-6 5H6" class="inkline"/></g>
+<g transform="translate(598 326) rotate(0) scale(0.62)"><circle r="9" class="wood"/><path d="M0-7V7M-7 0H7M-5-5L5 5M-5 5L5-5" class="ln"/><circle r="3" class="trim"/></g>
+<g transform="translate(598 363) rotate(0) scale(0.62)"><circle r="9" class="wood"/><path d="M0-7V7M-7 0H7M-5-5L5 5M-5 5L5-5" class="ln"/><circle r="3" class="trim"/></g>
+<g transform="translate(598 399) rotate(0) scale(0.62)"><circle r="9" class="wood"/><path d="M0-7V7M-7 0H7M-5-5L5 5M-5 5L5-5" class="ln"/><circle r="3" class="trim"/></g>
+<g transform="translate(685 307) rotate(90) scale(1)"><path d="M-18-3V3H18V-3" class="trim"/><path d="M-15 0H15" class="inkline"/></g>
+<g transform="translate(685 365) rotate(90) scale(1)"><path d="M-18-3V3H18V-3" class="trim"/><path d="M-15 0H15" class="inkline"/></g>
+<g transform="translate(685 425) rotate(90) scale(1)"><path d="M-18-3V3H18V-3" class="trim"/><path d="M-15 0H15" class="inkline"/></g>
+<g transform="translate(525 477) rotate(0) scale(1)"><path d="M-18-3V3H18V-3" class="trim"/><path d="M-15 0H15" class="inkline"/></g>
+<g transform="translate(559 477) rotate(0) scale(1)"><path d="M-18-3V3H18V-3" class="trim"/><path d="M-15 0H15" class="inkline"/></g>
+<g transform="translate(661 477) rotate(0) scale(1)"><path d="M-18-3V3H18V-3" class="trim"/><path d="M-15 0H15" class="inkline"/></g>
+<rect x="458" y="348" width="44" height="36" rx="0" class="base"/>
+<path d="M458 348h44 M458 384h44" class="wall"/>
+<path d="M564 514H677V557H564Z" class="room"/>
+<rect x="590" y="475" width="26" height="42" rx="0" class="base"/>
+<path d="M590 475v42 M616 475v42" class="wall"/>
+<path d="M589 475H619M589 481H619" class="purple"/>
+<rect x="637" y="524" width="24" height="22" rx="1" class="wood"/>
+<path d="M637 535H661M649 524V546" class="inkline"/>
+<path d="M595 448L603 459V535H631" class="detour"/>
+<path d="M512 36H659L686 63V210H512Z" class="room"/>
+<rect x="578" y="206" width="40" height="45" rx="0" class="base"/>
+<path d="M578 206v45 M618 206v45" class="wall"/>
+<rect x="529" y="102" width="40" height="57" rx="2" class="wood"/>
+<circle cx="541" cy="111" r="6" class="ln"/>
+<circle cx="557" cy="111" r="6" class="ln"/>
+<circle cx="541" cy="133" r="6" class="ln"/>
+<circle cx="557" cy="133" r="6" class="ln"/>
+<rect x="630" y="93" width="39" height="92" rx="0" class="wood"/>
+<rect x="636" y="100" width="27" height="17" rx="2" class="paper"/>
+<rect x="636" y="120" width="27" height="17" rx="2" class="paper"/>
+<path d="M630 146H669M630 162H669M644 150H656" class="ln"/>
+<rect x="532" y="41" width="111" height="12" rx="0" class="wood"/>
+<circle cx="541" cy="47" r="4" class="ln"/>
+<circle cx="558" cy="47" r="4" class="ln"/>
+<circle cx="575" cy="47" r="4" class="ln"/>
+<circle cx="592" cy="47" r="4" class="ln"/>
+<circle cx="609" cy="47" r="4" class="ln"/>
+<circle cx="626" cy="47" r="4" class="ln"/>
+<rect x="518" y="171" width="52" height="23" rx="0" class="wood"/>
+<path d="M528 175V191M537 175V191M547 175V191M557 175V191" class="ln"/>
+<path d="M226 36H448V131H226Z" class="uproom"/>
+<rect x="446" y="54" width="68" height="40" rx="0" class="base"/>
+<path d="M446 54h68 M446 94h68" class="wall"/>
+<rect x="449" y="57" width="62" height="34" rx="0" class="stairs"/>
+<path d="M454.1666666666667 57v34" class="ln"/>
+<path d="M459.3333333333333 57v34" class="ln"/>
+<path d="M464.5 57v34" class="ln"/>
+<path d="M469.6666666666667 57v34" class="ln"/>
+<path d="M474.8333333333333 57v34" class="ln"/>
+<path d="M480 57v34" class="ln"/>
+<path d="M485.1666666666667 57v34" class="ln"/>
+<path d="M490.3333333333333 57v34" class="ln"/>
+<path d="M495.5 57v34" class="ln"/>
+<path d="M500.6666666666667 57v34" class="ln"/>
+<path d="M505.8333333333333 57v34" class="ln"/>
+<g transform="translate(251 55) rotate(0) scale(0.89)"><rect x="-11" y="-17" width="22" height="34" class="wood" rx="1"/><rect x="-7" y="-14" width="14" height="7" class="paper" rx="2"/><path d="M-11-4H11M-11 0H11" class="ln"/></g>
+<g transform="translate(299 55) rotate(0) scale(0.89)"><rect x="-11" y="-17" width="22" height="34" class="wood" rx="1"/><rect x="-7" y="-14" width="14" height="7" class="paper" rx="2"/><path d="M-11-4H11M-11 0H11" class="ln"/></g>
+<g transform="translate(347 55) rotate(0) scale(0.89)"><rect x="-11" y="-17" width="22" height="34" class="wood" rx="1"/><rect x="-7" y="-14" width="14" height="7" class="paper" rx="2"/><path d="M-11-4H11M-11 0H11" class="ln"/></g>
+<g transform="translate(395 55) rotate(0) scale(0.89)"><rect x="-11" y="-17" width="22" height="34" class="wood" rx="1"/><rect x="-7" y="-14" width="14" height="7" class="paper" rx="2"/><path d="M-11-4H11M-11 0H11" class="ln"/></g>
+<path d="M273 38v31" class="inner"/>
+<rect x="276" y="41" width="8" height="11" rx="0" class="wood"/>
+<path d="M321 38v31" class="inner"/>
+<rect x="324" y="41" width="8" height="11" rx="0" class="wood"/>
+<path d="M369 38v31" class="inner"/>
+<rect x="372" y="41" width="8" height="11" rx="0" class="wood"/>
+<rect x="248" y="114" width="27" height="12" rx="0" class="wood"/>
+<rect x="279" y="114" width="27" height="12" rx="0" class="wood"/>
+<rect x="310" y="114" width="27" height="12" rx="0" class="wood"/>
+<rect x="341" y="114" width="27" height="12" rx="0" class="wood"/>
+<rect x="372" y="114" width="27" height="12" rx="0" class="wood"/>
+<rect x="232" y="85" width="17" height="24" rx="0" class="wood"/>
+<path d="M296 92H400" class="inner"/>
+<path d="M32 303L56 279H209V479H55L32 456Z" class="uproom"/>
+<g transform="translate(122 355) rotate(0) scale(1)"><rect x="-9" y="-31" width="18" height="62" class="wood"/><path d="M-5-31V31M5-31V31M-9-20H9M-9 0H9M-9 20H9" class="ln"/></g>
+<g transform="translate(166 355) rotate(0) scale(1)"><rect x="-9" y="-31" width="18" height="62" class="wood"/><path d="M-5-31V31M5-31V31M-9-20H9M-9 0H9M-9 20H9" class="ln"/></g>
+<g transform="translate(195 342) rotate(0) scale(1)"><rect x="-9" y="-31" width="18" height="62" class="wood"/><path d="M-5-31V31M5-31V31M-9-20H9M-9 0H9M-9 20H9" class="ln"/></g>
+<g transform="translate(137 462) rotate(90) scale(1.5)"><rect x="-9" y="-31" width="18" height="62" class="wood"/><path d="M-5-31V31M5-31V31M-9-20H9M-9 0H9M-9 20H9" class="ln"/></g>
+<rect x="47" y="313" width="44" height="82" rx="0" class="stairs"/>
+<path d="M47 318.125h44" class="ln"/>
+<path d="M47 323.25h44" class="ln"/>
+<path d="M47 328.375h44" class="ln"/>
+<path d="M47 333.5h44" class="ln"/>
+<path d="M47 338.625h44" class="ln"/>
+<path d="M47 343.75h44" class="ln"/>
+<path d="M47 348.875h44" class="ln"/>
+<path d="M47 354h44" class="ln"/>
+<path d="M47 359.125h44" class="ln"/>
+<path d="M47 364.25h44" class="ln"/>
+<path d="M47 369.375h44" class="ln"/>
+<path d="M47 374.5h44" class="ln"/>
+<path d="M47 379.625h44" class="ln"/>
+<path d="M47 384.75h44" class="ln"/>
+<path d="M47 389.875h44" class="ln"/>
+<g transform="translate(49 479) rotate(0) scale(1)"><path d="M-18-3V3H18V-3" class="trim"/><path d="M-15 0H15" class="inkline"/></g>
+<g transform="translate(89 479) rotate(0) scale(1)"><path d="M-18-3V3H18V-3" class="trim"/><path d="M-15 0H15" class="inkline"/></g>
+<g transform="translate(125 479) rotate(0) scale(1)"><path d="M-18-3V3H18V-3" class="trim"/><path d="M-15 0H15" class="inkline"/></g>
+<g transform="translate(159 479) rotate(0) scale(1)"><path d="M-18-3V3H18V-3" class="trim"/><path d="M-15 0H15" class="inkline"/></g>
+<path d="M33 88H175L209 122V232H33Z" class="toproom"/>
+<rect x="114" y="228" width="36" height="54" rx="0" class="topbase"/>
+<path d="M114 228v54 M150 228v54" class="wall"/>
+<g transform="translate(55 90) rotate(0) scale(1)"><path d="M-18-3V3H18V-3" class="trim"/><path d="M-15 0H15" class="inkline"/></g>
+<g transform="translate(97 90) rotate(0) scale(1)"><path d="M-18-3V3H18V-3" class="trim"/><path d="M-15 0H15" class="inkline"/></g>
+<g transform="translate(140 90) rotate(0) scale(1)"><path d="M-18-3V3H18V-3" class="trim"/><path d="M-15 0H15" class="inkline"/></g>
+<g transform="translate(35 124) rotate(90) scale(1)"><path d="M-18-3V3H18V-3" class="trim"/><path d="M-15 0H15" class="inkline"/></g>
+<g transform="translate(35 160) rotate(90) scale(1)"><path d="M-18-3V3H18V-3" class="trim"/><path d="M-15 0H15" class="inkline"/></g>
+<g transform="translate(35 198) rotate(90) scale(1)"><path d="M-18-3V3H18V-3" class="trim"/><path d="M-15 0H15" class="inkline"/></g>
+<rect x="54" y="135" width="22" height="22" rx="0" class="wood"/>
+<circle cx="65" cy="146" r="6" class="inkline"/>
+<rect x="105" y="135" width="22" height="22" rx="0" class="wood"/>
+<circle cx="116" cy="146" r="6" class="inkline"/>
+<rect x="157" y="135" width="22" height="22" rx="0" class="wood"/>
+<circle cx="168" cy="146" r="6" class="inkline"/>
+<rect x="52" y="177" width="44" height="14" rx="5" class="wood"/>
+<g transform="translate(55 213) rotate(0) scale(1)"><circle r="9" class="wood"/><path d="M0-7V7M-7 0H7M-5-5L5 5M-5 5L5-5" class="ln"/><circle r="3" class="trim"/></g>
+<g transform="translate(185 114) rotate(0) scale(1)"><circle r="9" class="wood"/><path d="M0-7V7M-7 0H7M-5-5L5 5M-5 5L5-5" class="ln"/><circle r="3" class="trim"/></g>
+<path d="M260 160H401V240H260Z" class="toproom"/>
+<rect x="207" y="183" width="55" height="36" rx="0" class="topbase"/>
+<path d="M207 183h55 M207 219h55" class="wall"/>
+<rect x="275" y="166" width="24" height="16" rx="0" class="wood"/>
+<rect x="376" y="166" width="17" height="16" rx="0" class="wood"/>
+<path d="M264 233H397M270 239V230M291 239V230M312 239V230M333 239V230M354 239V230M375 239V230M395 239V230" class="inkline"/>
+<path d="M339 158H381M339 166H381" class="wood"/>
+<rect x="407" y="127" width="40" height="293" rx="0" class="upbase"/>
+<path d="M406 130V399H205M448 130V441H205" class="wall"/>
+<rect x="205" y="401" width="241" height="38" rx="0" class="upbase"/>
+<path d="M412 153V404H218M442 155V434H218" class="ln"/>
+<path d="M231 398v9M231 432v9" class="inkline"/>
+<path d="M262 398v9M262 432v9" class="inkline"/>
+<path d="M293 398v9M293 432v9" class="inkline"/>
+<path d="M324 398v9M324 432v9" class="inkline"/>
+<path d="M355 398v9M355 432v9" class="inkline"/>
+<path d="M386 398v9M386 432v9" class="inkline"/>
+<path d="M417 398v9M417 432v9" class="inkline"/>
+<path d="M403 165h10M440 165h10" class="inkline"/>
+<path d="M403 193h10M440 193h10" class="inkline"/>
+<path d="M403 221h10M440 221h10" class="inkline"/>
+<path d="M403 249h10M440 249h10" class="inkline"/>
+<path d="M403 277h10M440 277h10" class="inkline"/>
+<path d="M403 305h10M440 305h10" class="inkline"/>
+<path d="M403 333h10M440 333h10" class="inkline"/>
+<path d="M403 361h10M440 361h10" class="inkline"/>
+<path d="M403 389h10M440 389h10" class="inkline"/>
+<path d="M360 519V441M360 399V366H403M451 366H531V305L566 270H598V99L573 74H485" class="r0"/>
+<g transform="translate(360 469) rotate(-90) scale(1)"><path d="M-6-6L1 0L-6 6" class="r0"/></g>
+<g transform="translate(388 366) rotate(0) scale(1)"><path d="M-6-6L1 0L-6 6" class="r0"/></g>
+<g transform="translate(484 366) rotate(0) scale(1)"><path d="M-6-6L1 0L-6 6" class="r0"/></g>
+<g transform="translate(531 321) rotate(-90) scale(1)"><path d="M-6-6L1 0L-6 6" class="r0"/></g>
+<g transform="translate(598 231) rotate(-90) scale(1)"><path d="M-6-6L1 0L-6 6" class="r0"/></g>
+<g transform="translate(598 111) rotate(-90) scale(1)"><path d="M-6-6L1 0L-6 6" class="r0"/></g>
+<g transform="translate(518 74) rotate(180) scale(1)"><path d="M-6-6L1 0L-6 6" class="r0"/></g>
+<path d="M360 439V401M409 366H445" class="below"/>
+<path d="M485 74H438L412 81H273" class="r1"/>
+<g transform="translate(450 74) rotate(180) scale(1)"><path d="M-6-6L1 0L-6 6" class="r1"/></g>
+<g transform="translate(332 81) rotate(180) scale(1)"><path d="M-6-6L1 0L-6 6" class="r1"/></g>
+<path d="M273 81L261 93L273 105H427V420H114L69 375V352" class="r1"/>
+<g transform="translate(383 105) rotate(0) scale(1)"><path d="M-6-6L1 0L-6 6" class="r1"/></g>
+<g transform="translate(427 186) rotate(90) scale(1)"><path d="M-6-6L1 0L-6 6" class="r1"/></g>
+<g transform="translate(427 313) rotate(90) scale(1)"><path d="M-6-6L1 0L-6 6" class="r1"/></g>
+<g transform="translate(392 420) rotate(180) scale(1)"><path d="M-6-6L1 0L-6 6" class="r1"/></g>
+<g transform="translate(241 420) rotate(180) scale(1)"><path d="M-6-6L1 0L-6 6" class="r1"/></g>
+<g transform="translate(153 420) rotate(180) scale(1)"><path d="M-6-6L1 0L-6 6" class="r1"/></g>
+<path d="M69 352V294H132V201H360V166" class="r2"/>
+<g transform="translate(69 313) rotate(-90) scale(1)"><path d="M-6-6L1 0L-6 6" class="r2"/></g>
+<g transform="translate(132 254) rotate(-90) scale(1)"><path d="M-6-6L1 0L-6 6" class="r2"/></g>
+<g transform="translate(181 201) rotate(0) scale(1)"><path d="M-6-6L1 0L-6 6" class="r2"/></g>
+<g transform="translate(254 201) rotate(0) scale(1)"><path d="M-6-6L1 0L-6 6" class="r2"/></g>
+<g transform="translate(336 201) rotate(0) scale(1)"><path d="M-6-6L1 0L-6 6" class="r2"/></g>
+<circle cx="360" cy="516" r="10" class="start"/>
+<path d="M355 520L360 511L365 520L360 518Z" class="whitefill"/>
+<rect x="350" y="154" width="20" height="17" rx="1" class="exit"/>
+<path d="M354 165L360 159L366 165" class="onexit"/>
+<path d="M598 147L612 161L598 175L584 161Z" class="supply"/>
+<path d="M590 163H594L598 159H606M597 163H603" class="gun"/>
+<text x="360" y="567" text-anchor="middle" class="lab full">Front doors</text>
+<text x="360" y="569" text-anchor="middle" class="key mini">1</text>
+<text x="346" y="297" text-anchor="middle" class="lab full">Grand hall</text>
+<text x="337" y="300" text-anchor="middle" class="key mini">2</text>
+<text x="346" y="317" text-anchor="middle" class="sub full">0 m</text>
+<text x="549" y="463" text-anchor="middle" class="lab full">Dining hall</text>
+<text x="545" y="461" text-anchor="middle" class="key mini">3</text>
+<text x="606" y="23" text-anchor="middle" class="lab full">Prep kitchen</text>
+<text x="601" y="26" text-anchor="middle" class="key mini">4</text>
+<text x="337" y="23" text-anchor="middle" class="lab full">Cleaners’ quarters</text>
+<text x="331" y="26" text-anchor="middle" class="key mini">5</text>
+<text x="234" y="512" text-anchor="middle" class="lab full">Linen bridge</text>
+<text x="234" y="498" text-anchor="middle" class="key mini">6</text>
+<path d="M235 495V440" class="ln full"/>
+<text x="117" y="509" text-anchor="middle" class="lab full">Library</text>
+<text x="113" y="516" text-anchor="middle" class="key mini">7</text>
+<text x="117" y="72" text-anchor="middle" class="lab full">Portrait gallery</text>
+<text x="117" y="66" text-anchor="middle" class="key mini">8</text>
+<text x="330" y="225" text-anchor="middle" class="lab full">Upper landing</text>
+<text x="312" y="190" text-anchor="middle" class="key mini">9</text>
+<text x="535" y="541" text-anchor="end" class="lab full">Silver cache</text>
+<text x="528" y="546" text-anchor="middle" class="key mini">S</text>
+<text x="625" y="233" text-anchor="start" class="sub full">Shotgun</text>
+<path d="M621 222L611 170" class="ln full"/>
+<text x="319" y="151" text-anchor="middle" class="exittext full">EXIT</text>
+<text x="473" y="119" text-anchor="middle" class="sub full">+6 m</text>
+<text x="74" y="267" text-anchor="middle" class="sub full">+12 m</text>
+<text x="483" y="38" text-anchor="middle" class="sub full">Stair</text>
+<text x="117" y="532" text-anchor="middle" class="sub full">+6 to +12 m</text>
+</g>
+<g transform="translate(49 711)"><path d="M0 0h23" class="r0"/><text x="33" y="4" class="label">Ground floor</text><path d="M168 0h23" class="r1"/><text x="201" y="4" class="label">Bridge +6 m</text><path d="M350 0h23" class="r2"/><text x="383" y="4" class="label">Gallery +12 m</text><path d="M545 0h27" class="detour"/><text x="582" y="4" class="label">Secret</text></g>
+<path d="M36 736H736" class="ln"/>
+<text x="36" y="771" class="heading">Grand hall</text><text x="736" y="771" class="info" text-anchor="end">View from the entrance · Schematic section</text>
+<g transform="translate(26 793)">
+<rect x="0" y="0" width="720" height="452" rx="0" class="grid"/>
+<path d="M24 358V161L99 107L175 161V115L360 34L545 115V161L621 107L696 161V358Z" class="room"/>
+<path d="M14 160L99 99L171 151M162 113L360 24L558 113M549 151L621 99L706 160" class="wall"/>
+<path d="M175 120H545M175 153H545M24 163H175M545 163H696M360 36V118M207 101L252 118L360 38L468 118L513 101M175 116V359M545 116V359" class="inner"/>
+<path d="M185 220V171q20-60 40 0V220Z" class="window"/>
+<path d="M190 216V173q15-48 30 0V216Z" class="ln"/>
+<path d="M205 149v68m-18-35h36m-36 18h36M191 171l14 12 14-12" class="ln"/>
+<rect x="183" y="218" width="44" height="5" rx="0" class="wood"/>
+<path d="M250 220V171q20-60 40 0V220Z" class="window"/>
+<path d="M255 216V173q15-48 30 0V216Z" class="ln"/>
+<path d="M270 149v68m-18-35h36m-36 18h36M256 171l14 12 14-12" class="ln"/>
+<rect x="248" y="218" width="44" height="5" rx="0" class="wood"/>
+<path d="M430 220V171q20-60 40 0V220Z" class="window"/>
+<path d="M435 216V173q15-48 30 0V216Z" class="ln"/>
+<path d="M450 149v68m-18-35h36m-36 18h36M436 171l14 12 14-12" class="ln"/>
+<rect x="428" y="218" width="44" height="5" rx="0" class="wood"/>
+<path d="M495 220V171q20-60 40 0V220Z" class="window"/>
+<path d="M500 216V173q15-48 30 0V216Z" class="ln"/>
+<path d="M515 149v68m-18-35h36m-36 18h36M501 171l14 12 14-12" class="ln"/>
+<rect x="493" y="218" width="44" height="5" rx="0" class="wood"/>
+<rect x="171" y="124" width="12" height="230" rx="0" class="stone"/>
+<rect x="168" y="121" width="18" height="10" rx="0" class="wood"/>
+<rect x="167" y="335" width="20" height="20" rx="0" class="wood"/>
+<path d="M175 132V335M179 132V335" class="ln"/>
+<rect x="231" y="124" width="12" height="230" rx="0" class="stone"/>
+<rect x="228" y="121" width="18" height="10" rx="0" class="wood"/>
+<rect x="227" y="335" width="20" height="20" rx="0" class="wood"/>
+<path d="M235 132V335M239 132V335" class="ln"/>
+<rect x="295" y="124" width="12" height="230" rx="0" class="stone"/>
+<rect x="292" y="121" width="18" height="10" rx="0" class="wood"/>
+<rect x="291" y="335" width="20" height="20" rx="0" class="wood"/>
+<path d="M299 132V335M303 132V335" class="ln"/>
+<rect x="413" y="124" width="12" height="230" rx="0" class="stone"/>
+<rect x="410" y="121" width="18" height="10" rx="0" class="wood"/>
+<rect x="409" y="335" width="20" height="20" rx="0" class="wood"/>
+<path d="M417 132V335M421 132V335" class="ln"/>
+<rect x="477" y="124" width="12" height="230" rx="0" class="stone"/>
+<rect x="474" y="121" width="18" height="10" rx="0" class="wood"/>
+<rect x="473" y="335" width="20" height="20" rx="0" class="wood"/>
+<path d="M481 132V335M485 132V335" class="ln"/>
+<rect x="537" y="124" width="12" height="230" rx="0" class="stone"/>
+<rect x="534" y="121" width="18" height="10" rx="0" class="wood"/>
+<rect x="533" y="335" width="20" height="20" rx="0" class="wood"/>
+<path d="M541 132V335M545 132V335" class="ln"/>
+<rect x="188" y="249" width="28" height="36" rx="0" class="wood"/>
+<rect x="191" y="252" width="22" height="30" rx="0" class="paper"/>
+<circle cx="202" cy="263" r="5" class="wood"/>
+<path d="M194 280v-3q8-15 16 0v3Z" class="wood"/>
+<rect x="253" y="249" width="28" height="36" rx="0" class="wood"/>
+<rect x="256" y="252" width="22" height="30" rx="0" class="paper"/>
+<circle cx="267" cy="263" r="5" class="wood"/>
+<path d="M259 280v-3q8-15 16 0v3Z" class="wood"/>
+<rect x="438" y="249" width="28" height="36" rx="0" class="wood"/>
+<rect x="441" y="252" width="22" height="30" rx="0" class="paper"/>
+<circle cx="452" cy="263" r="5" class="wood"/>
+<path d="M444 280v-3q8-15 16 0v3Z" class="wood"/>
+<rect x="503" y="249" width="28" height="36" rx="0" class="wood"/>
+<rect x="506" y="252" width="22" height="30" rx="0" class="paper"/>
+<circle cx="517" cy="263" r="5" class="wood"/>
+<path d="M509 280v-3q8-15 16 0v3Z" class="wood"/>
+<path d="M313 229V160Q360 83 407 160V229Z" class="stone"/>
+<path d="M320 229V163Q360 98 400 163V229Z" class="paper"/>
+<circle cx="360" cy="154" r="15" class="trim"/>
+<circle cx="360" cy="154" r="10" class="paper"/>
+<path d="M360 145V154L366 159" class="inkline"/>
+<rect x="332" y="177" width="56" height="52" rx="0" class="wood"/>
+<rect x="336" y="181" width="20" height="42" rx="0" class="paper"/>
+<rect x="340" y="186" width="12" height="20" rx="0" class="ln"/>
+<rect x="340" y="210" width="12" height="9" rx="0" class="ln"/>
+<rect x="364" y="181" width="20" height="42" rx="0" class="paper"/>
+<rect x="368" y="186" width="12" height="20" rx="0" class="ln"/>
+<rect x="368" y="210" width="12" height="9" rx="0" class="ln"/>
+<path d="M315 187h8l-2 11h-4Z" class="gold"/>
+<path d="M319 198v12" class="inkline"/>
+<path d="M397 187h8l-2 11h-4Z" class="gold"/>
+<path d="M401 198v12" class="inkline"/>
+<path d="M360 119V89" class="inkline"/>
+<circle cx="360" cy="82" r="24" class="ln"/>
+<circle cx="360" cy="82" r="17" class="ln"/>
+<circle cx="360" cy="82" r="9" class="ln"/>
+<g transform="translate(360 82) rotate(0) scale(1)"><path d="M0-24V24" class="ln"/></g>
+<g transform="translate(360 82) rotate(30) scale(1)"><path d="M0-24V24" class="ln"/></g>
+<g transform="translate(360 82) rotate(60) scale(1)"><path d="M0-24V24" class="ln"/></g>
+<g transform="translate(360 82) rotate(90) scale(1)"><path d="M0-24V24" class="ln"/></g>
+<g transform="translate(360 82) rotate(120) scale(1)"><path d="M0-24V24" class="ln"/></g>
+<g transform="translate(360 82) rotate(150) scale(1)"><path d="M0-24V24" class="ln"/></g>
+<rect x="24" y="228" width="413" height="8" rx="0" class="topslab"/>
+<rect x="24" y="291" width="672" height="9" rx="0" class="midslab"/>
+<rect x="24" y="358" width="672" height="10" rx="0" class="footslab"/>
+<rect x="27" y="241" width="29" height="49" rx="0" class="wood"/>
+<path d="M28 246h26" class="ln"/>
+<path d="M32 248l1 7" class="ln"/>
+<path d="M37 248l1 7" class="ln"/>
+<path d="M42 248l1 7" class="ln"/>
+<path d="M47 248l1 7" class="ln"/>
+<path d="M28 256h26" class="ln"/>
+<path d="M32 258l1 7" class="ln"/>
+<path d="M37 258l1 7" class="ln"/>
+<path d="M42 258l1 7" class="ln"/>
+<path d="M47 258l1 7" class="ln"/>
+<path d="M28 266h26" class="ln"/>
+<path d="M32 268l1 7" class="ln"/>
+<path d="M37 268l1 7" class="ln"/>
+<path d="M42 268l1 7" class="ln"/>
+<path d="M47 268l1 7" class="ln"/>
+<path d="M28 276h26" class="ln"/>
+<path d="M32 278l1 7" class="ln"/>
+<path d="M37 278l1 7" class="ln"/>
+<path d="M42 278l1 7" class="ln"/>
+<path d="M47 278l1 7" class="ln"/>
+<path d="M28 286h26" class="ln"/>
+<path d="M32 288l1 7" class="ln"/>
+<path d="M37 288l1 7" class="ln"/>
+<path d="M42 288l1 7" class="ln"/>
+<path d="M47 288l1 7" class="ln"/>
+<rect x="61" y="241" width="29" height="49" rx="0" class="wood"/>
+<path d="M62 246h26" class="ln"/>
+<path d="M66 248l1 7" class="ln"/>
+<path d="M71 248l1 7" class="ln"/>
+<path d="M76 248l1 7" class="ln"/>
+<path d="M81 248l1 7" class="ln"/>
+<path d="M62 256h26" class="ln"/>
+<path d="M66 258l1 7" class="ln"/>
+<path d="M71 258l1 7" class="ln"/>
+<path d="M76 258l1 7" class="ln"/>
+<path d="M81 258l1 7" class="ln"/>
+<path d="M62 266h26" class="ln"/>
+<path d="M66 268l1 7" class="ln"/>
+<path d="M71 268l1 7" class="ln"/>
+<path d="M76 268l1 7" class="ln"/>
+<path d="M81 268l1 7" class="ln"/>
+<path d="M62 276h26" class="ln"/>
+<path d="M66 278l1 7" class="ln"/>
+<path d="M71 278l1 7" class="ln"/>
+<path d="M76 278l1 7" class="ln"/>
+<path d="M81 278l1 7" class="ln"/>
+<path d="M62 286h26" class="ln"/>
+<path d="M66 288l1 7" class="ln"/>
+<path d="M71 288l1 7" class="ln"/>
+<path d="M76 288l1 7" class="ln"/>
+<path d="M81 288l1 7" class="ln"/>
+<rect x="95" y="241" width="29" height="49" rx="0" class="wood"/>
+<path d="M96 246h26" class="ln"/>
+<path d="M100 248l1 7" class="ln"/>
+<path d="M105 248l1 7" class="ln"/>
+<path d="M110 248l1 7" class="ln"/>
+<path d="M115 248l1 7" class="ln"/>
+<path d="M96 256h26" class="ln"/>
+<path d="M100 258l1 7" class="ln"/>
+<path d="M105 258l1 7" class="ln"/>
+<path d="M110 258l1 7" class="ln"/>
+<path d="M115 258l1 7" class="ln"/>
+<path d="M96 266h26" class="ln"/>
+<path d="M100 268l1 7" class="ln"/>
+<path d="M105 268l1 7" class="ln"/>
+<path d="M110 268l1 7" class="ln"/>
+<path d="M115 268l1 7" class="ln"/>
+<path d="M96 276h26" class="ln"/>
+<path d="M100 278l1 7" class="ln"/>
+<path d="M105 278l1 7" class="ln"/>
+<path d="M110 278l1 7" class="ln"/>
+<path d="M115 278l1 7" class="ln"/>
+<path d="M96 286h26" class="ln"/>
+<path d="M100 288l1 7" class="ln"/>
+<path d="M105 288l1 7" class="ln"/>
+<path d="M110 288l1 7" class="ln"/>
+<path d="M115 288l1 7" class="ln"/>
+<rect x="129" y="241" width="29" height="49" rx="0" class="wood"/>
+<path d="M130 246h26" class="ln"/>
+<path d="M134 248l1 7" class="ln"/>
+<path d="M139 248l1 7" class="ln"/>
+<path d="M144 248l1 7" class="ln"/>
+<path d="M149 248l1 7" class="ln"/>
+<path d="M130 256h26" class="ln"/>
+<path d="M134 258l1 7" class="ln"/>
+<path d="M139 258l1 7" class="ln"/>
+<path d="M144 258l1 7" class="ln"/>
+<path d="M149 258l1 7" class="ln"/>
+<path d="M130 266h26" class="ln"/>
+<path d="M134 268l1 7" class="ln"/>
+<path d="M139 268l1 7" class="ln"/>
+<path d="M144 268l1 7" class="ln"/>
+<path d="M149 268l1 7" class="ln"/>
+<path d="M130 276h26" class="ln"/>
+<path d="M134 278l1 7" class="ln"/>
+<path d="M139 278l1 7" class="ln"/>
+<path d="M144 278l1 7" class="ln"/>
+<path d="M149 278l1 7" class="ln"/>
+<path d="M130 286h26" class="ln"/>
+<path d="M134 288l1 7" class="ln"/>
+<path d="M139 288l1 7" class="ln"/>
+<path d="M144 288l1 7" class="ln"/>
+<path d="M149 288l1 7" class="ln"/>
+<rect x="163" y="241" width="29" height="49" rx="0" class="wood"/>
+<path d="M164 246h26" class="ln"/>
+<path d="M168 248l1 7" class="ln"/>
+<path d="M173 248l1 7" class="ln"/>
+<path d="M178 248l1 7" class="ln"/>
+<path d="M183 248l1 7" class="ln"/>
+<path d="M164 256h26" class="ln"/>
+<path d="M168 258l1 7" class="ln"/>
+<path d="M173 258l1 7" class="ln"/>
+<path d="M178 258l1 7" class="ln"/>
+<path d="M183 258l1 7" class="ln"/>
+<path d="M164 266h26" class="ln"/>
+<path d="M168 268l1 7" class="ln"/>
+<path d="M173 268l1 7" class="ln"/>
+<path d="M178 268l1 7" class="ln"/>
+<path d="M183 268l1 7" class="ln"/>
+<path d="M164 276h26" class="ln"/>
+<path d="M168 278l1 7" class="ln"/>
+<path d="M173 278l1 7" class="ln"/>
+<path d="M178 278l1 7" class="ln"/>
+<path d="M183 278l1 7" class="ln"/>
+<path d="M164 286h26" class="ln"/>
+<path d="M168 288l1 7" class="ln"/>
+<path d="M173 288l1 7" class="ln"/>
+<path d="M178 288l1 7" class="ln"/>
+<path d="M183 288l1 7" class="ln"/>
+<rect x="571" y="257" width="20" height="34" rx="0" class="wood"/>
+<rect x="574" y="261" width="14" height="10" rx="0" class="paper"/>
+<rect x="597" y="257" width="20" height="34" rx="0" class="wood"/>
+<rect x="600" y="261" width="14" height="10" rx="0" class="paper"/>
+<rect x="623" y="257" width="20" height="34" rx="0" class="wood"/>
+<rect x="626" y="261" width="14" height="10" rx="0" class="paper"/>
+<rect x="649" y="257" width="20" height="34" rx="0" class="wood"/>
+<rect x="652" y="261" width="14" height="10" rx="0" class="paper"/>
+<rect x="675" y="257" width="20" height="34" rx="0" class="wood"/>
+<rect x="678" y="261" width="14" height="10" rx="0" class="paper"/>
+<path d="M45 228H126V291H45Z" class="paper"/>
+<rect x="48" y="228" width="75" height="61" rx="0" class="stairs"/>
+<path d="M53 228v61" class="ln"/>
+<path d="M58 228v61" class="ln"/>
+<path d="M63 228v61" class="ln"/>
+<path d="M68 228v61" class="ln"/>
+<path d="M73 228v61" class="ln"/>
+<path d="M78 228v61" class="ln"/>
+<path d="M83 228v61" class="ln"/>
+<path d="M88 228v61" class="ln"/>
+<path d="M93 228v61" class="ln"/>
+<path d="M98 228v61" class="ln"/>
+<path d="M103 228v61" class="ln"/>
+<path d="M108 228v61" class="ln"/>
+<path d="M113 228v61" class="ln"/>
+<path d="M118 228v61" class="ln"/>
+<path d="M45 226L128 290M582 291L665 356" class="wall"/>
+<path d="M191 292V276" class="inkline"/>
+<path d="M204 292V276" class="inkline"/>
+<path d="M217 292V276" class="inkline"/>
+<path d="M230 292V276" class="inkline"/>
+<path d="M243 292V276" class="inkline"/>
+<path d="M256 292V276" class="inkline"/>
+<path d="M269 292V276" class="inkline"/>
+<path d="M282 292V276" class="inkline"/>
+<path d="M295 292V276" class="inkline"/>
+<path d="M308 292V276" class="inkline"/>
+<path d="M321 292V276" class="inkline"/>
+<path d="M334 292V276" class="inkline"/>
+<path d="M347 292V276" class="inkline"/>
+<path d="M360 292V276" class="inkline"/>
+<path d="M373 292V276" class="inkline"/>
+<path d="M386 292V276" class="inkline"/>
+<path d="M399 292V276" class="inkline"/>
+<path d="M412 292V276" class="inkline"/>
+<path d="M425 292V276" class="inkline"/>
+<path d="M438 292V276" class="inkline"/>
+<path d="M451 292V276" class="inkline"/>
+<path d="M464 292V276" class="inkline"/>
+<path d="M477 292V276" class="inkline"/>
+<path d="M490 292V276" class="inkline"/>
+<path d="M503 292V276" class="inkline"/>
+<path d="M516 292V276" class="inkline"/>
+<path d="M529 292V276" class="inkline"/>
+<path d="M183 276H537M183 280H537" class="inkline"/>
+<rect x="193" y="271" width="8" height="20" rx="0" class="wood"/>
+<circle cx="197" cy="269" r="4" class="trim"/>
+<rect x="269" y="271" width="8" height="20" rx="0" class="wood"/>
+<circle cx="273" cy="269" r="4" class="trim"/>
+<rect x="355" y="271" width="8" height="20" rx="0" class="wood"/>
+<circle cx="359" cy="269" r="4" class="trim"/>
+<rect x="441" y="271" width="8" height="20" rx="0" class="wood"/>
+<circle cx="445" cy="269" r="4" class="trim"/>
+<rect x="518" y="271" width="8" height="20" rx="0" class="wood"/>
+<circle cx="522" cy="269" r="4" class="trim"/>
+<path d="M191 355V336q45-66 90 0V355" class="inner"/>
+<path d="M439 355V336q45-66 90 0V355" class="inner"/>
+<path d="M313 356V337Q360 265 407 337V356Z" class="carpet"/>
+<path d="M323 356V336Q360 284 397 336V356" class="inkline"/>
+<path d="M322 356v-16" class="ln"/>
+<path d="M346 356v-16" class="ln"/>
+<path d="M370 356v-16" class="ln"/>
+<path d="M394 356v-16" class="ln"/>
+<rect x="50" y="322" width="17" height="34" rx="0" class="wood"/>
+<rect x="54" y="325" width="9" height="10" rx="0" class="paper"/>
+<rect x="80" y="322" width="17" height="34" rx="0" class="wood"/>
+<rect x="84" y="325" width="9" height="10" rx="0" class="paper"/>
+<rect x="110" y="322" width="17" height="34" rx="0" class="wood"/>
+<rect x="114" y="325" width="9" height="10" rx="0" class="paper"/>
+<rect x="140" y="322" width="17" height="34" rx="0" class="wood"/>
+<rect x="144" y="325" width="9" height="10" rx="0" class="paper"/>
+<rect x="560" y="328" width="8" height="27" rx="0" class="wood"/>
+<rect x="558" y="322" width="12" height="6" rx="0" class="trim"/>
+<rect x="580" y="328" width="8" height="27" rx="0" class="wood"/>
+<rect x="578" y="322" width="12" height="6" rx="0" class="trim"/>
+<rect x="650" y="328" width="8" height="27" rx="0" class="wood"/>
+<rect x="648" y="322" width="12" height="6" rx="0" class="trim"/>
+<rect x="670" y="328" width="8" height="27" rx="0" class="wood"/>
+<rect x="668" y="322" width="12" height="6" rx="0" class="trim"/>
+<path d="M559 334H684M566 334V355M675 334V355" class="inner"/>
+<path d="M360 347H658L615 314" class="r0"/>
+<g transform="translate(452 347) rotate(0) scale(1)"><path d="M-6-6L1 0L-6 6" class="r0"/></g>
+<g transform="translate(581 347) rotate(0) scale(1)"><path d="M-6-6L1 0L-6 6" class="r0"/></g>
+<path d="M615 314L570 280H133L87 246" class="r1"/>
+<g transform="translate(541 280) rotate(180) scale(1)"><path d="M-6-6L1 0L-6 6" class="r1"/></g>
+<g transform="translate(384 280) rotate(180) scale(1)"><path d="M-6-6L1 0L-6 6" class="r1"/></g>
+<g transform="translate(222 280) rotate(180) scale(1)"><path d="M-6-6L1 0L-6 6" class="r1"/></g>
+<path d="M87 246L49 216H360" class="r2"/>
+<g transform="translate(131 216) rotate(0) scale(1)"><path d="M-6-6L1 0L-6 6" class="r2"/></g>
+<g transform="translate(248 216) rotate(0) scale(1)"><path d="M-6-6L1 0L-6 6" class="r2"/></g>
+<circle cx="360" cy="347" r="8" class="start"/>
+<rect x="352" y="209" width="16" height="15" rx="0" class="exit"/>
+<text x="101" y="191" text-anchor="middle" class="lab full">Gallery</text>
+<text x="620" y="211" text-anchor="middle" class="lab full">Cleaners’</text>
+<text x="620" y="229" text-anchor="middle" class="lab full">quarters</text>
+<text x="107" y="408" text-anchor="middle" class="lab full">Library stair</text>
+<text x="360" y="408" text-anchor="middle" class="lab full">Entrance</text>
+<text x="611" y="408" text-anchor="middle" class="lab full">Dining &amp; prep</text>
+<text x="107" y="429" text-anchor="middle" class="sub full">+6 to +12 m</text>
+<text x="360" y="429" text-anchor="middle" class="sub full">Ground floor</text>
+<text x="611" y="429" text-anchor="middle" class="sub full">0 to +6 m</text>
+<path d="M107 389V373M360 389V373M611 389V373" class="ln"/>
+<text x="101" y="205" text-anchor="middle" class="key mini">+12 m</text>
+<text x="620" y="220" text-anchor="middle" class="key mini">+6 m</text>
+<text x="360" y="409" text-anchor="middle" class="key mini">0 m</text>
+</g></svg>

@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>maidgame · Marquise Mansion · Level plans</title>
+<style>
+  :root {
+    --ink:#182f3b; --muted:#526772; --line:#d1dcda; --paper:#fffefa;
+    --teal:#007d71; --blue:#1667bd; --ground:#e9efed; --mono:Consolas,"Courier New",monospace;
+    font:15px/1.45 "Segoe UI",Arial,sans-serif; color:var(--ink); background:var(--ground);
+  }
+  * { box-sizing:border-box }
+  body,h1,h2,h3,p { margin:0 }
+  body:has(dialog[open]) { overflow:hidden }
+  a { color:inherit; text-decoration:none }
+  button,select { font:inherit; color:inherit; background:none; cursor:pointer; border:0; padding:0 }
+  a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible {
+    outline:3px solid #2783da; outline-offset:3px; border-radius:4px;
+  }
+  button:disabled { opacity:.4; cursor:default }
+  [hidden] { display:none!important }
+  svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.75;
+    stroke-linecap:round; stroke-linejoin:round; flex-shrink:0; vertical-align:middle }
+  .wrap { width:min(100% - clamp(32px,6vw,120px),1840px); margin-inline:auto }
+  .mast { background:var(--paper); border-bottom:1px solid #c4d1cf }
+  .bar,.actions,nav,.line,h2,h3,.tools,.links,.control,.identity { display:flex; align-items:center }
+  .bar,.line,.links { justify-content:space-between; gap:12px }
+  .bar { padding-block:24px 20px }
+  .identity { gap:15px }
+  .identity svg { width:45px; height:49px; color:var(--teal); stroke-width:2.4 }
+  .kicker,.version,.section-id,.badge,.count { font:700 13px/1.2 var(--mono); letter-spacing:.065em }
+  .kicker { color:var(--teal); font-size:12px; letter-spacing:.15em }
+  h1 { font-size:clamp(23px,2.25vw,34px); line-height:1.17; letter-spacing:-.04em; font-weight:700; margin-top:3px }
+  .actions,.tools { gap:8px }
+  .control { justify-content:center; gap:8px; min-height:38px; padding:7px 13px;
+    border-radius:7px; border:1px solid #c3d0ce; font-size:14px; font-weight:600; white-space:nowrap }
+  .control:hover:not(:disabled),.edit:hover,summary:hover { color:var(--teal); background:#e6f4ef }
+  .primary { background:#173d43; border-color:#173d43; color:white }
+  .primary:hover:not(:disabled) { background:#006f65; color:white }
+  .icon { width:36px; min-height:35px; padding:5px }
+  .simple { border-color:transparent; color:var(--muted) }
+  nav { gap:clamp(18px,2.6vw,44px); overflow:auto; scrollbar-width:none }
+  nav button { display:flex; align-items:center; gap:8px; font-weight:600; font-size:14px;
+    color:var(--muted); border-bottom:3px solid transparent; white-space:nowrap; padding:8px 0 12px }
+  nav button[aria-pressed=true],nav button:hover { color:var(--teal); border-color:var(--teal) }
+  nav button:focus-visible { outline-offset:-3px }
+  .count { font-size:11px; padding:3px 6px; background:#edf1f0; border-radius:5px; letter-spacing:0 }
+  [aria-pressed=true] .count { background:#d9f1eb }
+  section { margin-top:28px; margin-bottom:40px }
+  .line { margin-bottom:16px; min-height:32px }
+  .line::after { content:""; height:1px; flex:1; background:#c8d5d2 }
+  h2 { gap:11px; font-size:21px; line-height:1.25; letter-spacing:-.025em; font-weight:650 }
+  .section-id { color:#637b80; font-size:14px }
+  #notes-toggle { order:1; font-size:14px; font-weight:600; color:var(--teal); padding:5px 0 5px 6px }
+  #notes-toggle[aria-expanded=true] svg { transform:rotate(180deg) }
+  #notes { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; padding:18px 22px; margin-bottom:18px;
+    background:var(--paper); border:1px solid var(--line); border-radius:10px; font-size:14px; color:var(--muted) }
+  #notes b { display:block; color:var(--ink); margin-bottom:5px; font-size:16px }
+  .grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:18px }
+  article { display:flex; flex-direction:column; background:var(--paper); border-radius:10px;
+    box-shadow:0 1px 3px #153e4110; border:1px solid #c6d3d1; padding:0 16px; min-width:0 }
+  article.current { border-color:var(--teal); box-shadow:0 0 0 1px var(--teal) }
+  article:hover { border-color:#77a39f; box-shadow:0 4px 14px #153e4112 }
+  h3 { min-height:55px; gap:10px; font-size:17px; line-height:1.2; font-weight:660;
+    letter-spacing:-.02em; border-bottom:1px solid var(--line); padding-block:10px }
+  .version { color:var(--blue); font-size:14px }
+  .current .version,.badge { color:var(--teal) }
+  .badge { margin-left:auto; font-size:10.5px; letter-spacing:.055em; padding:4px 6px; border-radius:4px; background:#e1f4ed }
+  .preview { display:grid; place-items:center; width:100%; position:relative; cursor:zoom-in; margin:10px 0 }
+  .preview img { width:100%; height:clamp(245px,23.5vw,385px); object-fit:contain; min-width:0 }
+  #studies .preview img { height:clamp(175px,15vw,320px) }
+  .expand { position:absolute; right:0; bottom:0; background:#fffefaf5; border:1px solid var(--line);
+    color:var(--teal); padding:6px; border-radius:6px; opacity:0 }
+  .preview:is(:hover,:focus-visible) .expand { opacity:1 }
+  article p { flex:1; font-size:14px; color:#445b65; padding:11px 0; border-top:1px solid var(--line) }
+  .links { padding:7px 0; min-height:44px; border-top:1px solid #e2e9e7; gap:5px }
+  .file { font:12px/1.4 var(--mono); color:#47616a; display:flex; align-items:center; gap:4px; min-width:0 }
+  .file span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+  .file svg { width:14px; height:14px }
+  .file:hover,footer a:hover { color:var(--teal); text-decoration:underline }
+  .edit { display:inline-flex; align-items:center; gap:6px; padding:5px 6px; color:var(--teal); border-radius:5px;
+    font-size:13px; font-weight:600; white-space:nowrap }
+  .edit svg { width:15px; height:15px }
+  footer { border-top:1px solid #c3d1cf; padding:20px 0 35px; color:var(--muted); font-size:14px }
+  footer a { font-weight:600 }
+  dialog { width:calc(100% - 40px); height:calc(100dvh - 40px); max-width:2000px; max-height:none;
+    border:none; border-radius:12px; background:var(--ground); color:var(--ink); padding:0; overflow:auto }
+  dialog::backdrop { background:#112c36b8 }
+  dialog[open] { display:flex; flex-direction:column }
+  .viewer-top { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:12px 18px;
+    background:var(--paper); border-bottom:1px solid var(--line); flex-wrap:wrap }
+  .viewer-top strong { font-size:17px }
+  .panes { flex:1; display:flex; min-height:0; gap:12px; padding:12px }
+  .pane { flex:1; min-width:0; border:1px solid #c9d4d2; border-radius:8px; overflow:hidden;
+    background:var(--paper); display:flex; flex-direction:column }
+  .pane header { display:flex; gap:8px; align-items:center; padding:10px 14px; border-bottom:1px solid var(--line) }
+  .pane select { min-width:0; max-width:375px; padding:6px 24px 6px 8px;
+    font-size:16px; font-weight:600; border-radius:6px; border:1px solid var(--line); text-overflow:ellipsis }
+  .pane .edit { margin-left:auto }
+  .sheet { position:relative; flex:1; display:grid; overflow:auto; min-height:0;
+    background:radial-gradient(#cbd6d3 1px,transparent 1.2px) 0 0/18px 18px,#edf2f0 }
+  .sheet img { display:block; width:100%; height:100%; position:absolute; object-fit:contain;
+    cursor:zoom-in; user-select:none; touch-action:pan-x pan-y pinch-zoom }
+  .sheet.zoomed img { cursor:grab }
+  .sheet.dragging img { cursor:grabbing }
+  .pane .links { padding:8px 16px; border-top:1px solid var(--line) }
+  .pane .links .file { font-size:13px }
+  .pane .tools { gap:5px }
+  .zoom { min-width:55px; font:600 13px var(--mono); padding:7px 4px }
+  #notice { position:fixed; bottom:18px; left:50%; transform:translateX(-50%); color:#fff;
+    background:#173d43; border-radius:7px; padding:9px 16px; font-size:14px }
+  @media(min-width:1560px) { #mansion .grid { grid-template-columns:repeat(5,minmax(0,1fr)) } }
+  @media(max-width:1180px) { .grid { grid-template-columns:repeat(3,minmax(0,1fr)) }
+    .preview img { height:30vw } #studies .preview img { height:20vw } }
+  @media(max-width:890px) {
+    .grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px }
+    .preview img { height:45vw } #studies .preview img { height:30vw }
+    .bar .simple span,.pane .edit span { display:none }
+    .bar .simple { padding:6px } #notes { grid-template-columns:1fr }
+    .panes:has(.pane:nth-child(2)) { flex-direction:column; overflow:auto }
+    .panes:has(.pane:nth-child(2)) .pane { flex:none; min-height:72dvh }
+  }
+  @media(max-width:610px) {
+    .identity { gap:9px } .identity svg { width:31px; height:36px }
+    .kicker { font-size:10px } .bar { padding:16px 0 10px; gap:6px }
+    nav { gap:16px } nav button { gap:4px; font-size:13px }
+    .count { display:none } .actions { gap:4px }
+    .actions .control { min-height:35px; width:35px; padding:6px }
+    .actions span,.viewer-top strong { display:none }
+    h2 { font-size:18px; gap:6px } .section-id { font-size:12px }
+    .line { gap:4px; margin-bottom:10px } section { margin:16px 0 28px }
+    #notes-toggle { font-size:13px }
+    .grid { grid-template-columns:minmax(0,1fr) }
+    .preview img { height:min(96vw,460px) } #studies .preview img { height:60vw }
+    dialog { width:100%; height:100dvh; border-radius:0 }
+    .panes { padding:5px } .viewer-top { padding:8px; justify-content:flex-end }
+    .pane header { padding:8px; gap:4px } .pane select { font-size:14px; flex:1; padding:7px 2px }
+    .pane .links { padding:8px } .pane .links .file { font-size:11px }
+  }
+  @media print {
+    .actions,nav,.links,#notes-toggle,.expand,footer { display:none }
+    .wrap { width:100% } .grid { grid-template-columns:repeat(2,1fr) }
+    article { break-inside:avoid } .preview img { height:280px } body { background:white }
+  }
+</style>
+</head>
+<body>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0">
+  <defs>
+    <symbol id="edit" viewBox="0 0 24 24"><path d="m15 5 4 4M4 16 17 3a1.5 1.5 0 0 1 2 0l2 2a1.5 1.5 0 0 1 0 2L8 20l-5 1z"/></symbol>
+    <symbol id="open" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6M14 4h6v6M20 14v6h-6M10 20H4v-6"/></symbol>
+    <symbol id="pair" viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="16" rx="1.5"/><rect x="14" y="4" width="7" height="16" rx="1.5"/></symbol>
+    <symbol id="reload" viewBox="0 0 24 24"><path d="M20 10a8.2 8.2 0 1 0-.4 5M20 4v6h-6"/></symbol>
+    <symbol id="less" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="more" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+  </defs>
+</svg>
+<header class="mast">
+  <div class="wrap">
+    <div class="bar">
+      <div class="identity">
+        <svg viewBox="0 0 44 48" aria-hidden="true"><path d="m2 13 20-10 20 10-20 10Z" fill="#c0ebe0"/><path d="m2 23 20 10 20-10M2 33l20 10 20-10"/><path d="m12 13 10-5 10 5-10 5Z" fill="#007d71"/></svg>
+        <div><div class="kicker">MAIDGAME / LEVEL 01</div><h1>Marquise Mansion</h1></div>
+      </div>
+      <div class="actions">
+        <a class="control simple" id="edit-page" hidden title="Edit titles and captions in VS Code" aria-label="Edit page in VS Code"><svg><use href="#edit"/></svg><span>Edit page</span></a>
+        <button class="control" id="refresh" title="Reload SVGs from disk" aria-label="Reload SVGs"><svg><use href="#reload"/></svg><span>Reload SVGs</span></button>
+        <button class="control primary" id="compare" title="Compare plans" aria-label="Compare plans"><svg><use href="#pair"/></svg><span>Compare</span></button>
+      </div>
+    </div>
+    <nav aria-label="Plan groups">
+      <button data-filter="all" aria-pressed="true">All plans</button>
+      <button data-filter="mansion" aria-pressed="false">Mansion</button>
+      <button data-filter="studies" aria-pressed="false">Studies</button>
+      <button data-filter="references" aria-pressed="false">References</button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <!-- Each article is one plan. Edit its title and caption here. The drawing lives in the SVG
+       named by img src. To add another plan, copy an article, give it a unique id and change src.
+       Move class="current" to the latest plan. Counts and comparison choices update automatically. -->
+  <section id="mansion">
+    <div class="line">
+      <h2><span class="section-id">01</span>Mansion revisions</h2>
+      <button id="notes-toggle" aria-controls="notes" aria-expanded="false">V10 notes <svg><path d="m4 7 5 5 5-5"/></svg></button>
+    </div>
+    <div id="notes" hidden>
+      <p><b style="color:#186cc3">1 · Main route</b>Climb the spiral stairs and cross the portrait gallery. The 8 m drop at A is one-way. From the main hall, ride the ventilator 6 m up to the library corridor.</p>
+      <p><b style="color:#007a6f">2 · Library</b>Follow the corridor down the steps into the stacks. Take the west stairs or wall-jump up the book lift to collect the cellar key.</p>
+      <p><b style="color:#bd5418">3 · Wash cellar</b>Take the chute back to the hall. Walk under the corridor and unlock the door at B. On the lower plan, descend to the wash cellar and follow the sewers to the catacombs.</p>
+    </div>
+    <div class="grid">
+      <article id="V10" class="current">
+        <h3>Ventilator boost</h3>
+        <img src="maidgame-iterations/mansion/v10-ventilator-boost.svg" alt="Three stacked plans. The spiral stairs lead into the portrait gallery on the top plan. A marks the one-way 8 m drop into the main hall. B leads down to the wash cellar and sewers.">
+        <p>Drop from the portrait gallery at A. Ride the hall ventilator to the library, collect the key and take the chute back to the cellar door at B.</p>
+      </article>
+      <article id="V9">
+        <h3>Marquise Mansion</h3>
+        <img src="maidgame-iterations/mansion/v9-marquise-mansion.svg" alt="Main route, library and wash cellar">
+        <p>Cross the hall to the library. Take the stairs or wall-jump to the key, then drop back into the hall to unlock the wash cellar.</p>
+      </article>
+      <article id="V8A">
+        <h3>Main route</h3>
+        <img src="maidgame-iterations/mansion/v8a-main-route.svg" alt="Mansion route to the catacombs">
+        <p>Follow the bridge to 1. Continue on V8B, then return at 2 with the cellar key.</p>
+      </article>
+      <article id="V8B">
+        <h3>Library &amp; key room</h3>
+        <img src="maidgame-iterations/mansion/v8b-library-key-room.svg" alt="Library wall jump and key room">
+        <p>Enter at 1, wall-jump to the key inside the library and step onto the upper landing at 2.</p>
+      </article>
+      <article id="V7">
+        <h3>Cellar key</h3>
+        <img src="maidgame-iterations/mansion/v7-cellar-key.svg" alt="Library traps, cellar and sewer route">
+        <p>Pass the library traps, take the key and drop into the main hall to open the cellar.</p>
+      </article>
+      <article id="V6">
+        <h3>Library keys</h3>
+        <img src="maidgame-iterations/mansion/v6-library-keys.svg" alt="Two keys in the library">
+        <p>Jump into the grand hall. Cross the linen bridge and collect both library keys to unlock the upper landing.</p>
+      </article>
+      <article id="V5">
+        <h3>Library fork</h3>
+        <img src="maidgame-iterations/mansion/v5-library-fork.svg" alt="Two paths to the catacombs">
+        <p>Drop into the main hall or take the library. Both paths lead underground to the catacombs.</p>
+      </article>
+      <article id="V4">
+        <h3>Balcony jump</h3>
+        <img src="maidgame-iterations/mansion/v4-balcony-jump.svg" alt="Balcony drop and river exit">
+        <p>Start inside. Jump from the gallery into the wash cellar and follow the drain to the river.</p>
+      </article>
+      <article id="V3">
+        <h3>Hidden descent</h3>
+        <img src="maidgame-iterations/mansion/v3-mansion-and-cellar.svg" alt="Mansion chute and cellar escape">
+        <p>Follow V2 to the gallery. Drop 18 m down the chute and escape beneath the front steps.</p>
+      </article>
+      <article id="V2">
+        <h3>Spiral stair room</h3>
+        <img src="maidgame-iterations/mansion/v2-spiral-stair-room.svg" alt="Spiral stairs leading to the gallery">
+        <p>The spiral replaces the library stairs. The route still ends above the entrance.</p>
+      </article>
+      <article id="V1">
+        <h3>Library climb</h3>
+        <img src="maidgame-iterations/mansion/v1-library-climb.svg" alt="Original mansion floor plan and section">
+        <p>Cross the hall at floor level and again by bridge. Climb the library stairs to the gallery.</p>
+      </article>
+    </div>
+  </section>
+  <section id="studies">
+    <div class="line"><h2><span class="section-id">02</span>Early route studies</h2></div>
+    <div class="grid">
+      <article id="A">
+        <h3>The Bell Foundry</h3>
+        <img src="maidgame-iterations/studies/a-the-bell-foundry.svg" alt="Press room and furnace arena">
+        <p>Climb the wall to the press room and drop into the furnace arena.</p>
+      </article>
+      <article id="B">
+        <h3>The Pump House</h3>
+        <img src="maidgame-iterations/studies/b-the-pump-house.svg" alt="Pump yard and return route">
+        <p>Get the key and return to the pump yard from above.</p>
+      </article>
+      <article id="C">
+        <h3>Ash Chapel</h3>
+        <img src="maidgame-iterations/studies/c-ash-chapel.svg" alt="Gallery and crypt routes">
+        <p>Cross the gallery or enter the crypt. Both lead to the nave.</p>
+      </article>
+      <article id="D">
+        <h3>The Sinkhole</h3>
+        <img src="maidgame-iterations/studies/d-the-sinkhole.svg" alt="Three drops into the pit">
+        <p>Circle the rim and drop three times to reach the pit.</p>
+      </article>
+    </div>
+  </section>
+  <section id="references">
+    <div class="line"><h2><span class="section-id">03</span>Reference plans</h2></div>
+    <div class="grid">
+      <article id="R1">
+        <h3>ULTRAKILL · 0-1</h3>
+        <img src="maidgame-iterations/references/ultrakill-0-1.svg" alt="Into the Fire floor plan">
+        <p>Into the Fire</p>
+      </article>
+      <article id="R2">
+        <h3>DUSK · E1M1</h3>
+        <img src="maidgame-iterations/references/dusk-e1m1.svg" alt="Head Cheese floor plan">
+        <p>Head Cheese</p>
+      </article>
+      <article id="R3">
+        <h3>Quake · E1M1</h3>
+        <img src="maidgame-iterations/references/quake-e1m1.svg" alt="The Slipgate Complex floor plan">
+        <p>The Slipgate Complex</p>
+      </article>
+      <article id="R4">
+        <h3>Quake · START</h3>
+        <img src="maidgame-iterations/references/quake-start.svg" alt="Introduction floor plan">
+        <p>Introduction</p>
+      </article>
+    </div>
+  </section>
+</main>
+<footer class="wrap">
+  Open a filename to view its SVG. Edit the files in <code>maidgame-iterations/</code>, then reload the previews.
+  <a href="#top">Back to top ↑</a>
+</footer>
+<div id="notice" role="status" hidden></div>
+<dialog id="viewer" aria-labelledby="mode">
+  <div class="viewer-top">
+    <strong id="mode">Plan viewer</strong>
+    <div class="tools">
+      <button id="toggle" class="control"><svg><use href="#pair"/></svg><span>Compare</span></button>
+      <button id="reload-open" class="control icon" title="Reload SVGs" aria-label="Reload SVGs"><svg><use href="#reload"/></svg></button>
+      <button id="close" class="control icon" title="Close (Esc)" aria-label="Close"><svg><path d="m4 4 10 10 M14 4 4 14"/></svg></button>
+    </div>
+  </div>
+  <div class="panes"></div>
+</dialog>
+<template id="pane-template">
+  <div class="pane">
+    <header>
+      <select></select>
+      <a class="edit" title="Edit SVG in VS Code"><svg><use href="#edit"/></svg><span>Edit in VS Code</span></a>
+    </header>
+    <div class="sheet"><img draggable="false" alt=""></div>
+    <div class="links">
+      <a class="file" target="_blank" rel="noopener"><span></span><svg><use href="#open"/></svg></a>
+      <div class="tools">
+        <button class="control icon minus" aria-label="Zoom out"><svg><use href="#less"/></svg></button>
+        <button class="zoom" title="Fit plan to window" aria-label="Fit plan to window">Fit</button>
+        <button class="control icon plus" aria-label="Zoom in"><svg><use href="#more"/></svg></button>
+      </div>
+    </div>
+  </div>
+</template>
+<script>
+// Use the article list above as the only catalogue. Relative images also work from file://.
+const $ = id => document.getElementById(id);
+const viewer = $('viewer'), panes = viewer.querySelector('.panes');
+const local = location.protocol === 'file:';
+function editorLink(link, path) {
+  link.hidden = !local;
+  if (local) link.href = 'vscode://file' + new URL(path, location.href).pathname;
+}
+editorLink($('edit-page'), location.href);
+
+const plans = [...document.querySelectorAll('main article')].map(card => {
+  const title = card.querySelector('h3'), img = card.querySelector('img');
+  const name = card.id + ' · ' + title.textContent, path = img.getAttribute('src');
+  const version = document.createElement('span');
+  version.textContent = card.id;
+  version.className = 'version';
+  title.prepend(version);
+  if (card.classList.contains('current')) title.insertAdjacentHTML('beforeend','<span class="badge">CURRENT</span>');
+  const preview = document.createElement('button');
+  preview.className = 'preview';
+  preview.setAttribute('aria-label','View ' + name);
+  img.replaceWith(preview);
+  preview.append(img);
+  preview.insertAdjacentHTML('beforeend','<span class="expand"><svg><use href="#expand"/></svg></span>');
+  preview.onclick = () => show([card.id]);
+  const links = document.createElement('div');
+  links.className = 'links';
+  links.innerHTML = '<a class="file" target="_blank" rel="noopener"><span></span><svg><use href="#open"/></svg></a>' +
+    '<a class="edit" title="Edit SVG in VS Code"><svg><use href="#edit"/></svg>Edit</a>';
+  card.append(links);
+  setLinks(links, path);
+  return { id:card.id, name, path, img, card };
+});
+function setLinks(container, path) {
+  const file = container.querySelector('.file'), edit = container.querySelector('.edit');
+  file.href = path;
+  file.title = path;
+  file.querySelector('span').textContent = path.split('/').pop();
+  editorLink(edit, path);
+  edit.setAttribute('aria-label','Edit ' + file.textContent + ' in VS Code');
+}
+
+const sections = [...document.querySelectorAll('main section')];
+const filters = document.querySelectorAll('nav button');
+for (const button of filters) {
+  const group = button.dataset.filter;
+  const count = (group === 'all' ? document : $(group)).querySelectorAll('article').length;
+  button.insertAdjacentHTML('beforeend','<span class="count">' + count + '</span>');
+  button.onclick = () => {
+    for (const b of filters) b.setAttribute('aria-pressed', b === button);
+    for (const s of sections) s.hidden = group !== 'all' && s.id !== group;
+  };
+}
+$('notes-toggle').onclick = () => {
+  $('notes').hidden = !$('notes').hidden;
+  $('notes-toggle').setAttribute('aria-expanded', !$('notes').hidden);
+};
+
+let selected = [], revision = 0, noticeTimer;
+const current = document.querySelector('article.current')?.id || plans[0].id;
+function show(ids) {
+  selected = ids;
+  const pair = ids.length === 2;
+  $('mode').textContent = pair ? 'Compare plans' : 'Plan viewer';
+  $('toggle').querySelector('span').textContent = pair ? 'Single plan' : 'Compare';
+  panes.replaceChildren(...ids.map(createPane));
+  if (!viewer.open) viewer.showModal();
+}
+function compare(id) {
+  const other = plans.find(p => p.id !== id && !p.card.closest('section').hidden) || plans.find(p => p.id !== id);
+  if (other) show([id,other.id]);
+}
+$('compare').onclick = () => compare(plans.find(p => !p.card.closest('section').hidden)?.id || current);
+$('toggle').onclick = () => selected.length === 2 ? show([selected[0]]) : compare(selected[0]);
+$('close').onclick = () => viewer.close();
+viewer.addEventListener('click', e => { if (e.target === viewer) viewer.close(); });
+viewer.addEventListener('close', () => {
+  if (!viewer.open) panes.replaceChildren();
+});
+
+function createPane(id, index) {
+  const pane = $('pane-template').content.firstElementChild.cloneNode(true);
+  const select = pane.querySelector('select'), sheet = pane.querySelector('.sheet'), img = sheet.querySelector('img');
+  const minus = pane.querySelector('.minus'), plus = pane.querySelector('.plus'), fit = pane.querySelector('.zoom');
+  const plan = plans.find(p => p.id === id);
+  select.setAttribute('aria-label','Plan ' + (index+1));
+  for (const p of plans) select.add(new Option(p.name, p.id));
+  select.value = id;
+  select.onchange = () => {
+    const next = selected.slice();
+    if (next[1-index] === select.value) next[1-index] = id;
+    next[index] = select.value;
+    show(next);
+    panes.children[index].querySelector('select').focus();
+  };
+  setLinks(pane, plan.path);
+  img.src = plan.img.src;
+  img.alt = plan.name;
+  let scale = 1, drag;
+  function zoom(value, x = sheet.clientWidth/2, y = sheet.clientHeight/2) {
+    const old = scale;
+    scale = Math.min(5,Math.max(1,value));
+    const left = (sheet.scrollLeft+x)*scale/old-x, top = (sheet.scrollTop+y)*scale/old-y;
+    img.style.width = img.style.height = scale*100 + '%';
+    sheet.classList.toggle('zoomed',scale > 1);
+    sheet.scrollTo(left,top);
+    minus.disabled = scale === 1;
+    plus.disabled = scale === 5;
+    fit.textContent = scale === 1 ? 'Fit' : Math.round(scale*100) + '%';
+  }
+  minus.disabled = true;
+  minus.onclick = () => zoom(scale/1.4);
+  plus.onclick = () => zoom(scale*1.4);
+  fit.onclick = () => zoom(1);
+  sheet.onpointerdown = e => {
+    if (e.button !== 0 || e.pointerType === 'touch') return;
+    sheet.setPointerCapture(e.pointerId);
+    drag = {x:e.clientX,y:e.clientY,left:sheet.scrollLeft,top:sheet.scrollTop,moved:false};
+  };
+  sheet.onpointermove = e => {
+    if (!drag) return;
+    const dx = drag.x-e.clientX, dy = drag.y-e.clientY;
+    if (Math.hypot(dx,dy) > 4) drag.moved = true;
+    if (drag.moved && scale > 1) {
+      sheet.classList.add('dragging');
+      sheet.scrollTo(drag.left+dx,drag.top+dy);
+    }
+  };
+  sheet.onpointerup = e => {
+    if (drag && !drag.moved) {
+      const rect = sheet.getBoundingClientRect();
+      zoom(scale === 1 ? 2 : 1, e.clientX-rect.left, e.clientY-rect.top);
+    }
+    drag = null;
+    sheet.classList.remove('dragging');
+  };
+  sheet.onpointercancel = () => { drag = null; sheet.classList.remove('dragging'); };
+  return pane;
+}
+async function reload() {
+  const ticket = ++revision;
+  const stamp = Date.now();
+  for (const p of plans) p.img.src = p.path + '?rev=' + stamp;
+  panes.querySelectorAll('.sheet img').forEach((img,i) => {
+    img.src = plans.find(p => p.id === selected[i]).img.src;
+  });
+  const result = await Promise.allSettled(plans.map(p => p.img.decode()));
+  if (ticket !== revision) return;
+  const failed = plans.filter((_,i) => result[i].status === 'rejected');
+  const notice = $('notice');
+  (viewer.open ? viewer : document.body).append(notice);
+  notice.textContent = failed.length ? 'Check ' + failed.map(p => p.id).join(', ') : plans.length + ' SVGs reloaded';
+  notice.hidden = false;
+  clearTimeout(noticeTimer);
+  noticeTimer = setTimeout(() => { notice.hidden = true; },2400);
+}
+$('refresh').onclick = $('reload-open').onclick = reload;
+</script>
+</body>
+</html>

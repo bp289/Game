@@ -43,12 +43,12 @@ public static class PressHud
     public static float Scale => Mathf.Clamp(Mathf.Floor(Mathf.Min(Screen.width/540f,Screen.height/320f)),1,4);
 
     // Pause pages use the same logical pixels as the typeface, with room for the reticle.
-    public const float PanelWidth=234;
+    public const float PanelWidth=234, PlayerPanelHeight=258;
     public static float MenuScale
     {
         get
         {
-            float fit=Mathf.Min(Screen.width/508f,Screen.height/258f);
+            float fit=Mathf.Min(Screen.width/508f,Screen.height/(PlayerPanelHeight+18));
             // Snap to native pixels in small game views so thin glyphs remain even.
             return Mathf.Min(fit,fit<1.4f ? 1 : Mathf.Max(2,Scale));
         }

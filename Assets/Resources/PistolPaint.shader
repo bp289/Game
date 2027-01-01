@@ -1,4 +1,4 @@
-Shader "Slipway/PistolPaint"
+Shader "maidgame/PistolPaint"
 {
     Properties
     {

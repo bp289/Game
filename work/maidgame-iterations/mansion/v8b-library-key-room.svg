@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1544" height="2064" viewBox="0 0 772 1032" class="mg" role="img">
+<title>maidgame · Marquise Mansion · V8B · Library and key room</title>
+<desc>Enter the library from the linen bridge at 1. Wall-jump six metres to the key room inside the library. Collect the cellar key and step out at 2 onto the upper landing in V8A.</desc>
+<style>.mg{--ink:#16232c;--background:#fffefa;--foreground:#172933;--viz-series-1:#1e89ed;--viz-series-2:#ef8326;--viz-series-4:#d76076;--viz-series-5:#a253c6;--viz-series-6:#00ada1;font-family:Segoe UI,Arial,sans-serif}.mg{--fg:var(--foreground);--keycolor:color-mix(in srgb,var(--viz-series-5) 77%,var(--fg));--shade:color-mix(in srgb,var(--fg) 14%,var(--bg));--bg:var(--background);--e:color-mix(in srgb,var(--fg) 75%,var(--bg));--s:color-mix(in srgb,var(--fg) 37%,var(--bg));--q:color-mix(in srgb,var(--fg) 76%,var(--bg));--a:color-mix(in srgb,var(--viz-series-1) 87%,var(--fg));--b:color-mix(in srgb,var(--viz-series-6) 77%,var(--fg));--c:color-mix(in srgb,var(--viz-series-2) 84%,var(--fg));--base:color-mix(in srgb,var(--fg) 4%,var(--bg));--lo:color-mix(in srgb,var(--viz-series-1) 6%,var(--bg));--hi:color-mix(in srgb,var(--viz-series-2) 8%,var(--bg))}
+.mg .grid{fill:url(#v8hall-grid)}
+.mg .gridline{stroke:color-mix(in srgb,var(--fg) 8%,var(--bg));stroke-width:1;fill:none}
+.mg .hatch{fill:none;stroke:var(--s);stroke-width:1.5}
+.mg .void{fill:url(#v8hall-void)}
+.mg .base{fill:var(--base)}
+.mg .high{fill:var(--hi)}
+.mg .lowbase{fill:var(--lo)}
+.mg .room,.mg .upper,.mg .low,.mg .wall{fill:var(--base);stroke:var(--e);stroke-width:4;stroke-linejoin:round}
+.mg .wall{fill:none;stroke-linecap:square}
+.mg .upper{fill:var(--hi)}
+.mg .low{fill:var(--lo)}
+.mg .flight,.mg .stairs,.mg .core,.mg .deck{fill:var(--bg);stroke:var(--e);stroke-width:1.7}
+.mg .core{fill:color-mix(in srgb,var(--fg) 13%,var(--bg))}
+.mg .pool{fill:color-mix(in srgb,var(--viz-series-1) 18%,var(--bg));stroke:var(--s);stroke-width:1.3}
+.mg .ln,.mg .rail,.mg .fine,.mg .edge{fill:none;stroke:var(--s);stroke-width:1.25}
+.mg .rail,.mg .edge{stroke:var(--e);stroke-width:2.3}
+.mg .secretroom{fill:var(--base);stroke:var(--s);stroke-width:2}
+.mg .run,.mg .via,.mg .drop,.mg .altdrop,.mg .bounce,.mg .secret{fill:none;stroke:var(--a);stroke-width:4.4;stroke-linecap:round;stroke-linejoin:round}
+.mg .secret{stroke:var(--q);stroke-width:2.7;stroke-dasharray:2 6}
+.mg .via,.mg .altdrop{stroke:var(--b)}
+.mg .drop,.mg .altdrop{stroke-dasharray:5 6;stroke-linecap:butt}
+.mg .bounce{stroke:var(--c);stroke-width:3.8}
+.mg .ring,.mg .altring{stroke:var(--a);stroke-width:3.5;fill:var(--bg)}
+.mg .altring{stroke:var(--b)}
+.mg .kick{stroke:var(--c);stroke-width:6;stroke-linecap:round}
+.mg .kickspot{fill:var(--bg);stroke:var(--c);stroke-width:2.4}
+.mg .pin{fill:var(--a);stroke:var(--bg);stroke-width:2}
+.mg .dot{fill:var(--bg)}
+.mg text{font-family:'Segoe UI',sans-serif;fill:var(--fg);font-weight:550;font-size:var(--label,16px)}
+.mg .note,.mg .jumpid,.mg .starttag{font:450 var(--sub,13px) Consolas,monospace;fill:var(--q)}
+.mg .jumpid,.mg .starttag{font-size:var(--letter,17px);font-weight:650;fill:color-mix(in srgb,var(--c) 68%,var(--fg))}
+.mg .starttag{fill:color-mix(in srgb,var(--a) 68%,var(--fg))}
+.mg .mini{display:none}
+
+.mg .inkline,.mg .inner,.mg .jumpcue,.mg .keyline,.mg .hasp,.mg .onexit{fill:none;stroke:var(--e);stroke-width:1.3}
+.mg .inner{stroke-width:2.5}
+.mg .stone,.mg .wood,.mg .trim,.mg .carpet{fill:var(--shade);stroke:var(--e);stroke-width:1.45}
+.mg .wood{fill:color-mix(in srgb,var(--fg) 10%,var(--bg))}
+.mg .carpet{fill:color-mix(in srgb,var(--viz-series-4) 10%,var(--bg));stroke:var(--s);stroke-width:1}
+.mg .trim{fill:var(--bg)}
+.mg .bridge,.mg .libfloor{fill:color-mix(in srgb,var(--b) 11%,var(--bg))}
+.mg .libfloor,.mg .toproom{stroke-width:4;stroke:var(--e)}
+.mg .toproom,.mg .topbase{fill:var(--hi)}
+.mg .orange,.mg .air,.mg .under{stroke:var(--c);stroke-width:4.5;stroke-linejoin:round;stroke-linecap:round;fill:none}
+.mg .under{stroke:var(--a);stroke-dasharray:2 7;stroke-width:3}
+.mg .air{stroke-dasharray:5 6;stroke-linecap:butt}
+.mg .jumpcue{stroke:var(--c)}
+.mg .topring{fill:var(--bg);stroke:var(--c);stroke-width:3.5}
+.mg .alcove{fill:color-mix(in srgb,var(--keycolor) 11%,var(--bg))}
+.mg .keygate,.mg .hasp{stroke:var(--keycolor);stroke-width:4}
+.mg .lockbox,.mg .keydisc{fill:var(--bg);stroke:var(--keycolor);stroke-width:2.6}
+.mg .keyline{stroke:var(--keycolor);stroke-width:2.75;stroke-linecap:round}
+.mg .hole{fill:var(--keycolor)}
+.mg .chute{fill:var(--c);stroke:var(--bg);stroke-width:2.2}
+.mg .onexit{stroke:var(--bg);stroke-width:2.5}
+@container(max-width:599px){.mg .orange,.mg .via,.mg .bounce{stroke-width:6}.mg .keyline{stroke-width:3.3}}
+
+.mg .keypointer{fill:none;stroke:var(--keycolor);stroke-width:1.6}
+.mg .breached{fill:none;stroke:var(--e);stroke-width:4;stroke-linejoin:miter}
+.mg .rubble{fill:var(--shade);stroke:var(--e);stroke-width:1.4}
+.mg .head{font-size:24px;font-weight:650}.mg .heading{font-size:18px;font-weight:650}.mg .label{font-size:13px;font-weight:450}.mg .info{font-size:13px;font-family:Consolas,monospace;fill:var(--q)}.mg .port1,.mg .port2{fill:color-mix(in srgb,var(--b) 84%,var(--fg));stroke:var(--bg);stroke-width:2}
+.mg .port2{fill:color-mix(in srgb,var(--c) 82%,var(--fg))}
+.mg .portno{fill:var(--bg);font-size:20px;font-weight:700}
+.mg{--bridgefill:color-mix(in srgb,var(--b) 11%,var(--bg));--label:12.5px;--sub:10.4px;--letter:12px}
+.mg .libfloor{fill:url(#library-rise)}
+.mg .portno{font-size:13px}.mg .port1,.mg .port2{stroke-width:1.5px}
+.mg .leader{fill:none;stroke:var(--s);stroke-width:1}
+.mg .keytext{font-size:10.4px;font-weight:550;fill:var(--keycolor)}
+.mg .libfloor,.mg .wall{stroke-width:2.6}
+.mg .via,.mg .orange,.mg .bounce{stroke-width:3.2}
+.mg .gridline{stroke-width:0.6}
+</style><rect width="772" height="1032" fill="#fffefa"/>
+<text x="36" y="40" class="head">Marquise Mansion</text><text class="info" x="736" y="39" text-anchor="end">MAIDGAME   /   LEVEL 01</text>
+<path d="M36 56H736" class="ln"/>
+<text x="36" y="85" class="heading">V8B · Library &amp; key room</text><text x="736" y="84" text-anchor="end" class="info">Bridge to upper landing · 5 m grid</text>
+<g transform="translate(26 101)">
+<defs><pattern id="v8hall-grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M0 30V0H30" class="gridline"/></pattern><pattern id="v8hall-void" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 8L8 0" class="hatch"/></pattern></defs>
+<defs><linearGradient id="library-rise" x1="0" x2="0" y1="1" y2="0"><stop offset="0.36" stop-color="var(--bridgefill)"/><stop offset="0.6" stop-color="var(--hi)"/></linearGradient></defs>
+<g transform="scale(2.4) translate(3 -237)">
+<rect x="-3" y="237" width="300" height="363.33" rx="0" class="grid"/>
+<path d="M21 286L49 258H172V338H145V580H48L21 553Z" class="libfloor"/>
+<rect x="137" y="507" width="52" height="40" rx="0" class="bridge"/>
+<path d="M144 506H188M144 548H188" class="rail"/>
+<rect x="75" y="387" width="32" height="76" rx="0" class="void"/>
+<path d="M75 387V463M107 387V463" class="wall"/>
+<path d="M75 387H107M75 463H107" class="edge"/>
+<rect x="168" y="274" width="23" height="44" rx="0" class="topbase"/>
+<path d="M166 274H190 M166 318H190" class="rail"/>
+<path d="M184 527H91V463" class="via"/>
+<g transform="translate(140 527) rotate(180) scale(1)"><path d="M-6-6L1 0L-6 6" class="via"/></g>
+<g transform="translate(91 496) rotate(-90) scale(1)"><path d="M-6-6L1 0L-6 6" class="via"/></g>
+<path d="M91 463L75 448L107 425L75 402L91 387" class="bounce"/>
+<g transform="translate(75 448) rotate(90) scale(1)"><path d="M-10 0H10" class="kick"/><circle r="4" class="kickspot"/></g>
+<g transform="translate(107 425) rotate(90) scale(1)"><path d="M-10 0H10" class="kick"/><circle r="4" class="kickspot"/></g>
+<g transform="translate(75 402) rotate(90) scale(1)"><path d="M-10 0H10" class="kick"/><circle r="4" class="kickspot"/></g>
+<circle cx="91" cy="463" r="6.7" class="altring"/>
+<circle cx="91" cy="387" r="6.7" class="topring"/>
+<path d="M91 387V326L122 295H188" class="orange"/>
+<g transform="translate(91 349) rotate(-90) scale(1)"><path d="M-6-6L1 0L-6 6" class="orange"/></g>
+<g transform="translate(159 295) rotate(0) scale(1)"><path d="M-6-6L1 0L-6 6" class="orange"/></g>
+<g transform="translate(122 295) rotate(0) scale(1)"><circle r="14.5" class="keydisc"/><circle cx="-4.6" cy="0" r="4.1" class="keyline"/><path class="keyline" d="M-1 0H9M5 0V4M9 0V3"/></g>
+<circle cx="188" cy="527" r="11" class="port1"/>
+<text x="188" y="531.4" text-anchor="middle" class="portno">1</text>
+<circle cx="191" cy="295" r="11" class="port2"/>
+<text x="191" y="299.4" text-anchor="middle" class="portno">2</text>
+<text x="207" y="524" text-anchor="start" class="lab">From linen</text>
+<text x="207" y="539" text-anchor="start" class="lab">bridge</text>
+<text x="207" y="556" text-anchor="start" class="note">+2 m</text>
+<text x="211" y="292" text-anchor="start" class="lab">To upper</text>
+<text x="211" y="307" text-anchor="start" class="lab">landing</text>
+<text x="211" y="324" text-anchor="start" class="note">+8 m</text>
+<text x="67" y="296" text-anchor="middle" class="lab">Key room</text>
+<text x="67" y="311" text-anchor="middle" class="keytext">Cellar key</text>
+<text x="84" y="563" text-anchor="middle" class="lab">Library</text>
+<path d="M119 425H166" class="leader"/>
+<text x="176" y="421" text-anchor="start" class="jumpid">W1</text>
+<text x="176" y="438" text-anchor="start" class="lab">Wall jump</text>
+<text x="176" y="454" text-anchor="start" class="note">+6 m</text>
+</g>
+</g>
+<g transform="translate(36 999)">
+<path d="M0 0h21" class="via"/><text x="31" y="4" class="label">Library floor +2 m</text>
+<path d="M188 6L196-6L205 6L214-6" class="bounce"/><text x="225" y="4" class="label">Wall jump</text>
+<path d="M355 0h21" class="orange"/><text x="386" y="4" class="label">Key room +8 m</text>
+<path d="M548 0h21" class="keygate"/><text x="580" y="4" class="label">Cellar key</text>
+</g>
+</svg>

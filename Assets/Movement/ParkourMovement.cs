@@ -5,7 +5,6 @@ public sealed class ParkourMovement : IMovement
 {
     readonly CharacterController body;
     readonly Camera eye;
-    readonly float restingFov;
     readonly Transform transform;
     MovementSettings settings;
     const float DashCooldown = .7f;
@@ -25,6 +24,8 @@ public sealed class ParkourMovement : IMovement
         get => settings;
         set
         {
+            // The pause menu can change the view while movement ticks are stopped.
+            if (settings.fieldOfView != value.fieldOfView) eye.fieldOfView = value.fieldOfView;
             settings = value;
             // Keep partial recharge and never grant extra stamina by toggling capacity.
             stamina = Mathf.Min(stamina, Capacity);
@@ -46,8 +47,7 @@ public sealed class ParkourMovement : IMovement
     {
         this.body = body;
         this.eye = eye;
-        restingFov = eye.fieldOfView;
-        this.settings = settings;
+        Settings = settings;
         transform = body.transform;
         spawn = transform.position;
         stamina = Capacity;
@@ -186,7 +186,7 @@ public sealed class ParkourMovement : IMovement
         eye.transform.localRotation=Quaternion.Euler(pitch,0,bank);
         float height=Motion.Sliding ? .83f : 1.62f;
         eye.transform.localPosition=Vector3.Lerp(eye.transform.localPosition,Vector3.up*height,1-Mathf.Exp(-18*dt));
-        float targetFov = dash > 0 ? restingFov + 14f : restingFov;
+        float targetFov = settings.fieldOfView + (dash > 0 ? 14f : 0f);
         eye.fieldOfView=Mathf.Lerp(eye.fieldOfView,targetFov,1-Mathf.Exp(-14*dt));
     }
     /// <inheritdoc/>

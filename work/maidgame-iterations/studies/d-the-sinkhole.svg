@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="sw-atlas3" width="1440" height="1056" viewBox="0 0 720 528" role="img">
+<title>The Sinkhole</title>
+<style><![CDATA[
+#sw-atlas3{--foreground:light-dark(rgb(26 28 31), rgb(255 255 255));--background:light-dark(rgb(255 255 255), rgb(24 24 24));--viz-series-1:light-dark(rgb(51 156 255), rgb(131 195 255));--viz-series-2:light-dark(rgb(243 136 59), rgb(245 154 86));--viz-series-3:light-dark(rgb(93 201 119), rgb(116 213 139));--viz-series-4:light-dark(rgb(235 119 177), rgb(240 143 192));--viz-series-5:light-dark(rgb(155 121 236), rgb(170 145 239));--font-size-base:16px;--border:light-dark(rgb(26 28 31 / 8%), rgb(255 255 255 / 8.2%));font-family:-apple-system-body, ui-sans-serif, -apple-system, system-ui, "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol";}
+
+    #sw-atlas3 {
+      --paper: var(--background);
+      --ink: var(--foreground);
+      --quiet: color-mix(in srgb, var(--ink) 70%, var(--paper));
+      --edge: color-mix(in srgb, var(--ink) 74%, var(--paper));
+      --seam: color-mix(in srgb, var(--ink) 33%, var(--paper));
+      --gridline: color-mix(in srgb, var(--ink) 8%, var(--paper));
+      --floor: color-mix(in srgb, var(--ink) 4%, var(--paper));
+      --steel: color-mix(in srgb, var(--ink) 19%, var(--paper));
+      --run: color-mix(in srgb, var(--viz-series-1) 84%, var(--ink));
+      --heat: color-mix(in srgb, var(--viz-series-2) 78%, var(--ink));
+      --high: color-mix(in srgb, var(--viz-series-1) 14%, var(--paper));
+      --side: color-mix(in srgb, var(--viz-series-5) 80%, var(--ink));
+      --loot: color-mix(in srgb, var(--viz-series-3) 72%, var(--ink));
+      
+      font-size:var(--font-size-base,14px);
+      color:var(--ink);
+    }
+    #sw-atlas3 .sw-sheet {display:block;width:100%;height:auto;aspect-ratio:720/528;margin:10px 0}
+    #sw-atlas3 .sw-caption {display:flex;align-items:baseline;justify-content:space-between;gap:4px 16px;flex-wrap:wrap;margin:14px 0 0}
+    #sw-atlas3 .sw-mono {font:500 12px ui-monospace,Consolas,monospace;color:var(--quiet)}
+    #sw-atlas3 .sw-wall {fill:var(--floor);stroke:var(--edge);stroke-width:5;stroke-linejoin:miter}
+    .sw3-metal {fill:var(--steel);stroke:var(--edge);stroke-width:2}
+    .sw3-rail {fill:none;stroke:var(--seam);stroke-width:1.5}
+    #sw-atlas3 .sw-hair {fill:none;stroke:var(--seam);stroke-width:1}
+    #sw-atlas3 .sw-door {fill:var(--edge)}
+    #sw-atlas3 .sw-tall {fill:var(--high)}
+    #sw-atlas3 .sw-hazard {fill:url(#sw3-hatch);stroke:var(--seam);stroke-width:1.5}
+    #sw-atlas3 .sw-route {fill:none;stroke:var(--run);stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round}
+    #sw-atlas3 .sw-sheet text {font-family:inherit;font-size:var(--map-label,16px);fill:var(--ink);font-weight:550}
+    #sw-atlas3 .sw-sheet text.sw-sub {font-family:ui-monospace,Consolas,monospace;font-weight:400;fill:var(--quiet);font-size:var(--map-sub,13px)}
+    #sw-atlas3 .sw-sheet text.sw-hot {fill:var(--heat);font-weight:650}
+    #sw-atlas3 .sw-key {display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;font-size:13px}
+    #sw-atlas3 .sw-key span {display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+    #sw-atlas3 .sw-key svg {width:22px;height:16px}
+    #sw-atlas3 .sw-tiny {display:none}
+    #sw-atlas3 .sw-index {display:none}
+    
+    #sw-atlas3 .sw-branch {stroke:var(--side);stroke-width:3.5;stroke-linecap:round;stroke-dasharray:6 8;fill:none}
+    #sw-atlas3 .sw3-part {stroke:var(--edge);stroke-width:2;fill:var(--steel)}
+    #sw-atlas3 .sw3-lip {stroke:var(--edge);stroke-width:2;fill:none}
+    #sw-atlas3 .sw3-mini {display:block;position:absolute;width:0;height:0;overflow:hidden}
+    #sw-atlas3 .sw3-legend {margin-top:8px}
+    #sw-atlas3 .sw3-object {color:var(--loot)}
+    #sw-atlas3 .sw3-fade {fill:var(--high);stroke:var(--seam);stroke-width:1.6}
+    #sw-atlas3 .sw-sheet .sw-note {font-family:ui-monospace,Consolas,monospace;font-size:var(--map-sub);fill:var(--quiet);font-weight:400}
+    #sw-atlas3 .sw-sheet .sw-green {fill:var(--loot)}
+    #sw-atlas3 .sw-sheet .sw-purple {fill:var(--side)}
+  
+#sw-atlas3 .sw-sheet{width:720px;height:528px;margin:0}
+]]></style>
+<rect width="720" height="528" fill="var(--background)"/>
+<svg xmlns="http://www.w3.org/2000/svg" class="sw-sheet" role="img" aria-label="Starting in the southwest at 18 metres, head east across two breaks, take the shotgun, and drop into the east yard at 12 metres. Head north then west, dropping to the six metre spillway. Curve south and drop into the central arena at ground level." viewBox="0 0 720 528" style="--map-label: 15px; --map-sub: 13px; --map-key: 22px;" x="0" y="0" width="720" height="528"><defs>
+        <pattern id="sw3-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="var(--gridline)" stroke-width="1.6"/></pattern>
+        <pattern id="sw3-hatch" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="var(--steel)"/><path d="M-2 2L2-2M0 8L8 0M6 10L10 6" stroke="var(--seam)" stroke-width="1.3"/></pattern>
+        <pattern id="sw3-steps" width="40" height="6" patternUnits="userSpaceOnUse"><rect width="40" height="6" fill="var(--floor)"/><path d="M0 0H40" stroke="var(--seam)" stroke-width="2"/></pattern>
+        <g id="sw3-post">
+          <rect x="-12" y="-12" width="24" height="24" class="sw3-metal"/>
+          <rect x="-7" y="-7" width="14" height="14" class="sw3-rail"/>
+          <path d="M-7-7L7 7M-7 7L7-7" class="sw3-rail"/>
+        </g>
+        <g id="sw3-enemy" fill="var(--heat)">
+          <path d="M-9 7L0-10L9 7Z"/><path d="M-3 3L0-3L3 3Z" fill="var(--paper)"/>
+        </g>
+        <g id="sw3-arrow"><path d="M-7-7L1 0L-7 7" fill="none" stroke="var(--run)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+        <g id="sw3-gate" fill="var(--edge)">
+          <path d="M-24-6H-15V6H-24ZM15-6H24V6H15Z"/>
+          <path d="M-15 0H15" stroke="var(--seam)" stroke-width="1.5" stroke-dasharray="3 3"/>
+        </g>
+        <g id="sw3-wheel">
+          <circle r="11" fill="var(--steel)" stroke="var(--seam)" stroke-width="1.5"/>
+          <path d="M0-11V11M-11 0H11M-8-8L8 8M8-8L-8 8" class="sw3-rail"/>
+          <circle r="4" fill="var(--floor)" stroke="var(--seam)"/>
+        </g>
+        <g id="sw3-bolt"><path d="M-4-39V-48H4V-39Z" class="sw3-metal"/></g>
+        <g id="sw3-foundry">
+          <circle r="44" fill="var(--steel)" stroke="var(--edge)" stroke-width="2"/>
+          <use href="#sw3-bolt"/><use href="#sw3-bolt" transform="rotate(45)"/><use href="#sw3-bolt" transform="rotate(90)"/><use href="#sw3-bolt" transform="rotate(135)"/><use href="#sw3-bolt" transform="rotate(180)"/><use href="#sw3-bolt" transform="rotate(225)"/><use href="#sw3-bolt" transform="rotate(270)"/><use href="#sw3-bolt" transform="rotate(315)"/>
+          <circle r="36" fill="var(--floor)" stroke="var(--edge)" stroke-width="2"/>
+          <circle r="29" fill="var(--heat)" fill-opacity=".19" stroke="var(--heat)" stroke-width="2"/>
+          <path d="M-22-18V18M-14-25V25M-6-28V28M2-28V28M10-27V27M18-22V22M25-14V14" stroke="var(--heat)" stroke-width="2"/>
+        </g>
+        <g id="sw3-start">
+          <circle r="13" stroke="var(--run)" stroke-width="3" fill="var(--paper)"/>
+          <path d="M-7-7L9 0L-7 7L-4 0Z" fill="var(--run)"/>
+        </g>
+        <g id="sw3-end">
+          <rect x="-19" y="-19" width="38" height="38" fill="var(--paper)" stroke="var(--edge)" stroke-width="2"/>
+          <rect x="-13" y="-13" width="26" height="26" fill="var(--paper)" stroke="var(--run)" stroke-width="2.8"/>
+          <path d="M-7 6L0 0L7 6M-7 0L0-6L7 0" stroke="var(--run)" stroke-width="2.6" fill="none"/>
+        </g>
+        <g id="sw3-loot">
+          <path d="M0-17L17 0L0 17L-17 0Z" stroke="var(--loot)" stroke-width="3" fill="var(--paper)"/>
+          <path d="M-9 3H-4L0-2H9M0 2H7M-3 3L0 7" stroke="var(--loot)" fill="none" stroke-width="3"/>
+        </g>
+        <g id="sw3-key">
+          <path d="M0-18L18 0L0 18L-18 0Z" stroke="var(--loot)" stroke-width="3" fill="var(--paper)"/>
+          <circle cx="-5" cy="0" r="4" stroke="var(--loot)" stroke-width="2.6" fill="none"/>
+          <path d="M-1 0H9V4M5 0V4" stroke="var(--loot)" stroke-width="2.6" fill="none"/>
+        </g>
+        <g id="sw3-lock" fill="var(--paper)" stroke="var(--loot)" stroke-width="3">
+          <path d="M-5-3V-9A5 5 0 0 1 5-9V-3"/>
+          <rect x="-10" y="-4" width="20" height="15" rx="2"/><path d="M0 1V7"/>
+        </g>
+        <g id="sw3-cache" fill="var(--paper)" stroke="var(--side)" stroke-width="2.5">
+          <rect x="-14" y="-11" width="28" height="22" rx="1"/><path d="M-13-4H13M0-10V10"/>
+        </g>
+        <g id="sw3-drop" stroke="var(--edge)" stroke-width="2" fill="none">
+          <path d="M0-24V24M5-21L12-15L5-9M5 9L12 15L5 21"/>
+        </g>
+        <g id="sw3-pier">
+          <path class="sw3-metal" d="M-7-12H7L12-7V7L7 12H-7L-12 7V-7Z"/>
+          <circle r="7" class="sw3-rail"/>
+        </g>
+        <g id="sw3-drain">
+          <circle r="29" class="sw3-metal"/>
+          <circle r="23" fill="var(--floor)" stroke="var(--seam)" stroke-width="2"/>
+          <use href="#sw3-wheel" transform="scale(1.65)"/>
+          <circle r="6" fill="var(--steel)" stroke="var(--edge)" stroke-width="1.5"/>
+        </g>
+      </defs><g transform="scale(1)"><rect x="0" y="0" width="720" height="528" class="" fill="var(--paper)"/><rect x="0" y="0" width="720" height="528" class="" fill="url(#sw3-grid)"/><path d="M36 416H121V488H36Z" class="" fill="var(--floor)" stroke="var(--edge)" stroke-width="5" stroke-linejoin="round"/><path d="M415 414H493L515 436V468L493 490H415Z" class="" fill="var(--floor)" stroke="var(--edge)" stroke-width="5" stroke-linejoin="round"/><path d="M518 345L554 309H649L685 345V441L644 482H546L518 454Z" class="" fill="var(--floor)" stroke="var(--edge)" stroke-width="5" stroke-linejoin="round"/><path d="M562 40H637L665 68V146H562Z" class="" fill="var(--floor)" stroke="var(--edge)" stroke-width="5" stroke-linejoin="round"/><path d="M134 40H280V118H187L135 170H62V112Z" class="" fill="var(--floor)" stroke="var(--edge)" stroke-width="5" stroke-linejoin="round"/><path d="M44 235L74 205H162L197 240V313L163 347H78L44 313Z" class="" fill="var(--floor)" stroke="var(--edge)" stroke-width="5" stroke-linejoin="round"/><path d="M172 158H238V211H172Z" class="" fill="var(--floor)" stroke="var(--edge)" stroke-width="5" stroke-linejoin="round"/><path d="M252 206L314 144H426L490 208V304L422 372H318L252 306Z" class="" fill="var(--floor)" stroke="var(--edge)" stroke-width="5" stroke-linejoin="round"/><path d="M112 452H439" class="" fill="none" stroke="var(--edge)" stroke-width="53" stroke-linejoin="round"/><path d="M491 452H548" class="" fill="none" stroke="var(--edge)" stroke-width="47" stroke-linejoin="round"/><path d="M620 329V122" class="" fill="none" stroke="var(--edge)" stroke-width="57" stroke-linejoin="round"/><path d="M580 82H264" class="" fill="none" stroke="var(--edge)" stroke-width="57" stroke-linejoin="round"/><path d="M108 144V226" class="" fill="none" stroke="var(--edge)" stroke-width="57" stroke-linejoin="round"/><path d="M178 278H267" class="" fill="none" stroke="var(--edge)" stroke-width="57" stroke-linejoin="round"/><path d="M205 105V171" class="" fill="none" stroke="var(--edge)" stroke-width="27" stroke-linejoin="round"/><path d="M36 416H121V488H36Z" class="" fill="var(--floor)" stroke="var(--floor)" stroke-width="0" stroke-linejoin="round"/><path d="M415 414H493L515 436V468L493 490H415Z" class="" fill="var(--floor)" stroke="var(--floor)" stroke-width="0" stroke-linejoin="round"/><path d="M518 345L554 309H649L685 345V441L644 482H546L518 454Z" class="" fill="var(--floor)" stroke="var(--floor)" stroke-width="0" stroke-linejoin="round"/><path d="M562 40H637L665 68V146H562Z" class="" fill="var(--floor)" stroke="var(--floor)" stroke-width="0" stroke-linejoin="round"/><path d="M134 40H280V118H187L135 170H62V112Z" class="" fill="var(--floor)" stroke="var(--floor)" stroke-width="0" stroke-linejoin="round"/><path d="M44 235L74 205H162L197 240V313L163 347H78L44 313Z" class="" fill="var(--floor)" stroke="var(--floor)" stroke-width="0" stroke-linejoin="round"/><path d="M172 158H238V211H172Z" class="" fill="var(--floor)" stroke="var(--floor)" stroke-width="0" stroke-linejoin="round"/><path d="M252 206L314 144H426L490 208V304L422 372H318L252 306Z" class="" fill="var(--floor)" stroke="var(--floor)" stroke-width="0" stroke-linejoin="round"/><path d="M112 452H439" class="" fill="none" stroke="var(--floor)" stroke-width="48" stroke-linejoin="round"/><path d="M491 452H548" class="" fill="none" stroke="var(--floor)" stroke-width="42" stroke-linejoin="round"/><path d="M620 329V122" class="" fill="none" stroke="var(--floor)" stroke-width="52" stroke-linejoin="round"/><path d="M580 82H264" class="" fill="none" stroke="var(--floor)" stroke-width="52" stroke-linejoin="round"/><path d="M108 144V226" class="" fill="none" stroke="var(--floor)" stroke-width="52" stroke-linejoin="round"/><path d="M178 278H267" class="" fill="none" stroke="var(--floor)" stroke-width="52" stroke-linejoin="round"/><path d="M205 105V171" class="" fill="none" stroke="var(--floor)" stroke-width="22" stroke-linejoin="round"/><path d="M39 419H118V431H418V417H492L512 437V467L492 487H418V473H118V485H39Z" class="sw3-fade"/><path d="M521 346L555 312H597V143H565V43H636L662 69V143H643V312H648L682 347V440L643 479H547L521 453Z" class="sw3-fade"/><path d="M65 113L135 43H277V59H470V105H277V115H214V156H196V115H186L132 169V207H161L194 241V255H241V301H194V312L161 344H79L47 312V236L75 208H85V167H65Z" class="sw3-fade"/><rect x="188" y="431" width="32" height="42" class="sw-hazard"/><rect x="306" y="431" width="32" height="42" class="sw-hazard"/><path d="M125 437H182M125 467H182M225 437H300M225 467H300M345 437H408M345 467H408M482 65H558M482 99H558M285 65H460M285 99H460M601 154V306M638 154V306" class="sw3-rail"/><use href="#sw3-drop" transform="translate(516 452) rotate(0) scale(1)"/><use href="#sw3-drop" transform="translate(470 82) rotate(180) scale(1)"/><use href="#sw3-drop" transform="translate(241 278) rotate(0) scale(1)"/><use href="#sw3-drain" transform="translate(578 375) rotate(0) scale(1.1)"/><use href="#sw3-drain" transform="translate(113 267) rotate(0) scale(0.84)"/><use href="#sw3-post" transform="translate(658 361) rotate(0) scale(1)"/><use href="#sw3-post" transform="translate(559 435) rotate(0) scale(1)"/><use href="#sw3-post" transform="translate(590 116) rotate(0) scale(1)"/><use href="#sw3-post" transform="translate(249 61) rotate(0) scale(1)"/><use href="#sw3-post" transform="translate(104 108) rotate(0) scale(1)"/><use href="#sw3-post" transform="translate(74 290) rotate(0) scale(1)"/><use href="#sw3-post" transform="translate(159 316) rotate(0) scale(1)"/><path d="M539 377V354L562 331H591M647 452L669 432V390M567 51H629L652 75V134M279 278V219L321 165H419L476 220V296L414 358H326L268 301" class="sw3-rail"/><circle cx="370" cy="257" r="94" class="sw3-rail" stroke-dasharray="5 7"/><circle cx="370" cy="257" r="49" class="sw3-rail"/><circle cx="370" cy="257" r="40" class="sw3-rail"/><use href="#sw3-pier" transform="translate(444 257) rotate(0) scale(0.94)"/><use href="#sw3-pier" transform="translate(422.32590180780454 309.3259018078045) rotate(45) scale(0.94)"/><use href="#sw3-pier" transform="translate(370 331) rotate(90) scale(0.94)"/><use href="#sw3-pier" transform="translate(317.6740981921955 309.32590180780454) rotate(135) scale(0.94)"/><use href="#sw3-pier" transform="translate(296 257) rotate(180) scale(0.94)"/><use href="#sw3-pier" transform="translate(317.67409819219546 204.6740981921955) rotate(225) scale(0.94)"/><use href="#sw3-pier" transform="translate(370 183) rotate(270) scale(0.94)"/><use href="#sw3-pier" transform="translate(422.3259018078045 204.67409819219546) rotate(315) scale(0.94)"/><path d="M338 148H404V161H338ZM340 354H399V369H340ZM476 231H488V283H476Z" class="sw3-part"/><use href="#sw3-gate" transform="translate(120 452) rotate(90) scale(1)"/><use href="#sw3-gate" transform="translate(415 452) rotate(90) scale(1)"/><use href="#sw3-gate" transform="translate(620 309) rotate(0) scale(1)"/><use href="#sw3-gate" transform="translate(620 146) rotate(0) scale(1)"/><use href="#sw3-gate" transform="translate(562 82) rotate(90) scale(1)"/><use href="#sw3-gate" transform="translate(280 82) rotate(90) scale(1)"/><use href="#sw3-gate" transform="translate(108 205) rotate(0) scale(1)"/><use href="#sw3-gate" transform="translate(197 278) rotate(90) scale(1)"/><use href="#sw3-enemy" transform="translate(540 400) rotate(0) scale(1)"/><use href="#sw3-enemy" transform="translate(653 416) rotate(0) scale(1)"/><use href="#sw3-enemy" transform="translate(643 335) rotate(0) scale(1)"/><use href="#sw3-enemy" transform="translate(585 60) rotate(0) scale(1)"/><use href="#sw3-enemy" transform="translate(351 66) rotate(0) scale(1)"/><use href="#sw3-enemy" transform="translate(170 60) rotate(0) scale(1)"/><use href="#sw3-enemy" transform="translate(71 242) rotate(0) scale(1)"/><use href="#sw3-enemy" transform="translate(147 236) rotate(0) scale(1)"/><use href="#sw3-enemy" transform="translate(126 311) rotate(0) scale(1)"/><use href="#sw3-enemy" transform="translate(292 226) rotate(0) scale(1)"/><use href="#sw3-enemy" transform="translate(392 196) rotate(0) scale(1)"/><use href="#sw3-enemy" transform="translate(435 289) rotate(0) scale(1)"/><use href="#sw3-enemy" transform="translate(368 307) rotate(0) scale(1)"/><use href="#sw3-enemy" transform="translate(410 340) rotate(0) scale(1)"/><path d="M205 82V185" class="sw-branch"/><use href="#sw3-cache" transform="translate(205 185) rotate(0) scale(1)"/><path d="M77 452H478L493 452H603L620 435V103L599 82H163L108 137V223L156 271L165 278H328L350 257H370" class="sw-route"/><use href="#sw3-arrow" transform="translate(161 452) rotate(0) scale(1)"/><use href="#sw3-arrow" transform="translate(269 452) rotate(0) scale(1)"/><use href="#sw3-arrow" transform="translate(382 452) rotate(0) scale(1)"/><use href="#sw3-arrow" transform="translate(539 452) rotate(0) scale(1)"/><use href="#sw3-arrow" transform="translate(620 393) rotate(-90) scale(1)"/><use href="#sw3-arrow" transform="translate(620 217) rotate(-90) scale(1)"/><use href="#sw3-arrow" transform="translate(508 82) rotate(180) scale(1)"/><use href="#sw3-arrow" transform="translate(301 82) rotate(180) scale(1)"/><use href="#sw3-arrow" transform="translate(136 109) rotate(135) scale(1)"/><use href="#sw3-arrow" transform="translate(108 193) rotate(90) scale(1)"/><use href="#sw3-arrow" transform="translate(222 278) rotate(0) scale(1)"/><use href="#sw3-arrow" transform="translate(313 278) rotate(0) scale(1)"/><use href="#sw3-start" transform="translate(77 452) rotate(0) scale(1)"/><use href="#sw3-loot" transform="translate(457 452) rotate(0) scale(1)"/><use href="#sw3-end" transform="translate(370 257) rotate(0) scale(1)"/><text x="79" y="384" class="sw-full " text-anchor="middle">Spawn</text><text x="79" y="403" class="sw-full sw-note" text-anchor="middle">+18 m</text><text x="80" y="398" class="sw-tiny " text-anchor="middle">A</text><text x="261" y="410" class="sw-full " text-anchor="middle">Two 8 m jumps</text><text x="259" y="414" class="sw-tiny " text-anchor="middle">B</text><text x="460" y="513" class="sw-full sw-green" text-anchor="middle">Shotgun</text><text x="459" y="399" class="sw-tiny sw-green" text-anchor="middle">C</text><text x="602" y="511" class="sw-full " text-anchor="middle">East yard · +12 m</text><text x="677" y="296" class="sw-tiny " text-anchor="middle">D</text><text x="365" y="35" class="sw-full " text-anchor="middle">Spillway · +6 m</text><text x="362" y="41" class="sw-tiny " text-anchor="middle">E</text><text x="276" y="133" class="sw-full " text-anchor="start">Pit arena · 0 m</text><text x="519" y="231" class="sw-tiny " text-anchor="middle">F</text><text x="532" y="255" class="sw-full " text-anchor="middle">Exit</text><text x="532" y="274" class="sw-full sw-note" text-anchor="middle">lift</text><text x="523" y="300" class="sw-tiny " text-anchor="middle">G</text><text x="205" y="26" class="sw-full sw-purple" text-anchor="middle">Secret</text><text x="156" y="190" class="sw-tiny sw-purple" text-anchor="middle">S</text><path d="M509 255H465L446 235H403L390 249" class="sw-full sw3-rail"/><text x="476" y="132" class="sw-full sw-note" text-anchor="middle">Drop 6 m</text><text x="219" y="238" class="sw-full sw-note" text-anchor="middle">Drop</text><text x="484" y="396" class="sw-full sw-note" text-anchor="middle">Drop</text></g></svg>
+</svg>

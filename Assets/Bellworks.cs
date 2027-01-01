@@ -75,7 +75,7 @@ public sealed class Bellworks : MonoBehaviour
             go.AddComponent<MeshFilter>().sharedMesh=Keep(batch.Value.Bake(batch.Key.name));
             var renderer=go.AddComponent<MeshRenderer>();
             renderer.sharedMaterial=batch.Key;
-            if(batch.Key.shader.name.StartsWith("Slipway/"))
+            if(batch.Key.shader.name.StartsWith("maidgame/"))
                 renderer.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;
         }
         batches.Clear();

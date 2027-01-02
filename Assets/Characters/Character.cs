@@ -31,6 +31,7 @@ public sealed class Character
     }
 
     public void AddImpulse(Vector3 impulse) => movement.AddImpulse(impulse);
+    public void Launch(Vector3 landing, float clearance) => movement.Launch(landing, clearance);
 
     /// <summary>Forwards the surface normal to the active movement implementation.</summary>
     public void OnContact(Vector3 normal) => movement.OnContact(normal);

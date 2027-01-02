@@ -35,6 +35,25 @@ public sealed class ParkourMovement : IMovement
     Vector3 spawn, velocity, pendingImpulse;
 
     public void AddImpulse(Vector3 impulse) => pendingImpulse += impulse;
+    float boostTime;
+
+    public void Launch(Vector3 landing, float clearance)
+    {
+        Vector3 delta = landing - transform.position;
+        float gravity = settings.gravity;
+        if (gravity <= 0 || boostTime > 0) return;
+        float peak = Mathf.Max(delta.y, 0) + Mathf.Max(.5f, clearance);
+        vertical = Mathf.Sqrt(2 * gravity * peak);
+        float flight = vertical / gravity + Mathf.Sqrt(2 * (peak - delta.y) / gravity);
+        velocity = Vector3.ProjectOnPlane(delta, Vector3.up) / flight;
+        // Clear the opening even when entering sideways or mid-dash.
+        // Give control back just before landing.
+        boostTime = Mathf.Max(vertical / gravity, flight - .28f);
+        dash = grace = buffer = landingCarry = wallLock = 0;
+        pendingImpulse = Vector3.zero;
+        sliding = false;
+    }
+
     float bank;
     float pitch, vertical, dash, cooldown, grace, buffer;
     bool sliding;
@@ -63,6 +82,7 @@ public sealed class ParkourMovement : IMovement
         Motion=default;
         bank=0;
         vertical=pitch=dash=cooldown=buffer=grace=0;
+        boostTime=0;
         sliding=false;
         landingCarry=0;
         usedDouble=false;
@@ -117,7 +137,8 @@ public sealed class ParkourMovement : IMovement
         buffer = input.Jump || (ground && input.JumpHeld) ? .12f : buffer - dt;
         cooldown-=dt;
         dash-=dt;
-        if(input.Dash&&cooldown<=0 && (ground || Spend()))
+        bool boosting=boostTime>0;
+        if(!boosting && input.Dash&&cooldown<=0 && (ground || Spend()))
         {
             velocity=aim*settings.dashSpeed;
             landingCarry=0;
@@ -125,11 +146,16 @@ public sealed class ParkourMovement : IMovement
             dash=.14f;
             cooldown=DashCooldown;
         }
-        bool slide=ground && input.Slide && dash<=0;
+        bool slide=!boosting && ground && input.Slide && dash<=0;
         bool fromSlide = slide || sliding;
         if(slide && !sliding && landingCarry<=0) velocity=aim*Mathf.Max(23,velocity.magnitude);
         sliding=slide;
-        if(dash<=0)
+        if(boosting)
+        {
+            boostTime-=dt;
+            grace=buffer=0;
+        }
+        else if(dash<=0)
         {
             // Skip ground friction on takeoff to carry strafe speed across consecutive hops.
             bool takingOff = ground && buffer > 0;
@@ -171,7 +197,11 @@ public sealed class ParkourMovement : IMovement
         if(ground && pendingImpulse.y>0) vertical=Mathf.Max(0,vertical);
         vertical+=pendingImpulse.y;
         pendingImpulse=Vector3.zero;
-        var hit=body.Move((velocity+Vector3.up*vertical)*dt);
+        // Integrate at mid-step so the boost clears the lip at low frame rates.
+        float stepSpeed=boosting ? vertical-settings.gravity*dt*.5f : vertical;
+        if(boosting) vertical-=settings.gravity*dt;
+        var hit=body.Move((velocity+Vector3.up*stepSpeed)*dt);
+        if((hit & (CollisionFlags.Above | CollisionFlags.Below))!=0) boostTime=0;
         if((hit & CollisionFlags.Above)!=0) vertical=Mathf.Min(0,vertical);
         bool grounded=(hit & CollisionFlags.Below)!=0;
         Vector3 local=transform.InverseTransformDirection(body.velocity);

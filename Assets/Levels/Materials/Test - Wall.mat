@@ -23,15 +23,22 @@ Material:
   m_SavedProperties:
     serializedVersion: 3
     m_TexEnvs:
+    - _BumpMap:
+        m_Texture: {fileID: 2800000, guid: 5b31743ecf98c2940b6d514225ff7f2a, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     - _MainTex:
-        m_Texture: {fileID: 2800000, guid: 726ca49787fe4cc49b42330d7563308c, type: 3}
+        m_Texture: {fileID: 2800000, guid: 2af83fdd9eac5e249b915809d271695e, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
+    - _BumpScale: 0.56
     - _Datum: 0.25
     - _DepthBias: 0
+    - _FullColor: 1
     - _Round: 0
+    - _TileSize: 3
     m_Colors:
     - _Color: {r: 0.46666667, g: 0.6784314, b: 0.79607844, a: 1}
     - _Ink: {r: 0.5647059, g: 0.7607843, b: 0.8392157, a: 1}

@@ -107,6 +107,7 @@ public class Runner : MonoBehaviour
     }
 
     public void AddImpulse(Vector3 impulse) => character?.AddImpulse(impulse);
+    public void Launch(Vector3 landing, float clearance) => character?.Launch(landing, clearance);
 
     void OnControllerColliderHit(ControllerColliderHit hit) => character?.OnContact(hit.normal);
     void OnGUI()

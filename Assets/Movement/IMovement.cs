@@ -36,6 +36,8 @@ public interface IMovement : IMovementStatus
     /// <summary>Returns to the spawn point and resets movement state and stamina.</summary>
     void Respawn();
     void AddImpulse(Vector3 impulse);
+    /// <summary>Launch to a landing point with a specified height above it.</summary>
+    void Launch(Vector3 landing, float clearance);
     /// <summary>Responds to a collision reported by the character controller.</summary>
     /// <param name="normal">World-space surface normal pointing away from the obstacle.</param>
     void OnContact(Vector3 normal);

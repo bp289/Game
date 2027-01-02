@@ -31,7 +31,9 @@ Material:
     m_Floats:
     - _Datum: 0.25
     - _DepthBias: 0
+    - _FullColor: 0
     - _Round: 1
+    - _TileSize: 1
     m_Colors:
     - _Color: {r: 0.078431375, g: 0.64705884, b: 0.6313726, a: 1}
     - _Ink: {r: 0.45490196, g: 0.6, b: 0.654902, a: 1}

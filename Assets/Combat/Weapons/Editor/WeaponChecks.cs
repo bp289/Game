@@ -59,6 +59,7 @@ public static class WeaponChecks
         public void Tick(PlayerInput input,float dt) {}
         public void Respawn() {}
         public void AddImpulse(Vector3 impulse) {}
+        public void Launch(Vector3 landing, float clearance) {}
         public void OnContact(Vector3 normal) {}
     }
 

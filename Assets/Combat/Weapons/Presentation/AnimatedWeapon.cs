@@ -1,6 +1,13 @@
 using UnityEngine;
 using Object = UnityEngine.Object;
 
+/// <summary>Optional lighting supplied by the world camera for its own weapon materials.</summary>
+public interface IWeaponLighting
+{
+    void RegisterWeaponMaterial(Material material);
+    void UnregisterWeaponMaterial(Material material);
+}
+
 /// <summary>
 /// Samples the Blender viewmodel on the weapon clock. All clips use the same
 /// camera space, including the fingers, the hinge and the muzzle socket.
@@ -8,6 +15,7 @@ using Object = UnityEngine.Object;
 public abstract class AnimatedWeapon : System.IDisposable
 {
     readonly System.Collections.Generic.List<Material> materials = new System.Collections.Generic.List<Material>();
+    readonly IWeaponLighting lighting;
     readonly SkinnedMeshRenderer[] skins;
     public abstract float FieldOfView { get; }
     public abstract Vector3 GripPivot { get; }
@@ -25,6 +33,7 @@ public abstract class AnimatedWeapon : System.IDisposable
     protected AnimatedWeapon(Transform mount, string modelName, Vector3 flashDirection)
     {
         Mount = mount;
+        lighting = mount.GetComponentInParent<IWeaponLighting>(true);
         var model = Object.Instantiate(Resources.Load<GameObject>(modelName), mount, false);
         model.name = modelName;
         foreach (var child in model.GetComponentsInChildren<Transform>(true))
@@ -69,6 +78,7 @@ public abstract class AnimatedWeapon : System.IDisposable
         var material = new Material(Resources.Load<Shader>(textureName == null ? "HunterMetal" : "PistolPaint"));
         if (textureName != null) material.mainTexture = Resources.Load<Texture2D>(textureName);
         materials.Add(material);
+        lighting?.RegisterWeaponMaterial(material);
         return material;
     }
 
@@ -137,6 +147,10 @@ public abstract class AnimatedWeapon : System.IDisposable
 
     public void Dispose()
     {
-        foreach (var material in materials) Object.Destroy(material);
+        foreach (var material in materials)
+        {
+            lighting?.UnregisterWeaponMaterial(material);
+            Object.Destroy(material);
+        }
     }
 }
